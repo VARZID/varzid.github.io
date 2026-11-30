@@ -221,7 +221,7 @@
 
     <div id="varzid-shell" class="w-full max-w-[430px] min-h-screen flex flex-col relative border-x pb-20 shadow-2xl">
 
-        <!-- Shared datalist of Farkhor & district clubs -->
+        <!-- Shared datalist of Farkhor & Parkhar district clubs -->
         <datalist id="vz-clubs-datalist"></datalist>
 
         <!-- Clean top header -->
@@ -252,7 +252,7 @@
                                 <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
                             </svg>
                         </div>
-                        <div class="text-[10px] font-medium vz-subtext leading-tight mt-0.5 truncate">футбол фархор • райони фархор</div>
+                        <div class="text-[10px] font-medium vz-subtext leading-tight mt-0.5 truncate">футбол фархор • ЛИГИ РАЙОНА ПАРХАР</div>
                     </div>
                 </button>
             </div>
@@ -334,7 +334,7 @@
                     </button>
                     <div class="text-center leading-tight">
                         <div class="text-[15px] font-extrabold tracking-tight">VARZID</div>
-                        <div class="text-[10px] vz-subtext">футбол фархор • райони фархор</div>
+                        <div class="text-[10px] vz-subtext">футбол фархор • ЛИГИ РАЙОНА ПАРХАР</div>
                     </div>
                     <button type="button" onclick="safeCall(() => openAdminModal('teams', getDefaultLeagueId()))" class="min-h-[34px] px-2.5 flex items-center justify-center rounded-lg bg-[#16a34a] text-white text-xs font-bold hover:opacity-95 cursor-pointer" title="Админ">
                         Админ
@@ -351,7 +351,7 @@
                     <div class="vz-card border rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
                         <div class="min-w-0">
                             <div class="text-[13px] font-bold leading-tight truncate">VARZID • футбол фархор</div>
-                            <div class="text-[11px] vz-subtext mt-0.5 truncate">Фархор и Райони Фархор</div>
+                            <div class="text-[11px] vz-subtext mt-0.5 truncate">Фархор и ЛИГИ РАЙОНА ПАРХАР</div>
                         </div>
                         <button type="button" onclick="safeCall(openSettingsModal)" class="min-h-[34px] px-3 py-1.5 rounded-lg bg-[#16a34a] text-white text-xs font-bold shrink-0 cursor-pointer">
                             Настройки
@@ -373,42 +373,50 @@
     <script>
         /**
          * VARZID — футбол фархор
-         * Self-contained mobile score & competition app strictly scoped to Farkhor and Farkhor district.
+         * Self-contained mobile score & competition app strictly scoped to Farkhor and ЛИГИ РАЙОНА ПАРХАР.
          */
-        const STORAGE_KEY = 'varzid_futbol_farkhor_v8_farkhor_fav';
-        const FALLBACK_KEY = 'varzid_futbol_farkhor_v8_farkhor_fav_fb';
+        const STORAGE_KEY = 'varzid_futbol_farkhor_v10_parkhar_tiers';
+        const FALLBACK_KEY = 'varzid_futbol_farkhor_v10_parkhar_tiers_fb';
         const BASE_RATING = 0;
-        const DEFAULT_FAVORITE_LEAGUES = ['higher_farkhor', 'district_1_farkhor', 'league_2_district'];
+
+        // "Высшая лига Фархора" always first at the very top, followed by "Первая лига" (higher tier) and "Вторая лига" (lower tier)
+        const DEFAULT_FAVORITE_LEAGUES = ['higher_farkhor', 'first_league_farkhor', 'second_league_farkhor'];
         let memoryStore = null;
 
-        // Strictly ordered: "Высшая лига Фархора" first, then "Лига 1 района", and "Лига 2 района" in Favorites
+        // Tier hierarchy:
+        // 1. higher_farkhor ('Высшая лига Фархора') - top tier
+        // 2. first_league_farkhor ('Первая лига') - higher district tier under ЛИГИ РАЙОНА ПАРХАР
+        // 3. second_league_farkhor ('Вторая лига') - lower district tier under ЛИГИ РАЙОНА ПАРХАР
         const LEAGUES_META = {
             higher_farkhor: {
                 id: 'higher_farkhor',
                 name: 'Высшая лига Фархора',
                 subtitle: 'ФАРХОР • 1–4 В ВЫСШЕЙ ЛИГЕ • 5–10 ВЫЖИВАНИЕ • 11–16 ВЫЛЕТ',
-                parentLabel: 'ИЗБРАННЫЕ СОРЕВНОВАНИЯ • ФАРХОР',
+                parentLabel: 'ИЗБРАННЫЕ СОРЕВНОВАНИЯ • ЛИГИ РАЙОНА ПАРХАР',
+                tierRank: 1,
                 category: 'elite',
                 icon: 'elite',
                 favorite: true,
                 maxTeams: 64
             },
-            district_1_farkhor: {
-                id: 'district_1_farkhor',
-                name: 'Лига 1 района',
-                subtitle: 'РАЙОНИ ФАРХОР',
-                parentLabel: 'ИЗБРАННЫЕ СОРЕВНОВАНИЯ • РАЙОНИ ФАРХОР',
-                category: 'district',
+            first_league_farkhor: {
+                id: 'first_league_farkhor',
+                name: 'Первая лига',
+                subtitle: 'ЛИГИ РАЙОНА ПАРХАР • ВЫСШИЙ УРОВЕНЬ РАЙОНА',
+                parentLabel: 'ИЗБРАННЫЕ СОРЕВНОВАНИЯ • ЛИГИ РАЙОНА ПАРХАР',
+                tierRank: 2,
+                category: 'parkhar_first',
                 icon: 'flag',
                 favorite: true,
                 maxTeams: 64
             },
-            league_2_district: {
-                id: 'league_2_district',
-                name: 'Лига 2 района',
-                subtitle: 'РАЙОНИ ФАРХОР',
-                parentLabel: 'ИЗБРАННЫЕ СОРЕВНОВАНИЯ • РАЙОНИ ФАРХОР',
-                category: 'district',
+            second_league_farkhor: {
+                id: 'second_league_farkhor',
+                name: 'Вторая лига',
+                subtitle: 'ЛИГИ РАЙОНА ПАРХАР • ВТОРОЙ УРОВЕНЬ РАЙОНА',
+                parentLabel: 'ИЗБРАННЫЕ СОРЕВНОВАНИЯ • ЛИГИ РАЙОНА ПАРХАР',
+                tierRank: 3,
+                category: 'parkhar_second',
                 icon: 'flag',
                 favorite: true,
                 maxTeams: 64
@@ -416,8 +424,9 @@
             region_east: {
                 id: 'region_east',
                 name: 'Регион Восток',
-                subtitle: 'ФАРХОР • РЕГИОНАЛЬНАЯ ЛИГА',
-                parentLabel: 'СОРЕВНОВАНИЯ ФАРХОРА И РАЙОНА',
+                subtitle: 'ФАРХОР • ЛИГИ РАЙОНА ПАРХАР',
+                parentLabel: 'СОРЕВНОВАНИЯ ФАРХОРА И ЛИГИ РАЙОНА ПАРХАР',
+                tierRank: 4,
                 category: 'region',
                 icon: 'flag',
                 favorite: false,
@@ -426,8 +435,9 @@
             region_west: {
                 id: 'region_west',
                 name: 'Регион Запад',
-                subtitle: 'ФАРХОР • РЕГИОНАЛЬНАЯ ЛИГА',
-                parentLabel: 'СОРЕВНОВАНИЯ ФАРХОРА И РАЙОНА',
+                subtitle: 'ФАРХОР • ЛИГИ РАЙОНА ПАРХАР',
+                parentLabel: 'СОРЕВНОВАНИЯ ФАРХОРА И ЛИГИ РАЙОНА ПАРХАР',
+                tierRank: 5,
                 category: 'region',
                 icon: 'flag',
                 favorite: false,
@@ -436,8 +446,9 @@
             region_north: {
                 id: 'region_north',
                 name: 'Регион Север',
-                subtitle: 'ФАРХОР • РЕГИОНАЛЬНАЯ ЛИГА',
-                parentLabel: 'СОРЕВНОВАНИЯ ФАРХОРА И РАЙОНА',
+                subtitle: 'ФАРХОР • ЛИГИ РАЙОНА ПАРХАР',
+                parentLabel: 'СОРЕВНОВАНИЯ ФАРХОРА И ЛИГИ РАЙОНА ПАРХАР',
+                tierRank: 6,
                 category: 'region',
                 icon: 'flag',
                 favorite: false,
@@ -446,8 +457,9 @@
             region_south: {
                 id: 'region_south',
                 name: 'Регион Юг',
-                subtitle: 'ФАРХОР • РЕГИОНАЛЬНАЯ ЛИГА',
-                parentLabel: 'СОРЕВНОВАНИЯ ФАРХОРА И РАЙОНА',
+                subtitle: 'ФАРХОР • ЛИГИ РАЙОНА ПАРХАР',
+                parentLabel: 'СОРЕВНОВАНИЯ ФАРХОРА И ЛИГИ РАЙОНА ПАРХАР',
+                tierRank: 7,
                 category: 'region',
                 icon: 'flag',
                 favorite: false,
@@ -456,8 +468,9 @@
             cup_farkhor: {
                 id: 'cup_farkhor',
                 name: 'Кубок Фархора',
-                subtitle: 'ФАРХОР • КУБОК',
-                parentLabel: 'СОРЕВНОВАНИЯ ФАРХОРА И РАЙОНА',
+                subtitle: 'ФАРХОР • ЛИГИ РАЙОНА ПАРХАР',
+                parentLabel: 'СОРЕВНОВАНИЯ ФАРХОРА И ЛИГИ РАЙОНА ПАРХАР',
+                tierRank: 8,
                 category: 'cup',
                 icon: 'cup',
                 favorite: false,
@@ -467,7 +480,8 @@
                 id: 'friendly',
                 name: 'Товарищеские матчи',
                 subtitle: 'ФАРХОР • БЕЗ ТАБЛИЦЫ И СЕТКИ',
-                parentLabel: 'СОРЕВНОВАНИЯ ФАРХОРА И РАЙОНА',
+                parentLabel: 'СОРЕВНОВАНИЯ ФАРХОРА И ЛИГИ РАЙОНА ПАРХАР',
+                tierRank: 9,
                 category: 'friendly',
                 icon: 'handshake',
                 favorite: false,
@@ -477,16 +491,27 @@
 
         const DEFAULT_LEAGUES_META = Object.values(LEAGUES_META);
 
+        function remapLegacyLeagueId(rawId) {
+            if (!rawId) return 'higher_farkhor';
+            if (rawId === 'district_1_farkhor' || rawId === 'first_league_parkhar') {
+                return 'first_league_farkhor';
+            }
+            if (rawId === 'league_2_district' || rawId === 'second_league_parkhar' || rawId === 'division_2_farkhor') {
+                return 'second_league_farkhor';
+            }
+            return rawId;
+        }
+
         function getDefaultLeagueId() {
             return 'higher_farkhor';
         }
 
         function isFriendlyLeague(leagueId) {
-            return leagueId === 'friendly';
+            return remapLegacyLeagueId(leagueId) === 'friendly';
         }
 
         function isOfficialRatingLeague(leagueId) {
-            return leagueId !== 'friendly';
+            return remapLegacyLeagueId(leagueId) !== 'friendly';
         }
 
         // Date strip with 30.11. СЕГОДНЯ active by default
@@ -510,12 +535,12 @@
         const DRAWER_SECTIONS = [
             { id: 'higher_bracket', name: 'Высшая лига и Сетка', desc: '16 команд • этапы и сетка Фархора', icon: 'bracket' },
             { id: 'rating', name: 'Рейтинг команд', desc: 'Рейтинг с 0 и стрелки ▲ / ▼', icon: 'chart' },
-            { id: 'teams_dir', name: 'Команды', desc: 'Клубы Фархора и района', icon: 'players' },
+            { id: 'teams_dir', name: 'Команды', desc: 'Высшая, Первая и Вторая лиги', icon: 'players' },
             { id: 'players', name: 'Игроки', desc: 'Клуб или «Без клуба» и голы', icon: 'players' },
             { id: 'transfers', name: 'Трансферы', desc: 'Переходы клубов или «Без клуба»', icon: 'transfer' },
             { id: 'stadiums', name: 'Стадионы', desc: 'Площадки Фархора и бронь', icon: 'stadium' },
             { id: 'fans', name: 'Голосование', desc: 'Поддержка команд болельщиками', icon: 'fans' },
-            { id: 'rules_news', name: 'Новости / Правила', desc: 'Регламент лиг Фархора', icon: 'rules' },
+            { id: 'rules_news', name: 'Новости / Правила', desc: 'Регламент • ЛИГИ РАЙОНА ПАРХАР', icon: 'rules' },
             { id: 'settings', name: 'Настройки', desc: 'Тема, сортировка и данные', icon: 'settings' }
         ];
 
@@ -548,7 +573,7 @@
             };
         }
 
-        // Migration helper: strips deprecated division_2_farkhor and ensures league_2_district is in favorites
+        // Migration helper: cleanly migrates legacy IDs into first_league_farkhor and second_league_farkhor
         function sanitizeAndMigrateStore(rawObj) {
             const base = createCleanEmptyStore();
             const parsed = rawObj && typeof rawObj === 'object' ? rawObj : {};
@@ -562,20 +587,32 @@
             }
 
             const cleanedTeams = (Array.isArray(parsed.teams) ? parsed.teams : [])
-                .filter(t => t && t.leagueId !== 'division_2_farkhor');
+                .filter(t => t && typeof t === 'object')
+                .map(t => ({
+                    ...t,
+                    leagueId: remapLegacyLeagueId(t.leagueId)
+                }));
 
             const validTeamIds = new Set(cleanedTeams.map(t => t.id));
 
             const cleanedMatches = (Array.isArray(parsed.matches) ? parsed.matches : [])
-                .filter(m => m && m.leagueId !== 'division_2_farkhor');
+                .filter(m => m && typeof m === 'object')
+                .map(m => ({
+                    ...m,
+                    leagueId: remapLegacyLeagueId(m.leagueId)
+                }));
+
+            const remappedFavs = (Array.isArray(parsed.favoriteLeagues) ? parsed.favoriteLeagues : [])
+                .map(id => remapLegacyLeagueId(id))
+                .filter(Boolean);
 
             const cleanedFavLeagues = Array.from(new Set([
-                ...(Array.isArray(parsed.favoriteLeagues) ? parsed.favoriteLeagues : []),
-                ...DEFAULT_FAVORITE_LEAGUES
-            ])).filter(id => id && id !== 'division_2_farkhor');
+                ...DEFAULT_FAVORITE_LEAGUES,
+                ...remappedFavs
+            ]));
 
             const cleanedCustomLeagues = (Array.isArray(parsed.customLeagues) ? parsed.customLeagues : [])
-                .filter(c => c && c.id !== 'division_2_farkhor' && !/дивизион\s*2/i.test(String(c.name || '')));
+                .filter(c => c && typeof c === 'object');
 
             return {
                 teams: cleanedTeams,
@@ -636,6 +673,8 @@
                 const raw =
                     window.localStorage.getItem(STORAGE_KEY) ||
                     window.localStorage.getItem(FALLBACK_KEY) ||
+                    window.localStorage.getItem('varzid_futbol_farkhor_v9_parkhar_first_second') ||
+                    window.localStorage.getItem('varzid_futbol_farkhor_v8_farkhor_fav') ||
                     window.localStorage.getItem('varzid_futbol_farkhor_v7_clean') ||
                     window.localStorage.getItem('varzid_futbol_farkhor_v6_clean');
                 if (raw) {
@@ -840,51 +879,51 @@
 
         function getAllLeagues() {
             const custom = Array.isArray(store.customLeagues) ? store.customLeagues : [];
-            const customMeta = custom
-                .filter(c => c && c.id !== 'division_2_farkhor' && !/дивизион\s*2/i.test(String(c.name || '')))
-                .map(c => ({
-                    id: c.id,
-                    name: String(c.name || 'Соревнование Фархора').trim(),
-                    subtitle: c.subtitle || 'ФАРХОР',
-                    parentLabel: 'СОРЕВНОВАНИЯ ФАРХОРА И РАЙОНА',
-                    category: 'custom',
-                    icon: 'trophy',
-                    favorite: false,
-                    maxTeams: 64
-                }));
+            const customMeta = custom.map((c, index) => ({
+                id: c.id,
+                name: String(c.name || 'Соревнование Фархора').trim(),
+                subtitle: c.subtitle || 'ЛИГИ РАЙОНА ПАРХАР',
+                parentLabel: 'ЛИГИ РАЙОНА ПАРХАР',
+                tierRank: 10 + index,
+                category: 'custom',
+                icon: 'trophy',
+                favorite: false,
+                maxTeams: 64
+            }));
             return [...DEFAULT_LEAGUES_META, ...customMeta];
         }
 
         function getLeagueInfo(leagueId) {
-            if (!leagueId || leagueId === 'division_2_farkhor') {
-                return DEFAULT_LEAGUES_META[0];
-            }
+            const remapped = remapLegacyLeagueId(leagueId);
             const all = getAllLeagues();
-            return all.find(l => l.id === leagueId) || DEFAULT_LEAGUES_META[0];
+            return all.find(l => l.id === remapped) || DEFAULT_LEAGUES_META[0];
         }
 
         function isLeagueFavorite(leagueId) {
-            if (!leagueId || leagueId === 'division_2_farkhor') return false;
-            const favs = Array.isArray(store.favoriteLeagues) ? store.favoriteLeagues : DEFAULT_FAVORITE_LEAGUES;
-            return favs.includes(leagueId);
+            const remapped = remapLegacyLeagueId(leagueId);
+            if (!remapped) return false;
+            const favs = Array.isArray(store.favoriteLeagues) ? store.favoriteLeagues.map(remapLegacyLeagueId) : DEFAULT_FAVORITE_LEAGUES;
+            return favs.includes(remapped);
         }
 
         function toggleFavoriteLeague(leagueId) {
-            if (!leagueId || leagueId === 'division_2_farkhor') return;
-            const info = getLeagueInfo(leagueId);
+            const remapped = remapLegacyLeagueId(leagueId);
+            if (!remapped) return;
+            const info = getLeagueInfo(remapped);
             if (!Array.isArray(store.favoriteLeagues)) {
                 store.favoriteLeagues = [...DEFAULT_FAVORITE_LEAGUES];
             }
-            const idx = store.favoriteLeagues.indexOf(leagueId);
+            store.favoriteLeagues = store.favoriteLeagues.map(remapLegacyLeagueId);
+            const idx = store.favoriteLeagues.indexOf(remapped);
             if (idx >= 0) {
-                if (DEFAULT_FAVORITE_LEAGUES.includes(leagueId)) {
+                if (DEFAULT_FAVORITE_LEAGUES.includes(remapped)) {
                     notifyToast(`«${info.name}» закреплена в Избранном`);
                     return;
                 }
                 store.favoriteLeagues.splice(idx, 1);
                 notifyToast(`«${info.name}» убрана из Избранного`);
             } else {
-                store.favoriteLeagues.push(leagueId);
+                store.favoriteLeagues.push(remapped);
                 notifyToast(`★ «${info.name}» добавлена в Избранное`);
             }
             uiState.favoriteLeagues = [...store.favoriteLeagues];
@@ -893,9 +932,12 @@
         }
 
         function getLeagueSortOrder(leagueId) {
-            if (leagueId === 'division_2_farkhor') return 9999;
-            const idx = DEFAULT_LEAGUES_META.findIndex(l => l.id === leagueId);
-            return idx >= 0 ? idx : 999;
+            const remapped = remapLegacyLeagueId(leagueId);
+            if (remapped === 'higher_farkhor') return 1;
+            if (remapped === 'first_league_farkhor') return 2;
+            if (remapped === 'second_league_farkhor') return 3;
+            const idx = DEFAULT_LEAGUES_META.findIndex(l => l.id === remapped);
+            return idx >= 0 ? idx + 1 : 999;
         }
 
         function getHigherLeagueTargetSize() {
@@ -950,7 +992,7 @@
             const created = {
                 id: uid('tm'),
                 name: clean,
-                leagueId: leagueId || 'higher_farkhor',
+                leagueId: remapLegacyLeagueId(leagueId) || 'higher_farkhor',
                 stage: '',
                 votes: 0
             };
@@ -980,60 +1022,69 @@
         }
 
         function isRegionalLeague(leagueId) {
+            const id = remapLegacyLeagueId(leagueId);
             return (
-                leagueId === 'region_east' ||
-                leagueId === 'region_west' ||
-                leagueId === 'region_north' ||
-                leagueId === 'region_south'
+                id === 'region_east' ||
+                id === 'region_west' ||
+                id === 'region_north' ||
+                id === 'region_south'
             );
         }
 
+        // Zone color badges reflecting tier hierarchy:
+        // Высшая лига Фархора: 1-4 stay, 5-10 survival, 11-16 relegation
+        // Первая лига (higher district tier): 1-2 advance toward Высшая лига Фархора, 3 playoff, bottom 2 relegate to Вторая лига
+        // Вторая лига (lower district tier): 1-2 advance to Первая лига
         function getZoneBadgeForPosition(leagueId, posIndex, totalTeams) {
-            if (leagueId === 'higher_farkhor') {
+            const id = remapLegacyLeagueId(leagueId);
+            if (id === 'higher_farkhor') {
                 if (posIndex < 4) return { bg: '#16a34a', fg: '#ffffff' };
                 if (posIndex < 10) return { bg: '#d97706', fg: '#ffffff' };
                 if (totalTeams > 10 && posIndex >= 10) return { bg: '#e11d48', fg: '#ffffff' };
                 return null;
             }
-            if (leagueId === 'league_2_district') {
-                if (posIndex < 2) return { bg: '#16a34a', fg: '#ffffff' };
-                return null;
-            }
-            if (isRegionalLeague(leagueId)) {
-                if (posIndex < 2) return { bg: '#16a34a', fg: '#ffffff' };
-                if (posIndex === 2) return { bg: '#d97706', fg: '#ffffff' };
-                return null;
-            }
-            if (leagueId === 'district_1_farkhor') {
+            if (id === 'first_league_farkhor') {
                 if (posIndex < 2) return { bg: '#16a34a', fg: '#ffffff' };
                 if (posIndex === 2) return { bg: '#d97706', fg: '#ffffff' };
                 if (totalTeams >= 4 && posIndex >= totalTeams - 2) return { bg: '#e11d48', fg: '#ffffff' };
+                return null;
+            }
+            if (id === 'second_league_farkhor') {
+                if (posIndex < 2) return { bg: '#16a34a', fg: '#ffffff' };
+                return null;
+            }
+            if (isRegionalLeague(id)) {
+                if (posIndex < 2) return { bg: '#16a34a', fg: '#ffffff' };
+                if (posIndex === 2) return { bg: '#d97706', fg: '#ffffff' };
                 return null;
             }
             return null;
         }
 
         function renderColorCubeLegendBlock(leagueId) {
-            if (isFriendlyLeague(leagueId)) return '';
+            const id = remapLegacyLeagueId(leagueId);
+            if (isFriendlyLeague(id)) return '';
             let items = [];
-            if (leagueId === 'higher_farkhor') {
+            if (id === 'higher_farkhor') {
                 items = [
                     { color: '#16a34a', text: '1–4 места — остаются в Высшей лиге Фархора' },
                     { color: '#d97706', text: '5–10 места — борьба за выживание' },
                     { color: '#e11d48', text: '11–16 места — зона вылета' }
                 ];
-            } else if (leagueId === 'league_2_district') {
-                items = [{ color: '#16a34a', text: '1–2 места — выход в Лигу 1 района • Райони Фархор' }];
-            } else if (isRegionalLeague(leagueId)) {
+            } else if (id === 'first_league_farkhor') {
+                items = [
+                    { color: '#16a34a', text: '1–2 места — выход в Высшую лигу Фархора • ЛИГИ РАЙОНА ПАРХАР' },
+                    { color: '#d97706', text: '3-е место — стыковые матчи (выше Второй лиги)' },
+                    { color: '#e11d48', text: 'Нижние места — переход во Вторую лигу' }
+                ];
+            } else if (id === 'second_league_farkhor') {
+                items = [
+                    { color: '#16a34a', text: '1–2 места — выход в Первую лигу • ЛИГИ РАЙОНА ПАРХАР' }
+                ];
+            } else if (isRegionalLeague(id)) {
                 items = [
                     { color: '#16a34a', text: '1–2 места — выход в Высшую лигу Фархора' },
                     { color: '#d97706', text: '3-е место — плей-офф региональных лиг' }
-                ];
-            } else if (leagueId === 'district_1_farkhor') {
-                items = [
-                    { color: '#16a34a', text: '1–2 места — выход в Высшую лигу Фархора' },
-                    { color: '#d97706', text: '3-е место — стыки / плей-офф' },
-                    { color: '#e11d48', text: 'Нижние места — зона вылета' }
                 ];
             } else {
                 items = [{ color: '#16a34a', text: 'Лидеры таблицы' }];
@@ -1055,14 +1106,15 @@
         }
 
         function computeLeagueStandings(leagueId) {
-            if (!isOfficialRatingLeague(leagueId)) return [];
-            const leagueTeams = (store.teams || []).filter(t => t.leagueId === leagueId);
+            const id = remapLegacyLeagueId(leagueId);
+            if (!isOfficialRatingLeague(id)) return [];
+            const leagueTeams = (store.teams || []).filter(t => remapLegacyLeagueId(t.leagueId) === id);
             const statsMap = {};
             leagueTeams.forEach(t => {
                 statsMap[t.id] = {
                     id: t.id,
                     name: String(t.name || 'Команда'),
-                    leagueId: t.leagueId,
+                    leagueId: id,
                     stage: t.stage || '',
                     played: 0, w: 0, d: 0, l: 0,
                     gf: 0, ga: 0, gd: 0, pts: 0,
@@ -1072,7 +1124,7 @@
             });
 
             const finishedMatches = (store.matches || []).filter(m =>
-                m.leagueId === leagueId &&
+                remapLegacyLeagueId(m.leagueId) === id &&
                 m.status === 'FT' &&
                 m.homeScore !== null &&
                 m.awayScore !== null &&
@@ -1132,8 +1184,9 @@
             (store.teams || [])
                 .filter(t => isOfficialRatingLeague(t.leagueId))
                 .forEach(t => {
+                    const remapped = remapLegacyLeagueId(t.leagueId);
                     statsMap[t.id] = {
-                        id: t.id, name: String(t.name || 'Команда'), leagueId: t.leagueId, stage: t.stage || '',
+                        id: t.id, name: String(t.name || 'Команда'), leagueId: remapped, stage: t.stage || '',
                         played: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0,
                         rating: BASE_RATING, delta: 0
                     };
@@ -1206,15 +1259,16 @@
         }
 
         function computeAutomaticBracketProgression(leagueId) {
-            if (isFriendlyLeague(leagueId)) {
+            const id = remapLegacyLeagueId(leagueId);
+            if (isFriendlyLeague(id)) {
                 return { currentStage: 'Товарищеские встречи', orderedTeams: [], winners: [], pairs: [] };
             }
-            const standings = computeLeagueStandings(leagueId);
-            const leagueTeams = (store.teams || []).filter(t => t.leagueId === leagueId);
+            const standings = computeLeagueStandings(id);
+            const leagueTeams = (store.teams || []).filter(t => remapLegacyLeagueId(t.leagueId) === id);
             const orderedTeams = standings.length > 0 ? standings : leagueTeams;
 
             const finishedMatches = (store.matches || []).filter(m =>
-                m.leagueId === leagueId &&
+                remapLegacyLeagueId(m.leagueId) === id &&
                 m.status === 'FT' &&
                 m.homeScore !== null &&
                 m.awayScore !== null
@@ -1371,7 +1425,7 @@
 
         function openLeagueView(leagueId, tab = 'table') {
             setDrawerOpen(false);
-            const targetLeague = leagueId || 'higher_farkhor';
+            const targetLeague = remapLegacyLeagueId(leagueId) || 'higher_farkhor';
             uiState.view = 'league';
             uiState.activeLeagueId = targetLeague;
             // Friendly matches never open standings table or bracket
@@ -1578,12 +1632,21 @@
 
         function renderTournamentListRow(lg, countVal) {
             const starred = isLeagueFavorite(lg.id);
+            const tierBadge = lg.id === 'first_league_farkhor'
+                ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-[#16a34a] text-[9px] font-extrabold uppercase shrink-0">I ур.</span>`
+                : lg.id === 'second_league_farkhor'
+                ? `<span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-[#38bdf8] text-[9px] font-extrabold uppercase shrink-0">II ур.</span>`
+                : '';
+
             return `
                 <div onclick="safeCall(() => openLeagueView('${lg.id}', 'table'))" class="w-full vz-match-row border-b px-3.5 py-3 flex items-center justify-between gap-3 text-left cursor-pointer transition">
                     <div class="flex items-center gap-3 min-w-0">
                         ${getIconByKind(lg.icon)}
                         <div class="min-w-0">
-                            <div class="text-[14px] font-bold leading-snug truncate">${escapeText(lg.name)}</div>
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="text-[14px] font-bold leading-snug truncate">${escapeText(lg.name)}</span>
+                                ${tierBadge}
+                            </div>
                             <div class="text-[10px] font-semibold vz-subtext uppercase tracking-wide truncate mt-0.5">${escapeText(lg.subtitle)}</div>
                         </div>
                     </div>
@@ -1601,17 +1664,20 @@
 
         function renderHomeView(main) {
             if (uiState.activeTab === 'favorites') {
-                const favLeagues = getAllLeagues().filter(l => isLeagueFavorite(l.id));
+                // Always keep "Высшая лига Фархора" first at the very top, followed by "Первая лига" and "Вторая лига"
+                const favLeagues = getAllLeagues()
+                    .filter(l => isLeagueFavorite(l.id))
+                    .sort((a, b) => getLeagueSortOrder(a.id) - getLeagueSortOrder(b.id));
                 const favMatches = getFilteredMatches();
 
                 main.innerHTML = `
                     <div>
                         <div class="vz-section-header border-y px-3.5 py-2 flex items-center justify-between">
-                            <span class="text-[11px] font-bold tracking-wider uppercase">ИЗБРАННЫЕ СОРЕВНОВАНИЯ • ФАРХОР И РАЙОН</span>
+                            <span class="text-[11px] font-bold tracking-wider uppercase">ИЗБРАННЫЕ СОРЕВНОВАНИЯ • ЛИГИ РАЙОНА ПАРХАР</span>
                             <span class="text-[10px] font-bold">${favLeagues.length}</span>
                         </div>
                         <div>
-                            ${favLeagues.map(lg => renderTournamentListRow(lg, (store.teams || []).filter(t => t.leagueId === lg.id).length)).join('')}
+                            ${favLeagues.map(lg => renderTournamentListRow(lg, (store.teams || []).filter(t => remapLegacyLeagueId(t.leagueId) === lg.id).length)).join('')}
                         </div>
 
                         <div class="vz-section-header border-y px-3.5 py-2 flex items-center justify-between">
@@ -1621,7 +1687,7 @@
                         <div>
                             ${favMatches.length > 0
                                 ? favMatches.map(renderMatchRow).join('')
-                                : `<div class="p-4 text-center text-xs vz-subtext">Выберите «Лига 2 района» выше или отметьте команды ★, чтобы следить за матчами.</div>`
+                                : `<div class="p-4 text-center text-xs vz-subtext">Выберите «Высшая лига Фархора», «Первая лига» или «Вторая лига» выше или отметьте команды ★, чтобы следить за матчами.</div>`
                             }
                         </div>
                     </div>
@@ -1630,27 +1696,33 @@
             }
 
             if (uiState.activeTab === 'tournaments') {
-                const leagues = getAllLeagues();
-                const featured = leagues.filter(l => isLeagueFavorite(l.id));
-                const others = leagues.filter(l => !isLeagueFavorite(l.id));
+                // Keep "Высшая лига Фархора" first at the top, followed by "Первая лига" and "Вторая лига"
+                const leagues = getAllLeagues().sort((a, b) => getLeagueSortOrder(a.id) - getLeagueSortOrder(b.id));
+                const topAndParkharLeagues = leagues.filter(l =>
+                    l.id === 'higher_farkhor' || l.id === 'first_league_farkhor' || l.id === 'second_league_farkhor'
+                );
+                const otherLeagues = leagues.filter(l =>
+                    l.id !== 'higher_farkhor' && l.id !== 'first_league_farkhor' && l.id !== 'second_league_farkhor'
+                );
 
                 main.innerHTML = `
                     <div>
                         <div class="vz-section-header border-y px-3.5 py-2 flex items-center justify-between">
-                            <span class="text-[11px] font-bold tracking-wider uppercase">ИЗБРАННЫЕ СОРЕВНОВАНИЯ • ФАРХОР И РАЙОН</span>
+                            <span class="text-[11px] font-bold tracking-wider uppercase">ИЗБРАННЫЕ СОРЕВНОВАНИЯ • ЛИГИ РАЙОНА ПАРХАР</span>
+                            <span class="text-[10px] font-bold">Высшая • I • II</span>
+                        </div>
+                        <div>
+                            ${topAndParkharLeagues.map(lg => renderTournamentListRow(lg, (store.teams || []).filter(t => remapLegacyLeagueId(t.leagueId) === lg.id).length)).join('')}
+                        </div>
+
+                        <div class="vz-section-header border-y px-3.5 py-2 flex items-center justify-between">
+                            <span class="text-[11px] font-bold tracking-wider uppercase">СОРЕВНОВАНИЯ ФАРХОРА И РЕГИОНОВ</span>
                             <button type="button" onclick="safeCall(() => openAdminModal('leagues', getDefaultLeagueId()))" class="text-[10px] font-bold underline cursor-pointer">
                                 + Лига
                             </button>
                         </div>
                         <div>
-                            ${featured.map(lg => renderTournamentListRow(lg, (store.teams || []).filter(t => t.leagueId === lg.id).length)).join('')}
-                        </div>
-
-                        <div class="vz-section-header border-y px-3.5 py-2 text-[11px] font-bold tracking-wider uppercase">
-                            СОРЕВНОВАНИЯ ФАРХОРА И РАЙОНА
-                        </div>
-                        <div>
-                            ${others.map(lg => renderTournamentListRow(lg, (store.matches || []).filter(m => m.leagueId === lg.id).length)).join('')}
+                            ${otherLeagues.map(lg => renderTournamentListRow(lg, (store.matches || []).filter(m => remapLegacyLeagueId(m.leagueId) === lg.id).length)).join('')}
                         </div>
                     </div>
                 `;
@@ -1668,22 +1740,23 @@
 
             const grouped = {};
             matches.forEach(m => {
-                const lid = m.leagueId && m.leagueId !== 'division_2_farkhor' ? m.leagueId : 'higher_farkhor';
+                const lid = remapLegacyLeagueId(m.leagueId) || 'higher_farkhor';
                 if (!grouped[lid]) grouped[lid] = [];
                 grouped[lid].push(m);
             });
 
-            // Always order "Высшая лига Фархора" first ahead of "Лига 1 района"
+            // Orders Высшая лига Фархора -> Первая лига -> Вторая лига
             const sortedGroups = Object.entries(grouped).sort((a, b) => getLeagueSortOrder(a[0]) - getLeagueSortOrder(b[0]));
 
             main.innerHTML = sortedGroups.map(([leagueId, leagueMatches]) => {
                 const info = getLeagueInfo(leagueId);
+                const isParkharTier = leagueId === 'first_league_farkhor' || leagueId === 'second_league_farkhor';
                 return `
                     <div>
                         <div onclick="safeCall(() => openLeagueView('${leagueId}', 'table'))" class="vz-section-header border-y px-3.5 py-2 flex items-center justify-between gap-2 cursor-pointer">
                             <div class="flex items-center gap-2 min-w-0">
                                 ${getIconByKind(info.icon)}
-                                <span class="text-[11px] font-bold tracking-wider uppercase truncate">${escapeText(info.name)}</span>
+                                <span class="text-[11px] font-bold tracking-wider uppercase truncate">${isParkharTier ? `ЛИГИ РАЙОНА ПАРХАР • ${escapeText(info.name)}` : escapeText(info.name)}</span>
                             </div>
                             <span class="text-[11px] font-bold shrink-0">${leagueMatches.length}</span>
                         </div>
@@ -1694,9 +1767,9 @@
         }
 
         function renderLeagueView(main) {
-            const leagueId = uiState.activeLeagueId || 'higher_farkhor';
+            const leagueId = remapLegacyLeagueId(uiState.activeLeagueId) || 'higher_farkhor';
             const info = getLeagueInfo(leagueId);
-            const leagueMatches = (store.matches || []).filter(m => m.leagueId === leagueId);
+            const leagueMatches = (store.matches || []).filter(m => remapLegacyLeagueId(m.leagueId) === leagueId);
 
             // Friendly matches never show standings table or bracket
             if (isFriendlyLeague(leagueId)) {
@@ -1731,7 +1804,8 @@
             }
 
             const standings = computeLeagueStandings(leagueId);
-            const leagueTeams = (store.teams || []).filter(t => t.leagueId === leagueId);
+            const leagueTeams = (store.teams || []).filter(t => remapLegacyLeagueId(t.leagueId) === leagueId);
+            const isParkharTier = leagueId === 'first_league_farkhor' || leagueId === 'second_league_farkhor';
 
             main.innerHTML = `
                 <div class="p-3 space-y-3">
@@ -1739,6 +1813,7 @@
                         <div class="flex items-center gap-2.5 min-w-0">
                             ${getIconByKind(info.icon)}
                             <div class="min-w-0">
+                                ${isParkharTier ? `<div class="text-[9px] font-extrabold uppercase text-[#38bdf8] tracking-wider">ЛИГИ РАЙОНА ПАРХАР</div>` : ''}
                                 <div class="text-sm font-bold truncate">${escapeText(info.name)}</div>
                                 <div class="text-[10px] vz-subtext truncate">${escapeText(info.subtitle)}</div>
                             </div>
@@ -1919,10 +1994,10 @@
                     <div class="p-3 space-y-3">
                         <div class="vz-card border rounded-xl p-3 flex items-center justify-between">
                             <div>
-                                <div class="text-sm font-bold">Команды Фархора и района</div>
+                                <div class="text-sm font-bold">Команды • ЛИГИ РАЙОНА ПАРХАР</div>
                                 <div class="text-[10px] vz-subtext">Всего: ${teamsList.length}</div>
                             </div>
-                            <button type="button" onclick="safeCall(() => openAdminModal('teams', 'higher_farkhor'))" class="px-3 py-1.5 rounded-lg bg-[#16a34a] text-white text-[11px] font-bold cursor-pointer">+ Команда</button>
+                            <button type="button" onclick="safeCall(() => openAdminModal('teams', 'first_league_farkhor'))" class="px-3 py-1.5 rounded-lg bg-[#16a34a] text-white text-[11px] font-bold cursor-pointer">+ Команда</button>
                         </div>
                         ${teamsList.length === 0 ? `
                             <div class="vz-card border rounded-xl p-4 text-center text-xs vz-subtext">Команд пока нет. Нажмите «+ Команда».</div>
@@ -2138,7 +2213,7 @@
                     <div class="p-3 space-y-3">
                         <div class="vz-card border rounded-xl p-3 space-y-2">
                             <div class="text-sm font-bold">Голосование болельщиков</div>
-                            <div class="text-[10px] vz-subtext">Команды Фархора и района</div>
+                            <div class="text-[10px] vz-subtext">Команды Фархора • ЛИГИ РАЙОНА ПАРХАР</div>
                             <input type="text" value="${escapeText(uiState.pollSearch)}" oninput="safeCall((e) => { uiState.pollSearch = e.target.value; renderAll(); })" placeholder="Найти команду..." class="w-full vz-input border rounded-lg px-3 py-2 text-xs">
                         </div>
                         ${teams.length === 0 ? `
@@ -2171,13 +2246,14 @@
                 main.innerHTML = `
                     <div class="p-3 space-y-3">
                         <div class="vz-card border rounded-xl p-3.5 space-y-2">
-                            <div class="text-sm font-bold">Новости и Регламент лиг Фархора</div>
+                            <div class="text-sm font-bold">Новости и Регламент • ЛИГИ РАЙОНА ПАРХАР</div>
                             <div class="text-xs vz-subtext leading-relaxed">
-                                Высшая лига Фархора (16 команд): 1–4 места остаются в Высшей лиге Фархора, 5–10 места — борьба за выживание, 11–16 места — зона вылета. Товарищеские матчи проводятся без таблицы и сетки.
+                                В системе представлены Высшая лига Фархора (16 команд: 1–4 места остаются, 5–10 — выживание, 11–16 — вылет), а также Первая лига (высший уровень района) и Вторая лига (второй уровень района) в разделе «ЛИГИ РАЙОНА ПАРХАР». Товарищеские матчи проводятся без таблицы и сетки.
                             </div>
                         </div>
                         ${renderColorCubeLegendBlock('higher_farkhor')}
-                        ${renderColorCubeLegendBlock('district_1_farkhor')}
+                        ${renderColorCubeLegendBlock('first_league_farkhor')}
+                        ${renderColorCubeLegendBlock('second_league_farkhor')}
                         ${renderColorCubeLegendBlock('region_east')}
                     </div>
                 `;
@@ -2199,6 +2275,11 @@
             const st = (store.stadiums || []).find(s => s.id === stadiumId);
             if (!st) return;
             if (!Array.isArray(store.bookings)) store.bookings = [];
+            const alreadyBooked = store.bookings.some(b => b.stadiumId === stadiumId && b.slot === slot);
+            if (alreadyBooked) {
+                notifyToast('Этот слот уже забронирован');
+                return;
+            }
             store.bookings.push({
                 id: uid('bk'),
                 stadiumId: st.id,
@@ -2332,19 +2413,19 @@
         function openAdminModal(tab = 'teams', leagueId = 'higher_farkhor') {
             setDrawerOpen(false);
             uiState.adminTab = tab;
-            uiState.adminLeagueId = leagueId || 'higher_farkhor';
-            const leagues = getAllLeagues();
+            uiState.adminLeagueId = remapLegacyLeagueId(leagueId) || 'higher_farkhor';
+            const leagues = getAllLeagues().sort((a, b) => getLeagueSortOrder(a.id) - getLeagueSortOrder(b.id));
             const allTeams = store.teams || [];
             const leagueTeams = isFriendlyLeague(uiState.adminLeagueId)
                 ? allTeams
-                : allTeams.filter(t => t.leagueId === uiState.adminLeagueId);
+                : allTeams.filter(t => remapLegacyLeagueId(t.leagueId) === uiState.adminLeagueId);
 
             showModal(`
                 <div class="p-4 space-y-3">
                     <div class="flex items-center justify-between border-b pb-2.5">
                         <div>
                             <div class="text-sm font-bold">Панель администратора</div>
-                            <div class="text-[10px] vz-subtext">Фархор • Райони Фархор</div>
+                            <div class="text-[10px] vz-subtext">Фархор • ЛИГИ РАЙОНА ПАРХАР</div>
                         </div>
                         <button type="button" onclick="safeCall(closeModal)" class="px-2.5 py-1 rounded-lg vz-pill border text-xs font-semibold cursor-pointer">Закрыть</button>
                     </div>
@@ -2467,7 +2548,7 @@
                         </div>
                     ` : `
                         <div class="vz-card border rounded-xl p-3 space-y-2">
-                            <div class="text-xs font-bold">Создать соревнование Фархора</div>
+                            <div class="text-xs font-bold">Создать соревнование • ЛИГИ РАЙОНА ПАРХАР</div>
                             <input type="text" id="adm-custom-league-name" placeholder="Название лиги или турнира" class="w-full vz-input border rounded-lg px-3 py-2 text-xs">
                             <button type="button" onclick="safeCall(adminAddCustomLeague)" class="w-full py-2 rounded-lg bg-[#16a34a] text-white text-xs font-bold cursor-pointer">Создать</button>
                         </div>
@@ -2588,7 +2669,7 @@
             const newTeam = {
                 id: uid('tm'),
                 name: rawName,
-                leagueId: uiState.adminLeagueId || 'higher_farkhor',
+                leagueId: remapLegacyLeagueId(uiState.adminLeagueId) || 'higher_farkhor',
                 stage: stageEl ? stageEl.value.trim() : '',
                 votes: 0
             };
@@ -2606,7 +2687,7 @@
         }
 
         function adminAddMatch() {
-            const targetLeague = uiState.adminLeagueId || 'higher_farkhor';
+            const targetLeague = remapLegacyLeagueId(uiState.adminLeagueId) || 'higher_farkhor';
             const homeRaw = (document.getElementById('adm-home-club')?.value || '').trim();
             const awayRaw = (document.getElementById('adm-away-club')?.value || '').trim();
 
@@ -2650,7 +2731,7 @@
         }
 
         function adminAddPlayer() {
-            const targetLeague = uiState.adminLeagueId || 'higher_farkhor';
+            const targetLeague = remapLegacyLeagueId(uiState.adminLeagueId) || 'higher_farkhor';
             const name = (document.getElementById('adm-player-name')?.value || '').trim();
             const clubRaw = (document.getElementById('adm-player-club')?.value || '').trim();
             const position = document.getElementById('adm-player-pos')?.value || 'Игрок';
@@ -2679,7 +2760,7 @@
         }
 
         function adminAddTransfer() {
-            const targetLeague = uiState.adminLeagueId || 'higher_farkhor';
+            const targetLeague = remapLegacyLeagueId(uiState.adminLeagueId) || 'higher_farkhor';
             const playerName = (document.getElementById('adm-tr-player')?.value || '').trim();
             const fromRaw = (document.getElementById('adm-tr-from')?.value || '').trim();
             const toRaw = (document.getElementById('adm-tr-to')?.value || '').trim();
@@ -2768,7 +2849,7 @@
             }
             const id = uid('lg');
             if (!Array.isArray(store.customLeagues)) store.customLeagues = [];
-            store.customLeagues.push({ id, name, subtitle: 'ФАРХОР' });
+            store.customLeagues.push({ id, name, subtitle: 'ЛИГИ РАЙОНА ПАРХАР' });
             uiState.adminLeagueId = id;
             saveState(store);
             renderAll();
