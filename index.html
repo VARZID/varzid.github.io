@@ -207,7 +207,7 @@
 
     <div id="vz-shell" class="w-full max-w-[430px] min-h-screen flex flex-col relative border-x pb-20 shadow-2xl">
 
-        <!-- Top header bar with quick language switcher and navigation actions -->
+        <!-- Top header bar with back, VARZID brand, search, and settings -->
         <header class="sticky top-0 z-30 border-b px-3.5 py-2.5 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
                 <button type="button" id="btn-back" onclick="safeRun(goBack)" class="hidden min-w-[34px] min-h-[34px] items-center justify-center rounded-full vz-chip border active:scale-95 transition cursor-pointer shrink-0">
@@ -233,9 +233,6 @@
             </div>
 
             <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" id="btn-lang-toggle" onclick="safeRun(toggleLanguage)" class="min-h-[34px] px-2.5 flex items-center justify-center rounded-full vz-chip border text-[11px] font-extrabold active:scale-95 transition cursor-pointer">
-                    RU / ТҶ
-                </button>
                 <button type="button" id="btn-search" onclick="safeRun(openSearch)" class="min-w-[34px] min-h-[34px] flex items-center justify-center rounded-full vz-chip border active:scale-95 transition cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -310,10 +307,12 @@
 
     <script>
         /**
-         * VARZID Platform (varzid.github.io)
+         * VARZID Platform
          * - Strict 1:1 language isolation:
          *   * 'ru' => strictly Russian with "Пархар"
          *   * 'tg' => strictly Tajik with "Фархор"
+         * - Language selector ("Русский" / "Тоҷикӣ") lives inside Settings (Настройка / Танзимот)
+         *   and persists in localStorage
          * - Zero betting, gambling, or odds terminology anywhere
          * - Full competition hierarchy:
          *   * Суперкубок Пархар / Суперҷоми Фархор directly above Кубок Пархар / Ҷоми Фархор
@@ -336,7 +335,7 @@
          * - Dynamic МАТЧ / 1-Й ТАЙМ / 2-Й ТАЙМ (and Tajik equivalents) toggles with pass count sub-captions in СТАТИСТИКА / ОМОР
          * - Full localStorage persistence
          */
-        const STORAGE_KEY = 'varzid_platform_v107';
+        const STORAGE_KEY = 'varzid_platform_v108';
         const MAX_CUP_TEAMS = 100;
 
         const STRINGS = {
@@ -348,7 +347,7 @@
                 seasonEnd: '30.05.',
                 back: 'Назад',
                 search: 'Поиск',
-                settings: 'Настройки',
+                settings: 'Настройка',
                 close: 'Закрыть',
                 tabAll: 'Все игры',
                 tabLive: 'LIVE',
@@ -450,7 +449,6 @@
                 overviewGamesTitle: 'Игры',
                 showMoreMatches: 'Показать больше матчей',
                 showLessMatches: 'Скрыть часть матчей',
-                viewAll: 'Все',
                 subLive: 'ТАБЛИЦА LIVE',
                 subTotal: 'ИТОГО',
                 subScorers: 'БОМБАРДИРЫ',
@@ -495,7 +493,7 @@
                 searchPlaceholder: 'Команда или турнир...',
                 searchStart: 'Введите название для поиска.',
                 searchNotFound: 'Ничего не найдено.',
-                settingsTitle: 'Настройки',
+                settingsTitle: 'Настройка',
                 langLabel: 'Язык',
                 langRu: 'Русский',
                 langTg: 'Тоҷикӣ',
@@ -622,7 +620,6 @@
                 overviewGamesTitle: 'Бозиҳо',
                 showMoreMatches: 'Намоиши бозиҳои бештар',
                 showLessMatches: 'Пинҳон кардани қисме аз бозиҳо',
-                viewAll: 'Ҳама',
                 subLive: 'ҶАДВАЛИ ЗИНДА',
                 subTotal: 'УМУМӢ',
                 subScorers: 'НИШОНЗАНҲО',
@@ -1875,11 +1872,6 @@
             document.title = tr('pageTitle');
             document.body.classList.remove('theme-dark', 'theme-light');
             document.body.classList.add(state.theme === 'light' ? 'theme-light' : 'theme-dark');
-
-            const langBtn = document.getElementById('btn-lang-toggle');
-            if (langBtn) {
-                langBtn.textContent = currentLang() === 'tg' ? 'ТҶ' : 'RU';
-            }
 
             document.getElementById('btn-back').title = tr('back');
             document.getElementById('btn-search').title = tr('search');
@@ -3144,14 +3136,6 @@
             state.matchId = null;
             persistState();
             renderApp();
-        }
-
-        function toggleLanguage() {
-            const nextCode = currentLang() === 'ru' ? 'tg' : 'ru';
-            state.lang = nextCode;
-            persistState();
-            renderApp();
-            notify(nextCode === 'tg' ? tr('toastTg') : tr('toastRu'));
         }
 
         function openModal(html) {
