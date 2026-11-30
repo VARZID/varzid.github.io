@@ -35,7 +35,6 @@
         }
         body.theme-dark header,
         body.theme-dark #vz-date-bar,
-        body.theme-dark #vz-status-bar,
         body.theme-dark nav {
             background-color: #080c12;
             color: #f8fafc;
@@ -104,7 +103,6 @@
         }
         body.theme-light header,
         body.theme-light #vz-date-bar,
-        body.theme-light #vz-status-bar,
         body.theme-light nav {
             background-color: #ffffff;
             color: #0f172a;
@@ -250,9 +248,6 @@
         <!-- Date selector bar -->
         <div id="vz-date-bar" class="border-b grid grid-cols-7 text-center select-none"></div>
 
-        <!-- Status filter strip -->
-        <div id="vz-status-bar" class="border-b px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
-
         <!-- Main content area -->
         <main id="vz-main" class="flex-1 overflow-y-auto"></main>
 
@@ -314,6 +309,8 @@
          * - Language selector ("Русский" / "Тоҷикӣ") lives inside Settings (Настройка / Танзимот)
          *   and persists in localStorage
          * - Zero betting, gambling, or odds terminology anywhere
+         * - Clean Все игры / Ҳама бозиҳо header row below date bar, without extra filter buttons
+         * - In LIVE mode, leagues whose matches are finished (no active LIVE matches) are automatically hidden
          * - Full competition hierarchy:
          *   * Суперкубок Пархар / Суперҷоми Фархор directly above Кубок Пархар / Ҷоми Фархор
          *   * Кубок Пархар / Ҷоми Фархор up to 100 teams with bracket and top scorers views, and NO standings tab
@@ -335,13 +332,14 @@
          * - Dynamic МАТЧ / 1-Й ТАЙМ / 2-Й ТАЙМ (and Tajik equivalents) toggles with pass count sub-captions in СТАТИСТИКА / ОМОР
          * - Full localStorage persistence
          */
-        const STORAGE_KEY = 'varzid_platform_v108';
+        const STORAGE_KEY = 'varzid_platform_v109';
         const MAX_CUP_TEAMS = 100;
 
         const STRINGS = {
             ru: {
                 pageTitle: 'VARZID',
                 regionName: 'Пархар',
+                allGamesHeader: 'Все игры',
                 seasonLabel: '2026/2027',
                 seasonStart: '22.08.',
                 seasonEnd: '30.05.',
@@ -353,10 +351,6 @@
                 tabLive: 'LIVE',
                 tabFavorites: 'Избранное',
                 tabTournaments: 'Турниры',
-                filterAll: 'Все',
-                filterLive: 'LIVE',
-                filterFt: 'Завершённые',
-                filterNs: 'Расписание',
                 days: [
                     { id: '28.11', dow: 'СБ', date: '28.11.' },
                     { id: '29.11', dow: 'ВС', date: '29.11.' },
@@ -513,6 +507,7 @@
             tg: {
                 pageTitle: 'VARZID',
                 regionName: 'Фархор',
+                allGamesHeader: 'Ҳама бозиҳо',
                 seasonLabel: '2026/2027',
                 seasonStart: '22.08.',
                 seasonEnd: '30.05.',
@@ -524,10 +519,6 @@
                 tabLive: 'LIVE',
                 tabFavorites: 'Дӯстдошта',
                 tabTournaments: 'Мусобиқаҳо',
-                filterAll: 'Ҳама',
-                filterLive: 'LIVE',
-                filterFt: 'Анҷомёфта',
-                filterNs: 'Ҷадвал',
                 days: [
                     { id: '28.11', dow: 'ШБ', date: '28.11.' },
                     { id: '29.11', dow: 'ЯШ', date: '29.11.' },
@@ -876,7 +867,6 @@
                 theme: 'dark',
                 tab: 'all',
                 date: '01.12',
-                filter: 'ALL',
                 screen: 'home',
                 leagueId: null,
                 leagueTab: 'overview',
@@ -1398,9 +1388,9 @@
                         <div class="col-span-2 text-right">${esc(tr('colPen'))}</div>
                     </div>
                     <div class="divide-y">
-                        ${list.slice(0, 12).map((row, i) => `
+                        ${list.slice(0, 12).map((row, idx) => `
                             <div class="px-3 py-2.5 grid grid-cols-12 items-center text-xs">
-                                <div class="col-span-1 font-bold vz-muted">${i + 1}.</div>
+                                <div class="col-span-1 font-bold vz-muted">${idx + 1}.</div>
                                 <div class="col-span-7 min-w-0 pr-2">
                                     <div class="font-bold truncate">${esc(row.player)}</div>
                                     <div class="text-[10px] vz-muted truncate">${esc(row.team)}</div>
@@ -1856,14 +1846,12 @@
         function getFilteredMatches() {
             return state.matches.filter(m => {
                 if (state.tab === 'live') {
-                    if (m.status !== 'LIVE') return false;
-                } else if (state.tab === 'favorites') {
-                    if (!isTeamFavorite(m.home) && !isTeamFavorite(m.away)) return false;
-                } else {
-                    if (m.date !== state.date) return false;
+                    return m.status === 'LIVE';
                 }
-                if (state.filter !== 'ALL' && m.status !== state.filter) return false;
-                return true;
+                if (state.tab === 'favorites') {
+                    return isTeamFavorite(m.home) || isTeamFavorite(m.away);
+                }
+                return m.date === state.date;
             });
         }
 
@@ -1891,11 +1879,10 @@
             document.getElementById('nav-lbl-favorites').textContent = tr('tabFavorites');
             document.getElementById('nav-lbl-tournaments').textContent = tr('tabTournaments');
 
-            const showBars = state.screen === 'home' && state.tab !== 'tournaments';
+            const showDateBar = state.screen === 'home' && state.tab !== 'tournaments';
             const dateBar = document.getElementById('vz-date-bar');
-            const statusBar = document.getElementById('vz-status-bar');
 
-            if (showBars) {
+            if (showDateBar) {
                 dateBar.classList.remove('hidden');
                 dateBar.innerHTML = (tr('days') || []).map(d => {
                     const active = state.date === d.id;
@@ -1907,25 +1894,8 @@
                         </button>
                     `;
                 }).join('');
-
-                statusBar.classList.remove('hidden');
-                const chips = [
-                    { id: 'ALL', label: tr('filterAll') },
-                    { id: 'LIVE', label: tr('filterLive') },
-                    { id: 'FT', label: tr('filterFt') },
-                    { id: 'NS', label: tr('filterNs') }
-                ];
-                statusBar.innerHTML = chips.map(c => {
-                    const active = state.filter === c.id;
-                    return `
-                        <button type="button" onclick="safeRun(() => { state.filter = '${c.id}'; persistState(); renderApp(); })" class="px-3 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap cursor-pointer transition ${active ? 'vz-chip-active' : 'vz-chip'}">
-                            ${esc(c.label)}
-                        </button>
-                    `;
-                }).join('');
             } else {
                 dateBar.classList.add('hidden');
-                statusBar.classList.add('hidden');
             }
 
             const liveTotal = state.matches.filter(m => m.status === 'LIVE').length;
@@ -2054,25 +2024,47 @@
             }
 
             const matches = getFilteredMatches();
+            const liveCount = matches.filter(m => m.status === 'LIVE').length;
+            const totalCount = matches.length;
+
+            const topSummaryBar = `
+                <div class="vz-row border-b px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <svg class="w-4 h-4 vz-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <span class="text-[13px] font-extrabold truncate">${esc(tr('allGamesHeader'))}</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        ${liveCount > 0 ? `<span class="px-2 py-0.5 rounded bg-[#e11d48] text-white text-[10px] font-black">${liveCount}</span>` : ''}
+                        <span class="text-xs font-extrabold">${totalCount}</span>
+                    </div>
+                </div>
+            `;
+
             if (!matches.length) {
                 const emptyMsg = state.tab === 'live' ? tr('noLive') : tr('noMatches');
-                main.innerHTML = `<div class="p-5 text-center text-xs vz-muted">${esc(emptyMsg)}</div>`;
+                main.innerHTML = `${topSummaryBar}<div class="p-5 text-center text-xs vz-muted">${esc(emptyMsg)}</div>`;
                 return;
             }
 
+            /* Group matches by league; in LIVE mode only leagues with active LIVE matches remain */
             const groups = {};
             matches.forEach(m => {
                 if (!groups[m.leagueId]) groups[m.leagueId] = [];
                 groups[m.leagueId].push(m);
             });
 
-            const orderedIds = LEAGUES.map(l => l.id).filter(id => groups[id] && groups[id].length > 0);
-            main.innerHTML = orderedIds.map(id => {
+            const orderedIds = LEAGUES
+                .map(l => l.id)
+                .filter(id => Array.isArray(groups[id]) && groups[id].length > 0);
+
+            main.innerHTML = topSummaryBar + orderedIds.map(id => {
                 const lg = getLeague(id);
                 const rows = groups[id];
                 const defaultTab = lg.kind === 'league' ? 'overview' : (lg.kind === 'cup' ? 'bracket' : 'results');
                 const hasLiveRow = rows.some(r => r.status === 'LIVE');
-                const showLiveTableLink = lg.kind === 'league' && (state.tab === 'live' || hasLiveRow);
+                const showLiveTableLink = lg.kind === 'league' && hasLiveRow;
 
                 return `
                     <div>
