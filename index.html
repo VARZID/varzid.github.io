@@ -241,8 +241,8 @@
             </div>
         </header>
 
-        <!-- Date selector bar -->
-        <div id="vz-date-bar" class="border-b grid grid-cols-7 text-center select-none"></div>
+        <!-- Single-day date switcher bar -->
+        <div id="vz-date-bar" class="border-b px-3 py-2 flex items-center justify-between gap-2 select-none"></div>
 
         <!-- Main content area -->
         <main id="vz-main" class="flex-1 overflow-y-auto"></main>
@@ -302,34 +302,14 @@
          * - Strict 1:1 language isolation:
          *   * 'ru' => strictly Russian with "Пархар"
          *   * 'tg' => strictly Tajik with "Фархор"
-         * - Language selector ("Русский" / "Тоҷикӣ") lives inside Settings (Настройка / Танзимот)
-         *   and persists in localStorage
+         * - Language selector ("Русский" / "Тоҷикӣ") lives inside Settings and persists in localStorage
          * - Zero betting, gambling, or odds terminology anywhere
-         * - Clean Все игры / Ҳама бозиҳо header row below date bar, without extra filter buttons
-         * - In LIVE mode, leagues whose matches are finished (no active LIVE matches) are automatically hidden
-         * - Full competition hierarchy:
-         *   * Суперкубок Пархар / Суперҷоми Фархор directly above Кубок Пархар / Ҷоми Фархор
-         *   * Кубок Пархар / Ҷоми Фархор up to 100 teams with bracket and top scorers views, and NO standings tab
-         *   * Высшая лига Пархар / Лигаи Олии Фархор with 16 teams and color-coded standings
-         *     (4 top/safe, 6 survival play-off, 6 relegation, with NO star icons inside table rows)
-         *   * Первая лига / Лигаи якум, Вторая лига / Лигаи дуюм
-         *   * Regional divisions: Регион Восток, Регион Запад, Регион Север, Регион Юг /
-         *     Минтақаи Шарқ, Минтақаи Ғарб, Минтақаи Шимол, Минтақаи Ҷануб
-         *   * Friendly matches with numbering, automatic counts, and +5 / +10 / +20 bulk additions
-         * - Tournament ОБЗОР / ШАРҲ view shows Игры / Бозиҳо match list (star on left, two teams,
-         *   date/time or live score on right) with "Показать больше матчей >" / "Намоиши бозиҳои бештар >" button
-         * - Live leagues include "Таблица Live >" / "Ҷадвали Live >" shortcut
-         * - Two-step match entry:
-         *   * Step 1: clean two-team match card with live status/score and "Таблица Live >" / "Ҷадвали Live >" shortcut
-         *   * Step 2: clicking directly on the two teams opens the match detail screen with tabs ordered:
-         *     ОБЗОР / ШАРҲ first, followed by СТАТИСТИКА / ОМОР, СОСТАВЫ / ТАРКИБ,
-         *     СТАТИСТИКА ИГРОКОВ / ОМОРИ БОЗИНГАРОН, ТЕКСТ / ШАРҲИ МАТНӢ, H2H / РӮ БА РӮ, ТАБЛИЦА / ҶАДВАЛ
-         * - Clean left/right aligned half-time timeline in ОБЗОР / ШАРҲ without duplicate bottom statistics
-         * - Dynamic МАТЧ / 1-Й ТАЙМ / 2-Й ТАЙМ (and Tajik equivalents) toggles with pass count sub-captions in СТАТИСТИКА / ОМОР
-         * - Full localStorage persistence
+         * - Single-day switcher with < and > day-offset buttons, showing "СЕГОДНЯ" / "ИМРӮЗ" at offset 0 or "DD.MM." otherwise,
+         *   resetting to 0 on center tap, and automatically advancing with the calendar date from 2026-12-02
          */
-        const STORAGE_KEY = 'varzid_platform_v109';
+        const STORAGE_KEY = 'varzid_platform_v120';
         const MAX_CUP_TEAMS = 100;
+        const BASE_REFERENCE_ISO = '2026-12-02';
 
         const STRINGS = {
             ru: {
@@ -347,15 +327,9 @@
                 tabLive: 'LIVE',
                 tabFavorites: 'Избранное',
                 tabTournaments: 'Турниры',
-                days: [
-                    { id: '28.11', dow: 'СБ', date: '28.11.' },
-                    { id: '29.11', dow: 'ВС', date: '29.11.' },
-                    { id: '30.11', dow: 'ПН', date: '30.11.' },
-                    { id: '01.12', dow: 'СЕГОДНЯ', date: '01.12.' },
-                    { id: '02.12', dow: 'СР', date: '02.12.' },
-                    { id: '03.12', dow: 'ЧТ', date: '03.12.' },
-                    { id: '04.12', dow: 'ПТ', date: '04.12.' }
-                ],
+                todayLabel: 'СЕГОДНЯ',
+                prevDayLabel: 'Предыдущий день',
+                nextDayLabel: 'Следующий день',
                 groupTop: 'ВЫСШАЯ ЛИГА ПАРХАР',
                 groupDistrict: 'ЛИГИ РАЙОНА ПАРХАР',
                 groupRegional: 'РЕГИОНАЛЬНАЯ ЛИГА ПАРХАР',
@@ -515,15 +489,9 @@
                 tabLive: 'LIVE',
                 tabFavorites: 'Дӯстдошта',
                 tabTournaments: 'Мусобиқаҳо',
-                days: [
-                    { id: '28.11', dow: 'ШБ', date: '28.11.' },
-                    { id: '29.11', dow: 'ЯШ', date: '29.11.' },
-                    { id: '30.11', dow: 'ДШ', date: '30.11.' },
-                    { id: '01.12', dow: 'ИМРӮЗ', date: '01.12.' },
-                    { id: '02.12', dow: 'ЧШ', date: '02.12.' },
-                    { id: '03.12', dow: 'ПҶ', date: '03.12.' },
-                    { id: '04.12', dow: 'ҶМ', date: '04.12.' }
-                ],
+                todayLabel: 'ИМРӮЗ',
+                prevDayLabel: 'Рӯзи пеш',
+                nextDayLabel: 'Рӯзи оянда',
                 groupTop: 'ЛИГАИ ОЛИИ ФАРХОР',
                 groupDistrict: 'ЛИГАҲОИ ШАҲРАКИ ФАРХОР',
                 groupRegional: 'ЛИГАИ МИНТАҚАВИИ ФАРХОР',
@@ -784,6 +752,58 @@
             { id: 't_rs_2', leagueId: 'region_south', formation: '4-4-2', name: { ru: 'Юг-2', tg: 'Ҷануб-2' }, squad: [{ num: 9, name: 'Д. Олимов', roleKey: 'roleFwd', rating: '6.8', shots: 2, goals: 2, pen: 0, line: 'fwd' }] }
         ];
 
+        /* Calendar date helpers anchored at BASE_REFERENCE_ISO (2026-12-02) with automatic daily rollover */
+        function getSystemTodayDate() {
+            const now = new Date();
+            return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        }
+
+        function formatDateToDdMm(dt) {
+            const dd = String(dt.getDate()).padStart(2, '0');
+            const mm = String(dt.getMonth() + 1).padStart(2, '0');
+            return `${dd}.${mm}`;
+        }
+
+        function formatDateToDdMmDot(dt) {
+            return `${formatDateToDdMm(dt)}.`;
+        }
+
+        function formatDateToIso(dt) {
+            const yyyy = String(dt.getFullYear());
+            const mm = String(dt.getMonth() + 1).padStart(2, '0');
+            const dd = String(dt.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function parseIsoToDate(isoStr) {
+            const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoStr || '').trim());
+            if (!m) return null;
+            const y = parseInt(m[1], 10);
+            const mo = parseInt(m[2], 10) - 1;
+            const d = parseInt(m[3], 10);
+            const dt = new Date(y, mo, d);
+            if (dt.getFullYear() !== y || dt.getMonth() !== mo || dt.getDate() !== d) return null;
+            return dt;
+        }
+
+        function addDaysToDate(dt, delta) {
+            return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + Number(delta || 0));
+        }
+
+        function getRealTodayDate() {
+            const sysDt = getSystemTodayDate();
+            const baseDt = parseIsoToDate(BASE_REFERENCE_ISO) || sysDt;
+            return sysDt.getTime() >= baseDt.getTime() ? sysDt : baseDt;
+        }
+
+        function getRealTodayDdMm() {
+            return formatDateToDdMm(getRealTodayDate());
+        }
+
+        function getRealTodayIso() {
+            return formatDateToIso(getRealTodayDate());
+        }
+
         function defaultCupEntrants() {
             const ids = TEAMS.map(item => item.id);
             for (let i = ids.length + 1; i <= 65; i++) {
@@ -792,35 +812,41 @@
             return ids.slice(0, MAX_CUP_TEAMS);
         }
 
-        function buildInitialFriendlies() {
-            const pairs = [
-                ['t_hl_16', 't_rn_1', '01.12', '17:30', 'LIVE', "61'", 2, 0],
-                ['t_fl_1', 't_sl_1', '01.12', '19:30', 'NS', '', null, null],
-                ['t_hl_1', 't_fl_2', '01.12', '14:00', 'FT', '', 3, 1],
-                ['t_hl_2', 't_sl_2', '01.12', '15:00', 'FT', '', 2, 2],
-                ['t_hl_3', 't_re_1', '01.12', '16:00', 'LIVE', "74'", 1, 1],
-                ['t_hl_4', 't_rw_1', '01.12', '18:00', 'NS', '', null, null],
-                ['t_hl_5', 't_rs_1', '01.12', '20:00', 'NS', '', null, null],
-                ['t_hl_6', 't_fl_3', '01.12', '21:00', 'NS', '', null, null],
-                ['t_fl_1', 't_re_2', '30.11', '14:00', 'FT', '', 3, 2],
-                ['t_fl_2', 't_rw_2', '30.11', '15:00', 'FT', '', 0, 4],
-                ['t_sl_1', 't_rn_2', '30.11', '16:30', 'FT', '', 3, 0],
-                ['t_sl_2', 't_rs_2', '30.11', '17:30', 'FT', '', 4, 1],
-                ['t_hl_7', 't_fl_4', '30.11', '18:30', 'FT', '', 2, 0],
-                ['t_hl_8', 't_sl_3', '30.11', '19:00', 'FT', '', 5, 1],
-                ['t_hl_9', 't_sl_4', '30.11', '20:00', 'FT', '', 1, 2],
-                ['t_hl_10', 't_re_1', '30.11', '21:30', 'FT', '', 2, 1],
-                ['t_hl_11', 't_rw_1', '29.11', '13:00', 'FT', '', 1, 1],
-                ['t_hl_12', 't_rn_1', '29.11', '15:00', 'FT', '', 3, 0],
-                ['t_hl_13', 't_rs_1', '29.11', '16:30', 'FT', '', 0, 2],
-                ['t_hl_14', 't_fl_1', '29.11', '18:00', 'FT', '', 2, 2],
-                ['t_fl_2', 't_sl_1', '02.12', '12:00', 'NS', '', null, null],
-                ['t_fl_3', 't_sl_2', '02.12', '14:30', 'NS', '', null, null],
-                ['t_re_1', 't_rw_1', '03.12', '15:00', 'NS', '', null, null],
-                ['t_rn_1', 't_rs_1', '04.12', '16:00', 'NS', '', null, null]
+        function buildMatchesRelativeToDate(anchorDt) {
+            const dPrev2 = formatDateToDdMm(addDaysToDate(anchorDt, -2));
+            const dPrev1 = formatDateToDdMm(addDaysToDate(anchorDt, -1));
+            const dToday = formatDateToDdMm(anchorDt);
+            const dNext1 = formatDateToDdMm(addDaysToDate(anchorDt, 1));
+            const dNext2 = formatDateToDdMm(addDaysToDate(anchorDt, 2));
+
+            const friendlySeeds = [
+                ['t_hl_16', 't_rn_1', dToday, '17:30', 'LIVE', "61'", 2, 0],
+                ['t_fl_1', 't_sl_1', dToday, '19:30', 'NS', '', null, null],
+                ['t_hl_1', 't_fl_2', dToday, '14:00', 'FT', '', 3, 1],
+                ['t_hl_2', 't_sl_2', dToday, '15:00', 'FT', '', 2, 2],
+                ['t_hl_3', 't_re_1', dToday, '16:00', 'LIVE', "74'", 1, 1],
+                ['t_hl_4', 't_rw_1', dToday, '18:00', 'NS', '', null, null],
+                ['t_hl_5', 't_rs_1', dToday, '20:00', 'NS', '', null, null],
+                ['t_hl_6', 't_fl_3', dToday, '21:00', 'NS', '', null, null],
+                ['t_fl_1', 't_re_2', dPrev1, '14:00', 'FT', '', 3, 2],
+                ['t_fl_2', 't_rw_2', dPrev1, '15:00', 'FT', '', 0, 4],
+                ['t_sl_1', 't_rn_2', dPrev1, '16:30', 'FT', '', 3, 0],
+                ['t_sl_2', 't_rs_2', dPrev1, '17:30', 'FT', '', 4, 1],
+                ['t_hl_7', 't_fl_4', dPrev1, '18:30', 'FT', '', 2, 0],
+                ['t_hl_8', 't_sl_3', dPrev1, '19:00', 'FT', '', 5, 1],
+                ['t_hl_9', 't_sl_4', dPrev1, '20:00', 'FT', '', 1, 2],
+                ['t_hl_10', 't_re_1', dPrev1, '21:30', 'FT', '', 2, 1],
+                ['t_hl_11', 't_rw_1', dPrev2, '13:00', 'FT', '', 1, 1],
+                ['t_hl_12', 't_rn_1', dPrev2, '15:00', 'FT', '', 3, 0],
+                ['t_hl_13', 't_rs_1', dPrev2, '16:30', 'FT', '', 0, 2],
+                ['t_hl_14', 't_fl_1', dPrev2, '18:00', 'FT', '', 2, 2],
+                ['t_fl_2', 't_sl_1', dNext1, '12:00', 'NS', '', null, null],
+                ['t_fl_3', 't_sl_2', dNext1, '14:30', 'NS', '', null, null],
+                ['t_re_1', 't_rw_1', dNext2, '15:00', 'NS', '', null, null],
+                ['t_rn_1', 't_rs_1', dNext2, '16:00', 'NS', '', null, null]
             ];
 
-            return pairs.map((item, idx) => ({
+            const friendlies = friendlySeeds.map((item, idx) => ({
                 id: `m_fr_${idx + 1}`,
                 leagueId: 'friendly_parkhar',
                 round: Math.floor(idx / 6) + 1,
@@ -833,36 +859,41 @@
                 hs: item[6],
                 as: item[7]
             }));
+
+            return [
+                { id: 'm1', leagueId: 'higher_league', round: 14, date: dToday, time: '16:00', status: 'LIVE', min: "64'", home: 't_hl_1', away: 't_hl_2', hs: 2, as: 1 },
+                { id: 'm2', leagueId: 'higher_league', round: 14, date: dToday, time: '18:30', status: 'NS', min: '', home: 't_hl_15', away: 't_hl_16', hs: null, as: null },
+                { id: 'm3', leagueId: 'higher_league', round: 13, date: dPrev1, time: '15:00', status: 'FT', min: '', home: 't_hl_1', away: 't_hl_15', hs: 3, as: 1 },
+                { id: 'm4', leagueId: 'higher_league', round: 13, date: dPrev1, time: '17:00', status: 'FT', min: '', home: 't_hl_2', away: 't_hl_16', hs: 2, as: 0 },
+                { id: 'm5', leagueId: 'higher_league', round: 13, date: dPrev2, time: '16:00', status: 'FT', min: '', home: 't_hl_3', away: 't_hl_14', hs: 2, as: 0 },
+                { id: 'm6', leagueId: 'higher_league', round: 13, date: dPrev2, time: '14:00', status: 'FT', min: '', home: 't_hl_4', away: 't_hl_5', hs: 1, as: 1 },
+                { id: 'm7', leagueId: 'higher_league', round: 13, date: dNext1, time: '15:30', status: 'NS', min: '', home: 't_hl_6', away: 't_hl_7', hs: null, as: null },
+                { id: 'm8', leagueId: 'first_league', round: 10, date: dToday, time: '15:00', status: 'FT', min: '', home: 't_fl_1', away: 't_fl_2', hs: 2, as: 1 },
+                { id: 'm9', leagueId: 'first_league', round: 11, date: dNext1, time: '14:30', status: 'NS', min: '', home: 't_fl_3', away: 't_fl_4', hs: null, as: null },
+                { id: 'm10', leagueId: 'second_league', round: 9, date: dToday, time: '14:00', status: 'FT', min: '', home: 't_sl_1', away: 't_sl_2', hs: 3, as: 0 },
+                { id: 'm11', leagueId: 'region_east', round: 7, date: dToday, time: '13:30', status: 'FT', min: '', home: 't_re_1', away: 't_re_2', hs: 2, as: 1 },
+                { id: 'm12', leagueId: 'region_west', round: 7, date: dToday, time: '14:15', status: 'FT', min: '', home: 't_rw_1', away: 't_rw_2', hs: 1, as: 1 },
+                { id: 'm13', leagueId: 'region_north', round: 7, date: dNext1, time: '15:10', status: 'NS', min: '', home: 't_rn_1', away: 't_rn_2', hs: null, as: null },
+                { id: 'm14', leagueId: 'region_south', round: 7, date: dNext2, time: '15:40', status: 'NS', min: '', home: 't_rs_1', away: 't_rs_2', hs: null, as: null },
+                { id: 'm_sc1', leagueId: 'supercup_parkhar', round: 1, date: dToday, time: '19:00', status: 'NS', min: '', home: 't_hl_1', away: 't_hl_2', hs: null, as: null },
+                { id: 'm_cp1', leagueId: 'cup_parkhar', round: 1, date: dToday, time: '16:30', status: 'NS', min: '', home: 't_hl_1', away: 't_fl_1', hs: null, as: null },
+                { id: 'm_cp2', leagueId: 'cup_parkhar', round: 1, date: dToday, time: '18:00', status: 'FT', min: '', home: 't_hl_2', away: 't_fl_2', hs: 2, as: 0 },
+                { id: 'm_cp3', leagueId: 'cup_parkhar', round: 1, date: dNext1, time: '15:00', status: 'NS', min: '', home: 't_hl_3', away: 't_sl_1', hs: null, as: null },
+                ...friendlies
+            ];
         }
 
-        const INITIAL_MATCHES = [
-            { id: 'm1', leagueId: 'higher_league', round: 14, date: '01.12', time: '16:00', status: 'LIVE', min: "64'", home: 't_hl_1', away: 't_hl_2', hs: 2, as: 1 },
-            { id: 'm2', leagueId: 'higher_league', round: 14, date: '01.12', time: '18:30', status: 'NS', min: '', home: 't_hl_15', away: 't_hl_16', hs: null, as: null },
-            { id: 'm3', leagueId: 'higher_league', round: 13, date: '30.11', time: '15:00', status: 'FT', min: '', home: 't_hl_1', away: 't_hl_15', hs: 3, as: 1 },
-            { id: 'm4', leagueId: 'higher_league', round: 13, date: '30.11', time: '17:00', status: 'FT', min: '', home: 't_hl_2', away: 't_hl_16', hs: 2, as: 0 },
-            { id: 'm5', leagueId: 'higher_league', round: 13, date: '29.11', time: '16:00', status: 'FT', min: '', home: 't_hl_3', away: 't_hl_14', hs: 2, as: 0 },
-            { id: 'm6', leagueId: 'higher_league', round: 13, date: '29.11', time: '14:00', status: 'FT', min: '', home: 't_hl_4', away: 't_hl_5', hs: 1, as: 1 },
-            { id: 'm7', leagueId: 'higher_league', round: 13, date: '28.11', time: '15:30', status: 'FT', min: '', home: 't_hl_6', away: 't_hl_7', hs: 1, as: 1 },
-            { id: 'm8', leagueId: 'first_league', round: 10, date: '01.12', time: '15:00', status: 'FT', min: '', home: 't_fl_1', away: 't_fl_2', hs: 2, as: 1 },
-            { id: 'm9', leagueId: 'first_league', round: 11, date: '02.12', time: '14:30', status: 'NS', min: '', home: 't_fl_3', away: 't_fl_4', hs: null, as: null },
-            { id: 'm10', leagueId: 'second_league', round: 9, date: '01.12', time: '14:00', status: 'FT', min: '', home: 't_sl_1', away: 't_sl_2', hs: 3, as: 0 },
-            { id: 'm11', leagueId: 'region_east', round: 7, date: '01.12', time: '13:30', status: 'FT', min: '', home: 't_re_1', away: 't_re_2', hs: 2, as: 1 },
-            { id: 'm12', leagueId: 'region_west', round: 7, date: '01.12', time: '14:15', status: 'FT', min: '', home: 't_rw_1', away: 't_rw_2', hs: 1, as: 1 },
-            { id: 'm13', leagueId: 'region_north', round: 7, date: '01.12', time: '15:10', status: 'NS', min: '', home: 't_rn_1', away: 't_rn_2', hs: null, as: null },
-            { id: 'm14', leagueId: 'region_south', round: 7, date: '01.12', time: '15:40', status: 'NS', min: '', home: 't_rs_1', away: 't_rs_2', hs: null, as: null },
-            { id: 'm_sc1', leagueId: 'supercup_parkhar', round: 1, date: '01.12', time: '19:00', status: 'NS', min: '', home: 't_hl_1', away: 't_hl_2', hs: null, as: null },
-            { id: 'm_cp1', leagueId: 'cup_parkhar', round: 1, date: '01.12', time: '16:30', status: 'NS', min: '', home: 't_hl_1', away: 't_fl_1', hs: null, as: null },
-            { id: 'm_cp2', leagueId: 'cup_parkhar', round: 1, date: '01.12', time: '18:00', status: 'FT', min: '', home: 't_hl_2', away: 't_fl_2', hs: 2, as: 0 },
-            { id: 'm_cp3', leagueId: 'cup_parkhar', round: 1, date: '02.12', time: '15:00', status: 'NS', min: '', home: 't_hl_3', away: 't_sl_1', hs: null, as: null },
-            ...buildInitialFriendlies()
-        ];
-
         function createInitialState() {
+            const todayDt = getRealTodayDate();
+            const todayIso = formatDateToIso(todayDt);
+            const todayDdMm = formatDateToDdMm(todayDt);
             return {
                 lang: 'ru',
                 theme: 'dark',
                 tab: 'all',
-                date: '01.12',
+                dateOffset: 0,
+                date: todayDdMm,
+                anchoredTodayIso: todayIso,
                 screen: 'home',
                 leagueId: null,
                 leagueTab: 'overview',
@@ -879,8 +910,55 @@
                 favTeams: ['t_hl_1'],
                 customCupTeams: {},
                 cupEntrants: defaultCupEntrants(),
-                matches: JSON.parse(JSON.stringify(INITIAL_MATCHES))
+                matches: buildMatchesRelativeToDate(todayDt)
             };
+        }
+
+        function shiftMatchDdMmByDays(ddMmStr, deltaDays) {
+            const parts = /^(\d{2})\.(\d{2})$/.exec(String(ddMmStr || '').trim());
+            if (!parts || !deltaDays) return ddMmStr;
+            const refDt = getRealTodayDate();
+            const d = parseInt(parts[1], 10);
+            const mo = parseInt(parts[2], 10) - 1;
+            const dt = new Date(refDt.getFullYear(), mo, d + Number(deltaDays));
+            if (Number.isNaN(dt.getTime())) return ddMmStr;
+            return formatDateToDdMm(dt);
+        }
+
+        /* Automatically rolls today forward when system calendar date advances */
+        function syncRealTodayRollover(targetState) {
+            const realTodayDt = getRealTodayDate();
+            const realTodayIso = formatDateToIso(realTodayDt);
+            const offset = Number.isFinite(Number(targetState.dateOffset)) ? Math.trunc(Number(targetState.dateOffset)) : 0;
+            targetState.dateOffset = offset;
+
+            if (!targetState.anchoredTodayIso || !parseIsoToDate(targetState.anchoredTodayIso)) {
+                targetState.anchoredTodayIso = realTodayIso;
+            }
+
+            let changed = false;
+            if (targetState.anchoredTodayIso !== realTodayIso) {
+                const prevAnchorDt = parseIsoToDate(targetState.anchoredTodayIso) || realTodayDt;
+                const dayShift = Math.round((realTodayDt.getTime() - prevAnchorDt.getTime()) / 86400000);
+
+                if (Array.isArray(targetState.matches) && dayShift !== 0) {
+                    targetState.matches = targetState.matches.map(m => ({
+                        ...m,
+                        date: shiftMatchDdMmByDays(m.date, dayShift)
+                    }));
+                }
+
+                targetState.anchoredTodayIso = realTodayIso;
+                changed = true;
+            }
+
+            const activeDt = addDaysToDate(realTodayDt, targetState.dateOffset);
+            const activeDdMm = formatDateToDdMm(activeDt);
+            if (targetState.date !== activeDdMm) {
+                targetState.date = activeDdMm;
+                changed = true;
+            }
+            return changed;
         }
 
         function loadState() {
@@ -892,11 +970,15 @@
                     const entrants = Array.isArray(parsed.cupEntrants) && parsed.cupEntrants.length > 0
                         ? parsed.cupEntrants.slice(0, MAX_CUP_TEAMS)
                         : base.cupEntrants;
-                    return {
+                    const loaded = {
                         ...base,
                         ...parsed,
                         lang: parsed.lang === 'tg' ? 'tg' : 'ru',
                         theme: parsed.theme === 'light' ? 'light' : 'dark',
+                        dateOffset: Number.isFinite(Number(parsed.dateOffset)) ? Math.trunc(Number(parsed.dateOffset)) : 0,
+                        anchoredTodayIso: typeof parsed.anchoredTodayIso === 'string' && parseIsoToDate(parsed.anchoredTodayIso)
+                            ? parsed.anchoredTodayIso
+                            : base.anchoredTodayIso,
                         showAllLeagueOverviewMatches: Boolean(parsed.showAllLeagueOverviewMatches),
                         cupSubTab: parsed.cupSubTab === 'scorers' ? 'scorers' : 'bracket',
                         cupRoundIdx: Math.max(0, Number(parsed.cupRoundIdx) || 0),
@@ -910,6 +992,12 @@
                         cupEntrants: entrants,
                         matches: Array.isArray(parsed.matches) && parsed.matches.length > 0 ? parsed.matches : base.matches
                     };
+                    if (syncRealTodayRollover(loaded)) {
+                        try {
+                            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(loaded));
+                        } catch (_) {}
+                    }
+                    return loaded;
                 }
             } catch (_) {}
             return createInitialState();
@@ -960,12 +1048,43 @@
             }
         }
 
-        function getTeam(id) {
-            const base = TEAMS.find(item => item.id === id);
-            if (base) return base;
-            if (state.customCupTeams && state.customCupTeams[id]) {
-                return { id, leagueId: 'friendly_parkhar', formation: '4-4-2', name: state.customCupTeams[id], squad: [] };
+        /* Single-day switcher helpers */
+        function getActiveDayDate() {
+            syncRealTodayRollover(state);
+            return addDaysToDate(getRealTodayDate(), state.dateOffset);
+        }
+
+        function setDateOffset(nextOffset) {
+            syncRealTodayRollover(state);
+            state.dateOffset = Math.trunc(Number(nextOffset) || 0);
+            state.date = formatDateToDdMm(addDaysToDate(getRealTodayDate(), state.dateOffset));
+            persistState();
+            renderApp();
+        }
+
+        function stepDate(deltaDays) {
+            setDateOffset((Number(state.dateOffset) || 0) + Number(deltaDays || 0));
+        }
+
+        function jumpToToday() {
+            setDateOffset(0);
+        }
+
+        function getDateCenterLabel() {
+            syncRealTodayRollover(state);
+            if ((Number(state.dateOffset) || 0) === 0) {
+                return tr('todayLabel');
             }
+            return formatDateToDdMmDot(getActiveDayDate());
+        }
+
+        function getTeam(id) {
+            if (!id) return null;
+            if (state.customCupTeams && Object.prototype.hasOwnProperty.call(state.customCupTeams, id)) {
+                return { id, name: state.customCupTeams[id], squad: [], formation: '4-4-2' };
+            }
+            const found = TEAMS.find(item => item.id === id);
+            if (found) return found;
             const m = /^cup_club_(\d+)$/.exec(String(id || ''));
             if (m) {
                 const n = m[1];
@@ -1339,7 +1458,7 @@
             );
         }
 
-        /* 16-team top division color-coded tiers: 4 safe (#16a34a), 6 survival play-off (#d97706), 6 relegation (#e11d48) */
+        /* 16-team top division color-coded tiers: top 4 green, next 6 amber, bottom 6 red */
         function getTierColor(leagueId, index, total) {
             if (leagueId === 'higher_league') {
                 if (index < 4) return '#16a34a';
@@ -1400,7 +1519,6 @@
             `;
         }
 
-        /* Standings table with no star icons inside table rows */
         function renderLeagueStandingsSection(leagueId, highlightTeamIds = []) {
             const sub = state.standingsSubTab || 'total';
             const subTabs = [
@@ -1470,7 +1588,6 @@
             `;
         }
 
-        /* Tournament ОБЗОР / ШАРҲ view displaying Игры / Бозиҳо list with left star toggle and expand button */
         function renderLeagueOverviewSection(leagueId) {
             const lgMatches = state.matches.filter(m => m.leagueId === leagueId);
             const showAll = Boolean(state.showAllLeagueOverviewMatches);
@@ -1650,7 +1767,7 @@
         function addSingleFriendlyMatch() {
             const homeVal = (document.getElementById('vz-fr-home')?.value || '').trim();
             const awayVal = (document.getElementById('vz-fr-away')?.value || '').trim();
-            const dateVal = (document.getElementById('vz-fr-date')?.value || '').trim() || '01.12';
+            const dateVal = (document.getElementById('vz-fr-date')?.value || '').trim() || getRealTodayDdMm();
             const timeVal = (document.getElementById('vz-fr-time')?.value || '').trim() || '18:00';
             const hsRaw = document.getElementById('vz-fr-hs')?.value;
             const asRaw = document.getElementById('vz-fr-as')?.value;
@@ -1689,7 +1806,13 @@
         function addBulkFriendlyMatches(batchSize) {
             const count = Math.max(1, Math.min(50, Number(batchSize) || 5));
             const poolIds = TEAMS.map(t => t.id);
-            const dates = ['01.12', '02.12', '03.12', '04.12', '30.11'];
+            const todayDt = getRealTodayDate();
+            const dates = [
+                formatDateToDdMm(todayDt),
+                formatDateToDdMm(addDaysToDate(todayDt, 1)),
+                formatDateToDdMm(addDaysToDate(todayDt, 2)),
+                formatDateToDdMm(addDaysToDate(todayDt, -1))
+            ];
             const times = ['13:00', '15:00', '17:00', '19:00', '21:00'];
 
             const existingFriendlies = state.matches.filter(item => item.leagueId === 'friendly_parkhar');
@@ -1742,6 +1865,7 @@
         }
 
         function renderFriendlyRecorderPanel() {
+            const todayStr = getRealTodayDdMm();
             return `
                 <div class="vz-card border rounded-xl p-3 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
@@ -1760,7 +1884,7 @@
                     </div>
 
                     <div class="grid grid-cols-4 gap-1.5">
-                        <input type="text" id="vz-fr-date" placeholder="${esc(tr('friendlyDatePlaceholder'))}" value="01.12" class="vz-input border rounded-lg px-2 py-1.5 text-xs text-center">
+                        <input type="text" id="vz-fr-date" placeholder="${esc(tr('friendlyDatePlaceholder'))}" value="${esc(todayStr)}" class="vz-input border rounded-lg px-2 py-1.5 text-xs text-center">
                         <input type="text" id="vz-fr-time" placeholder="${esc(tr('friendlyTimePlaceholder'))}" value="18:00" class="vz-input border rounded-lg px-2 py-1.5 text-xs text-center">
                         <input type="number" id="vz-fr-hs" min="0" placeholder="0" class="vz-input border rounded-lg px-2 py-1.5 text-xs text-center font-bold">
                         <input type="number" id="vz-fr-as" min="0" placeholder="0" class="vz-input border rounded-lg px-2 py-1.5 text-xs text-center font-bold">
@@ -1840,6 +1964,7 @@
         }
 
         function getFilteredMatches() {
+            const activeDdMm = formatDateToDdMm(getActiveDayDate());
             return state.matches.filter(m => {
                 if (state.tab === 'live') {
                     return m.status === 'LIVE';
@@ -1847,11 +1972,12 @@
                 if (state.tab === 'favorites') {
                     return isTeamFavorite(m.home) || isTeamFavorite(m.away);
                 }
-                return m.date === state.date;
+                return m.date === activeDdMm;
             });
         }
 
         function updateChrome() {
+            syncRealTodayRollover(state);
             document.documentElement.lang = currentLang();
             document.title = tr('pageTitle');
             document.body.classList.remove('theme-dark', 'theme-light');
@@ -1879,17 +2005,25 @@
             const dateBar = document.getElementById('vz-date-bar');
 
             if (showDateBar) {
+                const centerLabel = getDateCenterLabel();
                 dateBar.classList.remove('hidden');
-                dateBar.innerHTML = (tr('days') || []).map(d => {
-                    const active = state.date === d.id;
-                    return `
-                        <button type="button" onclick="safeRun(() => { state.date = '${d.id}'; persistState(); renderApp(); })" class="py-2 flex flex-col items-center justify-center relative cursor-pointer transition ${active ? 'text-[#e11d48]' : 'vz-muted'}">
-                            <span class="text-[10px] font-bold">${esc(d.dow)}</span>
-                            <span class="text-[11px] font-bold mt-0.5">${esc(d.date)}</span>
-                            ${active ? '<span class="absolute bottom-0 left-2 right-2 h-[2.5px] bg-[#e11d48] rounded-t"></span>' : ''}
-                        </button>
-                    `;
-                }).join('');
+                dateBar.innerHTML = `
+                    <button type="button" title="${esc(tr('prevDayLabel'))}" aria-label="${esc(tr('prevDayLabel'))}" onclick="safeRun(() => stepDate(-1))" class="min-w-[34px] min-h-[34px] rounded-full vz-chip border flex items-center justify-center active:scale-95 transition cursor-pointer shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+
+                    <button type="button" onclick="safeRun(jumpToToday)" class="flex-1 min-w-0 py-1.5 px-3 text-center text-xs font-black tracking-wider uppercase transition cursor-pointer truncate">
+                        ${esc(centerLabel)}
+                    </button>
+
+                    <button type="button" title="${esc(tr('nextDayLabel'))}" aria-label="${esc(tr('nextDayLabel'))}" onclick="safeRun(() => stepDate(1))" class="min-w-[34px] min-h-[34px] rounded-full vz-chip border flex items-center justify-center active:scale-95 transition cursor-pointer shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                `;
             } else {
                 dateBar.classList.add('hidden');
             }
@@ -2044,7 +2178,6 @@
                 return;
             }
 
-            /* Group matches by league; in LIVE mode only leagues with active LIVE matches remain */
             const groups = {};
             matches.forEach(m => {
                 if (!groups[m.leagueId]) groups[m.leagueId] = [];
@@ -2162,7 +2295,6 @@
                 return;
             }
 
-            /* Cup tabs exclude standings; league tabs include standings; supercup shows results & calendar */
             let tabs = [];
             if (lg.kind === 'league') {
                 tabs = [
@@ -2701,7 +2833,6 @@
             `;
         }
 
-        /* Clean left/right aligned timelines by half with no duplicate bottom statistics blocks */
         function renderLeagueMatchOverviewTab(m, hTeam, aTeam, hName, aName) {
             const hScorer = hTeam?.squad?.[0]?.name || hName;
             const aScorer = aTeam?.squad?.[0]?.name || aName;
@@ -2776,7 +2907,6 @@
             const isFt = m.status === 'FT';
             const scored = m.hs !== null && m.as !== null;
 
-            /* Step 1: clean two-team live/match card with "Таблица Live >" / "Ҷадвали Live >" shortcut below */
             if (state.screen === 'match_card') {
                 const statusBadge = isLive
                     ? `<span class="text-[11px] font-extrabold text-[#e11d48]">${esc(m.min || "64'")}</span>`
@@ -2786,7 +2916,7 @@
 
                 main.innerHTML = `
                     <div class="p-3 space-y-2.5">
-                        <div class="text-xs font-extrabold vz-muted">${esc(tr('days').find(d => d.id === m.date)?.dow || '')} ${esc(m.date)}.</div>
+                        <div class="text-xs font-extrabold vz-muted">${esc(m.date)}.</div>
 
                         <div class="vz-card border rounded-xl overflow-hidden">
                             <div onclick="safeRun(() => openLeague('${lg.id}', '${lg.kind === 'league' ? 'overview' : (lg.kind === 'cup' ? 'bracket' : 'results')}'))" class="vz-tbl-head border-b px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer">
@@ -2843,7 +2973,6 @@
                 return;
             }
 
-            /* Step 2: match detail screen with ОБЗОР / ШАРҲ first followed by СТАТИСТИКА / ОМОР and remaining tabs */
             if (isLeagueMatch) {
                 const validTabs = ['overview', 'stats', 'squad', 'players', 'text', 'h2h', 'table'];
                 const tabNow = validTabs.includes(state.matchTab) ? state.matchTab : 'overview';
@@ -3085,7 +3214,6 @@
             renderApp();
         }
 
-        /* Step 1: opens the clean two-team match card with "Таблица Live >" / "Ҷадвали Live >" below */
         function openMatch(id) {
             state.screen = 'match_card';
             state.matchId = id;
@@ -3094,7 +3222,6 @@
             renderApp();
         }
 
-        /* Step 2: clicking the two teams opens the match detail view defaulting to ОБЗОР / ШАРҲ first */
         function enterMatchDetail(id, initialTab = 'overview') {
             state.screen = 'match';
             state.matchId = id;
@@ -3279,6 +3406,21 @@
         }
 
         renderApp();
+
+        /* Automatic daily rollover check every minute and when page becomes visible */
+        setInterval(() => {
+            if (syncRealTodayRollover(state)) {
+                persistState();
+                renderApp();
+            }
+        }, 60000);
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && syncRealTodayRollover(state)) {
+                persistState();
+                renderApp();
+            }
+        });
     </script>
 </body>
 </html>
