@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Varzid</title>
+    <title>VARZID</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        /* Global reset and mobile typography */
+        /* Base typography and touch target hygiene */
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
@@ -24,109 +24,134 @@
             overflow-x: hidden;
         }
 
-        /* Default high-contrast dark emerald & obsidian theme */
+        /* Dark emerald visual system (#040b07 background, #08130d / #0c1b13 cards, #34d399 emerald accents) */
         body.vz-dark {
-            background-color: #020704;
+            background-color: #020604;
             color: #f8fafc;
         }
 
-        body.vz-dark #vz-shell {
-            background:
-                radial-gradient(circle at 15% 6%, rgba(16, 185, 129, 0.22), transparent 42%),
-                radial-gradient(circle at 88% 18%, rgba(5, 150, 105, 0.16), transparent 44%),
-                linear-gradient(180deg, #050d09 0%, #030705 100%);
+        body.vz-dark .vz-shell {
+            background-color: #040b07;
             color: #f8fafc;
-            border-color: rgba(16, 185, 129, 0.28);
+            border-color: #163022;
         }
 
-        body.vz-dark .vz-panel {
-            background: linear-gradient(180deg, rgba(10, 25, 18, 0.96) 0%, rgba(5, 14, 10, 0.98) 100%);
-            border-color: rgba(16, 185, 129, 0.32);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        body.vz-dark .vz-header {
+            background-color: #08130d;
+            border-color: #163022;
         }
 
-        body.vz-dark .vz-group-hdr {
-            background: linear-gradient(90deg, rgba(16, 185, 129, 0.22) 0%, rgba(6, 78, 59, 0.12) 100%);
-            border-color: rgba(52, 211, 153, 0.25);
-            color: #6ee7b7;
+        body.vz-dark .vz-sec-bar {
+            background-color: #0c1b13;
+            color: #34d399;
+            border-color: #163022;
         }
 
-        body.vz-dark .vz-chip {
-            background-color: #091711;
-            border-color: rgba(16, 185, 129, 0.28);
-            color: #e2e8f0;
+        body.vz-dark .vz-list-row {
+            background-color: #08130d;
+            border-color: #163022;
         }
 
-        body.vz-dark .vz-chip-active {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            border-color: #34d399;
-            color: #ffffff;
-            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+        body.vz-dark .vz-list-row:hover,
+        body.vz-dark .vz-list-row:active {
+            background-color: #0c1b13;
         }
 
+        body.vz-dark .vz-card {
+            background-color: #08130d;
+            border-color: #163022;
+        }
+
+        body.vz-dark .vz-card-alt {
+            background-color: #0c1b13;
+            border-color: #163022;
+        }
+
+        /* Standings zones: Top 4 (emerald), Mid 6 (amber), Bottom 6 relegation (rose) */
         body.vz-dark .vz-row-top {
-            background: linear-gradient(90deg, rgba(16, 185, 129, 0.24) 0%, rgba(6, 78, 59, 0.14) 100%);
-            border-color: rgba(52, 211, 153, 0.22);
+            background-color: rgba(16, 185, 129, 0.14);
+            border-color: rgba(52, 211, 153, 0.28);
         }
 
         body.vz-dark .vz-row-mid {
-            background-color: #08150f;
-            border-color: rgba(16, 185, 129, 0.14);
+            background-color: rgba(245, 158, 11, 0.10);
+            border-color: rgba(251, 191, 36, 0.22);
         }
 
         body.vz-dark .vz-row-rel {
-            background: linear-gradient(90deg, rgba(153, 27, 27, 0.32) 0%, rgba(20, 10, 12, 0.92) 100%);
-            border-color: rgba(248, 113, 113, 0.22);
+            background-color: rgba(244, 63, 94, 0.14);
+            border-color: rgba(244, 63, 94, 0.28);
         }
 
-        body.vz-dark .vz-muted {
-            color: #94a3b8;
-        }
-
-        body.vz-dark .vz-input {
-            background-color: #06120c;
-            border-color: rgba(16, 185, 129, 0.35);
+        body.vz-dark .vz-pill {
+            background-color: #08130d;
+            border-color: #163022;
             color: #f8fafc;
         }
 
-        body.vz-dark .vz-nav {
-            background: linear-gradient(180deg, rgba(8, 20, 14, 0.98) 0%, rgba(3, 9, 6, 1) 100%);
-            border-color: rgba(16, 185, 129, 0.34);
+        body.vz-dark .vz-pill-active {
+            background-color: #10b981;
+            border-color: #34d399;
+            color: #ffffff;
         }
 
-        /* Optional light theme toggled manually in settings */
+        body.vz-dark .vz-muted {
+            color: #86efac;
+            opacity: 0.72;
+        }
+
+        body.vz-dark .vz-subaccent {
+            color: #34d399;
+        }
+
+        body.vz-dark .vz-input {
+            background-color: #040b07;
+            border-color: #163022;
+            color: #f8fafc;
+        }
+
+        body.vz-dark .vz-bnav {
+            background-color: #08130d;
+            border-color: #163022;
+        }
+
+        /* Light mode option */
         body.vz-light {
             background-color: #e2e8f0;
             color: #0f172a;
         }
 
-        body.vz-light #vz-shell {
+        body.vz-light .vz-shell {
             background-color: #f8fafc;
             color: #0f172a;
             border-color: #cbd5e1;
         }
 
-        body.vz-light .vz-panel {
+        body.vz-light .vz-header {
             background-color: #ffffff;
-            border-color: #cbd5e1;
+            border-color: #e2e8f0;
         }
 
-        body.vz-light .vz-group-hdr {
+        body.vz-light .vz-sec-bar {
             background-color: #ecfdf5;
+            color: #047857;
             border-color: #a7f3d0;
-            color: #065f46;
         }
 
-        body.vz-light .vz-chip {
+        body.vz-light .vz-list-row,
+        body.vz-light .vz-card {
             background-color: #ffffff;
-            border-color: #cbd5e1;
-            color: #1e293b;
+            border-color: #e2e8f0;
         }
 
-        body.vz-light .vz-chip-active {
-            background-color: #059669;
-            border-color: #047857;
-            color: #ffffff;
+        body.vz-light .vz-list-row:hover,
+        body.vz-light .vz-list-row:active {
+            background-color: #f1f5f9;
+        }
+
+        body.vz-light .vz-card-alt {
+            background-color: #f1f5f9;
+            border-color: #cbd5e1;
         }
 
         body.vz-light .vz-row-top {
@@ -135,17 +160,33 @@
         }
 
         body.vz-light .vz-row-mid {
-            background-color: #ffffff;
-            border-color: #e2e8f0;
+            background-color: #fffbeb;
+            border-color: #fde68a;
         }
 
         body.vz-light .vz-row-rel {
-            background-color: #fef2f2;
-            border-color: #fecaca;
+            background-color: #fff1f2;
+            border-color: #fecdd3;
+        }
+
+        body.vz-light .vz-pill {
+            background-color: #ffffff;
+            border-color: #cbd5e1;
+            color: #0f172a;
+        }
+
+        body.vz-light .vz-pill-active {
+            background-color: #059669;
+            border-color: #047857;
+            color: #ffffff;
         }
 
         body.vz-light .vz-muted {
-            color: #64748b;
+            color: #475569;
+        }
+
+        body.vz-light .vz-subaccent {
+            color: #047857;
         }
 
         body.vz-light .vz-input {
@@ -154,141 +195,139 @@
             color: #0f172a;
         }
 
-        body.vz-light .vz-nav {
+        body.vz-light .vz-bnav {
             background-color: #ffffff;
-            border-color: #cbd5e1;
+            border-color: #e2e8f0;
         }
 
-        /* Dedicated grid columns for standings so goals like "32:14" never clip */
-        .vz-tbl-grid {
+        .vz-no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .vz-no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Compact 8-column standings grid */
+        .vz-standings-grid {
             display: grid;
-            grid-template-columns: 24px minmax(0, 1fr) 22px 22px 22px 22px 44px 28px;
+            grid-template-columns: 24px minmax(0, 1.6fr) 20px 20px 20px 20px 44px 28px;
             align-items: center;
             gap: 3px;
-        }
-
-        @keyframes vzPulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(1.25); }
-        }
-        .vz-pulse {
-            animation: vzPulse 1.3s infinite ease-in-out;
         }
     </style>
 </head>
 <body class="vz-dark flex justify-center min-h-screen">
-    <!-- Main mobile-first shell -->
-    <div id="vz-shell" class="w-full max-w-[430px] min-h-screen flex flex-col relative border-x pb-28 shadow-2xl">
+    <div class="vz-shell w-full max-w-[430px] min-h-screen flex flex-col relative border-x pb-20">
 
-        <!-- Header bar: Varzid logo, date stepper, and search button -->
-        <header class="sticky top-0 z-30 px-3 pt-2.5 pb-2 flex items-center justify-between gap-2 backdrop-blur-md">
-            <button type="button" onclick="safeRun(() => { state.topMenu = 'matches'; state.bottomTab = 'rating'; saveState(); renderApp(); })" class="flex items-center gap-0.5 text-left cursor-pointer shrink-0">
-                <span class="text-[24px] font-black italic tracking-tight text-[#34d399] leading-none">Var</span>
-                <span class="text-[24px] font-black italic tracking-tight text-white leading-none">zid</span>
-            </button>
-
-            <div class="flex items-center gap-1.5 min-w-0">
-                <button type="button" onclick="safeRun(() => stepDay(-1))" aria-label="Previous day" class="w-8 h-8 rounded-full vz-chip border flex items-center justify-center active:scale-95 transition cursor-pointer shrink-0">
-                    <svg class="w-4 h-4 text-[#34d399]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-                    </svg>
+        <!-- Header with VARZID mark, date steppers, search, and horizontal date strip (no 'Главная' button, no betting odds) -->
+        <header class="vz-header sticky top-0 z-30 border-b">
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <button type="button" onclick="safeRun(() => selectTab('matches'))" class="flex items-center gap-0.5 text-left cursor-pointer shrink-0">
+                    <span class="text-[22px] font-black italic tracking-tight text-[#34d399] leading-none">Var</span>
+                    <span class="text-[22px] font-black italic tracking-tight leading-none">zid</span>
                 </button>
 
-                <button type="button" onclick="safeRun(resetDayToToday)" class="px-3 py-1 rounded-2xl vz-chip border flex items-center gap-2 active:scale-95 transition cursor-pointer min-w-0">
-                    <svg class="w-4 h-4 text-[#34d399] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <rect x="3" y="4" width="18" height="18" rx="3"/>
-                        <path d="M16 2v4M8 2v4M3 10h18"/>
-                    </svg>
-                    <div class="leading-tight text-left truncate">
-                        <div id="vz-date-top" class="text-[11px] font-extrabold text-white truncate"></div>
-                        <div id="vz-date-sub" class="text-[10px] font-bold text-[#34d399] truncate"></div>
-                    </div>
-                </button>
-
-                <button type="button" onclick="safeRun(() => stepDay(1))" aria-label="Next day" class="w-8 h-8 rounded-full vz-chip border flex items-center justify-center active:scale-95 transition cursor-pointer shrink-0">
-                    <svg class="w-4 h-4 text-[#34d399]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                    </svg>
-                </button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="safeRun(() => stepDate(-1))" aria-label="Previous day" class="w-7 h-7 rounded-lg vz-pill border flex items-center justify-center text-xs font-bold cursor-pointer">
+                        ‹
+                    </button>
+                    <button type="button" onclick="safeRun(() => stepDate(1))" aria-label="Next day" class="w-7 h-7 rounded-lg vz-pill border flex items-center justify-center text-xs font-bold cursor-pointer">
+                        ›
+                    </button>
+                    <button type="button" onclick="safeRun(openSearchModal)" aria-label="Search" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-emerald-500/10 active:scale-95 transition cursor-pointer">
+                        <svg class="w-4 h-4 text-[#34d399]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
 
-            <button type="button" onclick="safeRun(openSearchModal)" aria-label="Search" class="w-8 h-8 rounded-full flex items-center justify-center active:scale-95 transition cursor-pointer shrink-0">
-                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                </svg>
-            </button>
+            <!-- Horizontal date strip computed dynamically from local system clock -->
+            <div id="vz-date-strip" class="vz-no-scrollbar flex items-stretch overflow-x-auto border-t border-[#163022]"></div>
         </header>
 
-        <!-- Secondary top strip: 4 clean buttons on a single row -->
-        <div id="vz-top-strip" class="px-3 pb-2.5 grid grid-cols-4 gap-1.5"></div>
+        <!-- Single mutually-exclusive view container -->
+        <main id="vz-main" class="flex-1"></main>
 
-        <!-- Main content area -->
-        <main id="vz-main" class="flex-1 px-3 space-y-3"></main>
-
-        <!-- Bottom navigation bar with 4 items -->
-        <nav class="vz-nav fixed bottom-0 w-full max-w-[430px] border-t rounded-t-3xl px-1.5 py-1.5 grid grid-cols-4 gap-1 z-30 backdrop-blur-md">
-            <button type="button" id="bnav-transfers" onclick="safeRun(() => setBottomTab('transfers'))" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition cursor-pointer min-w-0">
-                <svg class="w-5 h-5 mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+        <!-- Primary navigation: 4 main sections + Ещё / Бештар -->
+        <nav class="vz-bnav fixed bottom-0 w-full max-w-[430px] border-t px-1 py-1.5 grid grid-cols-5 gap-0.5 z-30">
+            <button type="button" id="bnav-matches" onclick="safeRun(() => selectTab('matches'))" class="flex flex-col items-center justify-center py-1 px-0.5 rounded-lg transition cursor-pointer min-w-0">
+                <svg class="w-4 h-4 mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <path d="M12 5v14M3 12h18"/>
+                    <circle cx="12" cy="12" r="2.5"/>
                 </svg>
-                <span id="blbl-transfers" class="text-[10px] font-extrabold truncate w-full text-center"></span>
+                <span id="blbl-matches" class="text-[10px] font-bold leading-none whitespace-nowrap overflow-hidden text-ellipsis max-w-full"></span>
             </button>
 
-            <button type="button" id="bnav-stadiums" onclick="safeRun(() => setBottomTab('stadiums'))" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition cursor-pointer min-w-0">
-                <svg class="w-5 h-5 mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M5 10v8m14-8v8M2 18h20M6 6h12a2 2 0 012 2v2H4V8a2 2 0 012-2z"/>
+            <button type="button" id="bnav-online" onclick="safeRun(() => selectTab('online'))" class="flex flex-col items-center justify-center py-1 px-0.5 rounded-lg transition cursor-pointer min-w-0">
+                <svg class="w-4 h-4 mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path stroke-linecap="round" d="M6.34 6.34a8 8 0 000 11.32M17.66 6.34a8 8 0 010 11.32"/>
                 </svg>
-                <span id="blbl-stadiums" class="text-[10px] font-extrabold truncate w-full text-center"></span>
+                <span id="blbl-online" class="text-[10px] font-bold leading-none whitespace-nowrap overflow-hidden text-ellipsis max-w-full"></span>
             </button>
 
-            <button type="button" id="bnav-rating" onclick="safeRun(() => setBottomTab('rating'))" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition cursor-pointer min-w-0">
-                <svg class="w-5 h-5 mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <button type="button" id="bnav-bookmarks" onclick="safeRun(() => selectTab('bookmarks'))" class="flex flex-col items-center justify-center py-1 px-0.5 rounded-lg transition cursor-pointer min-w-0">
+                <svg class="w-4 h-4 mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                </svg>
+                <span id="blbl-bookmarks" class="text-[10px] font-bold leading-none whitespace-nowrap overflow-hidden text-ellipsis max-w-full"></span>
+            </button>
+
+            <button type="button" id="bnav-tournaments" onclick="safeRun(() => selectTab('tournaments'))" class="flex flex-col items-center justify-center py-1 px-0.5 rounded-lg transition cursor-pointer min-w-0">
+                <svg class="w-4 h-4 mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0010 0V4H7v8zm10-6h2a2 2 0 010 4h-2M7 6H5a2 2 0 000 4h2"/>
                 </svg>
-                <span id="blbl-rating" class="text-[10px] font-extrabold truncate w-full text-center"></span>
+                <span id="blbl-tournaments" class="text-[10px] font-bold leading-none whitespace-nowrap overflow-hidden text-ellipsis max-w-full"></span>
             </button>
 
-            <button type="button" id="bnav-more" onclick="safeRun(() => setBottomTab('more'))" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition cursor-pointer min-w-0">
-                <svg class="w-5 h-5 mb-0.5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                    <circle cx="5" cy="12" r="2.2"/>
-                    <circle cx="12" cy="12" r="2.2"/>
-                    <circle cx="19" cy="12" r="2.2"/>
+            <button type="button" id="bnav-more" onclick="safeRun(() => selectTab('more'))" class="flex flex-col items-center justify-center py-1 px-0.5 rounded-lg transition cursor-pointer min-w-0">
+                <svg class="w-4 h-4 mb-0.5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <circle cx="5" cy="12" r="2"/>
+                    <circle cx="12" cy="12" r="2"/>
+                    <circle cx="19" cy="12" r="2"/>
                 </svg>
-                <span id="blbl-more" class="text-[10px] font-extrabold truncate w-full text-center"></span>
+                <span id="blbl-more" class="text-[10px] font-bold leading-none whitespace-nowrap overflow-hidden text-ellipsis max-w-full"></span>
             </button>
         </nav>
 
-        <!-- Search & info modal -->
+        <!-- Search Modal -->
         <div id="vz-modal-bg" class="hidden fixed inset-0 z-50 bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeModal()">
-            <div id="vz-modal-card" class="w-full max-w-[430px] vz-panel border rounded-t-3xl sm:rounded-3xl p-4 max-h-[85vh] overflow-y-auto shadow-2xl" onclick="event.stopPropagation()"></div>
+            <div id="vz-modal-card" class="w-full max-w-[430px] vz-card border rounded-t-3xl sm:rounded-3xl p-4 max-h-[85vh] overflow-y-auto shadow-2xl" onclick="event.stopPropagation()"></div>
         </div>
 
-        <!-- Toast notification -->
-        <div id="vz-toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-emerald-600 text-white text-xs font-extrabold px-4 py-2 rounded-full shadow-xl"></div>
+        <!-- Feedback Toast -->
+        <div id="vz-toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-[#10b981] text-white text-xs font-bold px-4 py-2 rounded-full shadow-xl"></div>
     </div>
 
     <script>
-        /* Configuration and storage constants */
-        const STORAGE_KEY = 'varzid_parkhar_fixed_v5';
-        const BASE_DATE_ISO = '2026-12-03';
+        const STORAGE_KEY = 'varzid_parkhar_emerald_v3';
         const MAX_CUP_TEAMS = 100;
 
-        /* Language strings: Russian defaults to "Пархар", Tajik uses "Фархор", no odds/betting */
+        /* Russian default ("Пархар") and Tajik toggle ("Фархор") */
         const I18N = {
             ru: {
-                today: 'Сегодня',
-                topMatches: 'Матчи',
-                topOnline: 'Online',
-                topBookmarks: 'Закладки',
-                topTournaments: 'Турниры',
-                botTransfers: 'Трансфермаркт',
-                botStadiums: 'Стадионы',
-                botRating: 'Рейтинг',
-                botMore: 'Ещё',
-                groupTop: 'ВЫСШАЯ ЛИГА ПАРХАР',
-                groupDistrict: 'ЛИГИ РАЙОНА ПАРХАР',
-                groupRegional: 'РЕГИОНАЛЬНАЯ ЛИГА ПАРХАР',
-                groupCups: 'КУБКИ И ТОВАРИЩЕСКИЕ',
+                today: 'СЕГОДНЯ',
+                weekdays: ['ВС', 'ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ'],
+                allGames: 'Все игры',
+                regionLabel: 'ПАРХАР',
+                grpHigher: 'Высшая лига Пархар',
+                grpDistrictLeagues: 'Лиги района Пархар',
+                grpRegionalLeagues: 'Региональная лига Пархар',
+                grpCompetitions: 'Соревнования Пархар',
+                tabMatches: 'Матчи',
+                tabOnline: 'Online',
+                tabBookmarks: 'Закладки',
+                tabTournaments: 'Турниры',
+                tabMore: 'Ещё',
+                moreTitle: 'Ещё',
+                secRating: 'Рейтинг',
+                secStadiums: 'Стадионы',
+                secTransfers: 'Трансфер',
+                secFans: 'Болельщики',
+                secSettings: 'Настройки',
                 leagues: {
                     higher_league: 'Высшая лига Пархар',
                     first_league: 'Первая лига',
@@ -301,11 +340,8 @@
                     cup_parkhar: 'Кубок Пархар',
                     friendly_parkhar: 'Товарищеские матчи'
                 },
-                tableSubtitle: 'Таблица чемпионата',
-                season2026: 'Сезон 2026',
-                season2025: 'Сезон 2025',
                 subTable: 'Таблица',
-                subAllGames: 'Все игры',
+                subMatches: 'Матчи',
                 subScorers: 'Бомбардиры',
                 subAssists: 'Ассисты',
                 colPos: '#',
@@ -316,63 +352,62 @@
                 colL: 'П',
                 colGoals: 'Голы',
                 colPts: 'О',
-                legendTop: 'Высшая лига',
+                legendTop: 'Топ-4',
                 legendMid: 'Борьба за выживание',
                 legendRel: 'Вылет',
-                showMore: 'Показать еще',
+                showMore: 'Показать ещё',
                 showLess: 'Скрыть',
-                scorersCard: 'Бомбардиры',
-                bestTeamsCard: 'Лучшие команды',
-                stadiumsTitle: 'Стадионы',
                 rentFrom: 'Аренда от',
                 perHour: 'сом/ч',
-                bookStadium: 'Забронировать',
-                transfersTitle: 'Трансфермаркт',
-                freeAgents: 'Свободные игроки',
-                viewMarket: 'Смотреть рынок',
-                signPlayer: 'Подписать',
-                ratingTitle: 'Рейтинг',
-                overallRatingSub: 'Общий рейтинг команд Пархар',
-                moreTitle: 'Ещё',
-                fansTitle: 'Болельщики',
-                fansSub: 'Голосуйте за команды',
+                bookBtn: 'Забронировать',
+                signBtn: 'Подписать',
+                pickTeamBtn: 'Выбор команд',
+                doneBtn: 'Готово',
+                noTeamPicked: 'Команда не выбрана',
                 voteBtn: 'Голос',
-                settingsTitle: 'Настройки',
-                settingsSub: 'Язык и тема',
+                yourVote: 'Ваш голос',
                 dark: 'Тёмная',
                 light: 'Светлая',
-                addTeamPlaceholder: 'Название команды...',
+                addTeamPh: 'Название команды...',
                 addBtn: 'Добавить',
                 byeLabel: 'BYE',
-                homePlaceholder: 'Хозяева',
-                awayPlaceholder: 'Гости',
+                homePh: 'Хозяева',
+                awayPh: 'Гости',
                 saveBtn: 'Сохранить',
-                searchPlaceholder: 'Команда или лига...',
+                searchPh: 'Поиск команды...',
                 backBtn: '← Назад',
-                close: 'Закрыть',
-                noItems: 'Нет записей',
+                closeBtn: 'Закрыть',
+                emptyList: 'Список пуст',
                 toastSaved: 'Сохранено',
-                toastVoted: 'Голос учтён',
-                toastSigned: 'Игрок добавлен',
-                toastAdded: 'Добавлено',
+                toastVoteSwitched: 'Голос перенесён',
+                toastVoteSet: 'Голос засчитан',
+                toastVoteCleared: 'Голос снят',
+                toastSigned: 'Игрок подписан',
+                toastAdded: 'Команда добавлена',
                 toastLimit: 'Достигнут лимит 100 команд'
             },
             tg: {
-                today: 'Имрӯз',
-                topMatches: 'Бозиҳо',
-                topOnline: 'Online',
-                topBookmarks: 'Сабтшуда',
-                topTournaments: 'Мусобиқаҳо',
-                botTransfers: 'Трансфермаркт',
-                botStadiums: 'Варзишгоҳҳо',
-                botRating: 'Рейтинг',
-                botMore: 'Бештар',
-                groupTop: 'ЛИГАИ ОЛИИ ФАРХОР',
-                groupDistrict: 'ЛИГАҲОИ НОҲИЯИ ФАРХОР',
-                groupRegional: 'ЛИГАИ МИНТАҚАВИИ ФАРХОР',
-                groupCups: 'ҶОМҲО ВА ДӮСТОНА',
+                today: 'ИМРӮЗ',
+                weekdays: ['ЯКШ', 'ДШ', 'СШ', 'ЧШ', 'ПШ', 'ҶМ', 'ШБ'],
+                allGames: 'Ҳама бозиҳо',
+                regionLabel: 'ФАРХОР',
+                grpHigher: 'Лигаи олии Фархор',
+                grpDistrictLeagues: 'Лигаҳои ноҳияи Фархор',
+                grpRegionalLeagues: 'Лигаи минтақавии Фархор',
+                grpCompetitions: 'Мусобиқаҳои Фархор',
+                tabMatches: 'Бозиҳо',
+                tabOnline: 'Online',
+                tabBookmarks: 'Хатчӯбҳо',
+                tabTournaments: 'Мусобиқаҳо',
+                tabMore: 'Бештар',
+                moreTitle: 'Бештар',
+                secRating: 'Рейтинг',
+                secStadiums: 'Варзишгоҳҳо',
+                secTransfers: 'Интиқолҳо',
+                secFans: 'Мухлисон',
+                secSettings: 'Танзимот',
                 leagues: {
-                    higher_league: 'Лигаи Олии Фархор',
+                    higher_league: 'Лигаи олии Фархор',
                     first_league: 'Лигаи якум',
                     second_league: 'Лигаи дуюм',
                     region_east: 'Минтақаи Шарқ',
@@ -383,13 +418,10 @@
                     cup_parkhar: 'Ҷоми Фархор',
                     friendly_parkhar: 'Бозиҳои дӯстона'
                 },
-                tableSubtitle: 'Ҷадвали чемпионат',
-                season2026: 'Мавсими 2026',
-                season2025: 'Мавсими 2025',
                 subTable: 'Ҷадвал',
-                subAllGames: 'Ҳама бозиҳо',
+                subMatches: 'Бозиҳо',
                 subScorers: 'Нишонзанҳо',
-                subAssists: 'Пасҳои голӣ',
+                subAssists: 'Пасҳо',
                 colPos: '#',
                 colTeam: 'Даста',
                 colP: 'Б',
@@ -398,137 +430,187 @@
                 colL: 'Бх',
                 colGoals: 'Голҳо',
                 colPts: 'Х',
-                legendTop: 'Лигаи болоӣ',
+                legendTop: '4-гонаи боло',
                 legendMid: 'Барои нигоҳ доштани ҷой',
                 legendRel: 'Пастшавӣ',
-                showMore: 'Намоиши боқӣ',
+                showMore: 'Боз нишон додан',
                 showLess: 'Пинҳон кардан',
-                scorersCard: 'Нишонзанҳо',
-                bestTeamsCard: 'Беҳтарин дастаҳо',
-                stadiumsTitle: 'Варзишгоҳҳо',
                 rentFrom: 'Иҷора аз',
                 perHour: 'сомонӣ/с',
-                bookStadium: 'Банд кардан',
-                transfersTitle: 'Трансфермаркт',
-                freeAgents: 'Бозингарони озод',
-                viewMarket: 'Дидани бозор',
-                signPlayer: 'Интихоб кардан',
-                ratingTitle: 'Рейтинг',
-                overallRatingSub: 'Рейтинги умумии дастаҳои Фархор',
-                moreTitle: 'Бештар',
-                fansTitle: 'Мухлисон',
-                fansSub: 'Ба дастаҳо овоз диҳед',
+                bookBtn: 'Банд кардан',
+                signBtn: 'Интихоб кардан',
+                pickTeamBtn: 'Интихоби даста',
+                doneBtn: 'Тайёр',
+                noTeamPicked: 'Даста интихоб нашудааст',
                 voteBtn: 'Овоз',
-                settingsTitle: 'Танзимот',
-                settingsSub: 'Забон ва намуд',
+                yourVote: 'Овози шумо',
                 dark: 'Торик',
                 light: 'Равшан',
-                addTeamPlaceholder: 'Номи даста...',
+                addTeamPh: 'Номи даста...',
                 addBtn: 'Илова',
                 byeLabel: 'BYE',
-                homePlaceholder: 'Мизбон',
-                awayPlaceholder: 'Меҳмон',
+                homePh: 'Мизбон',
+                awayPh: 'Меҳмон',
                 saveBtn: 'Сабт',
-                searchPlaceholder: 'Даста ё лига...',
+                searchPh: 'Ҷустуҷӯи даста...',
                 backBtn: '← Бозгашт',
-                close: 'Пӯшидан',
-                noItems: 'Маълумот нест',
+                closeBtn: 'Пӯшидан',
+                emptyList: 'Рӯйхат холӣ аст',
                 toastSaved: 'Сабт шуд',
-                toastVoted: 'Овоз сабт шуд',
-                toastSigned: 'Бозингар илова шуд',
-                toastAdded: 'Илова шуд',
+                toastVoteSwitched: 'Овоз интиқол ёфт',
+                toastVoteSet: 'Овоз сабт шуд',
+                toastVoteCleared: 'Овоз бекор шуд',
+                toastSigned: 'Бозингар интихоб шуд',
+                toastAdded: 'Даста илова шуд',
                 toastLimit: 'Маҳдудияти 100 даста пур шуд'
             }
         };
 
-        /* League hierarchy: group header first, then leagues underneath */
-        const LEAGUE_GROUPS = [
-            { key: 'top', titleKey: 'groupTop', items: ['higher_league'] },
-            { key: 'district', titleKey: 'groupDistrict', items: ['first_league', 'second_league'] },
-            { key: 'regional', titleKey: 'groupRegional', items: ['region_east', 'region_west', 'region_north', 'region_south'] },
-            { key: 'cups', titleKey: 'groupCups', items: ['supercup_parkhar', 'cup_parkhar', 'friendly_parkhar'] }
+        /* Exact requested competition groups */
+        const TOURNAMENT_GROUPS = [
+            {
+                id: 'higher',
+                headingKey: 'grpHigher',
+                items: [
+                    { key: 'higher_league', count: 2 }
+                ]
+            },
+            {
+                id: 'district',
+                headingKey: 'grpDistrictLeagues',
+                items: [
+                    { key: 'first_league', count: 2 },
+                    { key: 'second_league', count: 2 }
+                ]
+            },
+            {
+                id: 'regional',
+                headingKey: 'grpRegionalLeagues',
+                items: [
+                    { key: 'region_east', count: 1 },
+                    { key: 'region_west', count: 1 },
+                    { key: 'region_north', count: 2 },
+                    { key: 'region_south', count: 1 }
+                ]
+            },
+            {
+                id: 'competitions',
+                headingKey: 'grpCompetitions',
+                items: [
+                    { key: 'supercup_parkhar', count: 1 },
+                    { key: 'cup_parkhar', count: 4 },
+                    { key: 'friendly_parkhar', count: 2 }
+                ]
+            }
         ];
 
-        const STANDINGS_DATA = [
-            { id: 't1', code: 'БХ', color: '#dc2626', name: { ru: 'ФК Бахор', tg: 'ФК Баҳор' }, p: 14, w: 11, d: 2, l: 1, gf: 32, ga: 14, pts: 35, votes: 148, tier: 'top' },
-            { id: 't2', code: 'ТР', color: '#2563eb', name: { ru: 'ФК Тирамох', tg: 'ФК Тирамоҳ' }, p: 14, w: 10, d: 2, l: 2, gf: 31, ga: 13, pts: 32, votes: 124, tier: 'top' },
-            { id: 't3', code: 'ФС', color: '#ea580c', name: { ru: 'ФК Фасл', tg: 'ФК Фасл' }, p: 14, w: 9, d: 3, l: 2, gf: 28, ga: 15, pts: 30, votes: 112, tier: 'top' },
-            { id: 't4', code: 'ДН', color: '#0284c7', name: { ru: 'ФК Динамо', tg: 'ФК Динамо' }, p: 14, w: 8, d: 4, l: 2, gf: 27, ga: 16, pts: 28, votes: 96, tier: 'top' },
-            { id: 't5', code: 'РВ', color: '#16a34a', name: { ru: 'ФК Равшан', tg: 'ФК Равшан' }, p: 14, w: 7, d: 4, l: 3, gf: 24, ga: 17, pts: 25, votes: 89, tier: 'mid' },
-            { id: 't6', code: 'СР', color: '#0d9488', name: { ru: 'ФК Сурхон', tg: 'ФК Сурхон' }, p: 14, w: 6, d: 3, l: 5, gf: 22, ga: 18, pts: 21, votes: 74, tier: 'mid' },
-            { id: 't7', code: 'ИС', color: '#4f46e5', name: { ru: 'ФК Истиклол', tg: 'ФК Истиқлол' }, p: 14, w: 5, d: 4, l: 5, gf: 20, ga: 19, pts: 19, votes: 81, tier: 'mid' },
-            { id: 't8', code: 'ОР', color: '#0891b2', name: { ru: 'ФК Ориён', tg: 'ФК Ориён' }, p: 14, w: 4, d: 5, l: 5, gf: 18, ga: 20, pts: 17, votes: 63, tier: 'mid' },
-            { id: 't9', code: 'МХ', color: '#9333ea', name: { ru: 'ФК Мехргон', tg: 'ФК Меҳргон' }, p: 14, w: 3, d: 3, l: 8, gf: 16, ga: 24, pts: 12, votes: 54, tier: 'rel' },
-            { id: 't10', code: 'ПР', color: '#0ea5e9', name: { ru: 'ФК Парвоз', tg: 'ФК Парвоз' }, p: 14, w: 2, d: 2, l: 10, gf: 14, ga: 28, pts: 8, votes: 47, tier: 'rel' }
+        /* 16 teams for Высшая лига Пархар: positions 1-4 top, 5-10 mid (борьба за выживание), 11-16 rel (вылет) */
+        const TEAMS_DATA = [
+            { id: 't1', code: 'БХ', color: '#dc2626', name: { ru: 'ФК Бахор', tg: 'ФК Баҳор' }, p: 16, w: 12, d: 2, l: 2, gf: 34, ga: 14, pts: 38, votes: 148, zone: 'top' },
+            { id: 't2', code: 'ТР', color: '#2563eb', name: { ru: 'ФК Тирамох', tg: 'ФК Тирамоҳ' }, p: 16, w: 11, d: 2, l: 3, gf: 31, ga: 15, pts: 35, votes: 124, zone: 'top' },
+            { id: 't3', code: 'ФС', color: '#ea580c', name: { ru: 'ФК Фасл', tg: 'ФК Фасл' }, p: 16, w: 10, d: 3, l: 3, gf: 29, ga: 16, pts: 33, votes: 112, zone: 'top' },
+            { id: 't4', code: 'ДН', color: '#0284c7', name: { ru: 'ФК Динамо', tg: 'ФК Динамо' }, p: 16, w: 9, d: 4, l: 3, gf: 27, ga: 17, pts: 31, votes: 96, zone: 'top' },
+            { id: 't5', code: 'РВ', color: '#16a34a', name: { ru: 'ФК Равшан', tg: 'ФК Равшан' }, p: 16, w: 8, d: 4, l: 4, gf: 25, ga: 18, pts: 28, votes: 89, zone: 'mid' },
+            { id: 't6', code: 'СР', color: '#0d9488', name: { ru: 'ФК Сурхон', tg: 'ФК Сурхон' }, p: 16, w: 7, d: 4, l: 5, gf: 23, ga: 19, pts: 25, votes: 74, zone: 'mid' },
+            { id: 't7', code: 'ИС', color: '#4f46e5', name: { ru: 'ФК Истиклол', tg: 'ФК Истиқлол' }, p: 16, w: 7, d: 3, l: 6, gf: 22, ga: 20, pts: 24, votes: 81, zone: 'mid' },
+            { id: 't8', code: 'ОР', color: '#0891b2', name: { ru: 'ФК Ориён', tg: 'ФК Ориён' }, p: 16, w: 6, d: 4, l: 6, gf: 20, ga: 21, pts: 22, votes: 63, zone: 'mid' },
+            { id: 't9', code: 'ВХ', color: '#059669', name: { ru: 'ФК Вахш', tg: 'ФК Вахш' }, p: 16, w: 6, d: 3, l: 7, gf: 19, ga: 22, pts: 21, votes: 58, zone: 'mid' },
+            { id: 't10', code: 'ХТ', color: '#65a30d', name: { ru: 'ФК Хатлон', tg: 'ФК Хатлон' }, p: 16, w: 5, d: 4, l: 7, gf: 18, ga: 23, pts: 19, votes: 52, zone: 'mid' },
+            { id: 't11', code: 'КЛ', color: '#d97706', name: { ru: 'ФК Кулоб', tg: 'ФК Кӯлоб' }, p: 16, w: 5, d: 3, l: 8, gf: 17, ga: 24, pts: 18, votes: 49, zone: 'rel' },
+            { id: 't12', code: 'ФР', color: '#0f766e', name: { ru: 'ФК Фархор', tg: 'ФК Фархор' }, p: 16, w: 4, d: 4, l: 8, gf: 16, ga: 25, pts: 16, votes: 67, zone: 'rel' },
+            { id: 't13', code: 'ПР', color: '#0ea5e9', name: { ru: 'ФК Парвоз', tg: 'ФК Парвоз' }, p: 16, w: 4, d: 3, l: 9, gf: 15, ga: 26, pts: 15, votes: 47, zone: 'rel' },
+            { id: 't14', code: 'МХ', color: '#9333ea', name: { ru: 'ФК Мехргон', tg: 'ФК Меҳргон' }, p: 16, w: 3, d: 3, l: 10, gf: 14, ga: 28, pts: 12, votes: 54, zone: 'rel' },
+            { id: 't15', code: 'ШД', color: '#e11d48', name: { ru: 'ФК Шахритуз', tg: 'ФК Шаҳритуз' }, p: 16, w: 2, d: 3, l: 11, gf: 12, ga: 30, pts: 9, votes: 41, zone: 'rel' },
+            { id: 't16', code: 'УР', color: '#b91c1c', name: { ru: 'ФК Уртабуз', tg: 'ФК Ӯртабуз' }, p: 16, w: 1, d: 3, l: 12, gf: 10, ga: 33, pts: 6, votes: 45, zone: 'rel' }
         ];
 
-        const SCORERS = [
+        const MATCH_FIXTURES = [
+            { id: 'm1', leagueKey: 'higher_league', home: { ru: 'ФК Бахор', tg: 'ФК Баҳор' }, away: { ru: 'ФК Тирамох', tg: 'ФК Тирамоҳ' }, score: '2 : 1', status: 'FT', meta: '15:00' },
+            { id: 'm2', leagueKey: 'higher_league', home: { ru: 'ФК Фасл', tg: 'ФК Фасл' }, away: { ru: 'ФК Динамо', tg: 'ФК Динамо' }, score: '1 : 1', status: 'LIVE', meta: "68'" },
+            { id: 'm3', leagueKey: 'first_league', home: { ru: 'ФК Равшан', tg: 'ФК Равшан' }, away: { ru: 'ФК Сурхон', tg: 'ФК Сурхон' }, score: '- : -', status: 'NS', meta: '17:00' },
+            { id: 'm4', leagueKey: 'region_east', home: { ru: 'ФК Истиклол', tg: 'ФК Истиқлол' }, away: { ru: 'ФК Ориён', tg: 'ФК Ориён' }, score: '3 : 0', status: 'FT', meta: '13:30' }
+        ];
+
+        const TOP_PLAYERS = [
             { name: { ru: 'А. Каримов', tg: 'А. Каримов' }, goals: 12, assists: 5 },
             { name: { ru: 'Ш. Раҳмонов', tg: 'Ш. Раҳмонов' }, goals: 10, assists: 7 },
             { name: { ru: 'Д. Файзуллоев', tg: 'Д. Файзуллоев' }, goals: 9, assists: 4 }
         ];
 
-        const MATCHES_LIST = [
-            { id: 'gm1', home: 'ФК Бахор', away: 'ФК Тирамох', score: '2 : 1', status: 'FT', time: '15:00' },
-            { id: 'gm2', home: 'ФК Фасл', away: 'ФК Динамо', score: '1 : 1', status: 'LIVE', time: "67'" },
-            { id: 'gm3', home: 'ФК Равшан', away: 'ФК Сурхон', score: '- : -', status: 'NS', time: '17:30' },
-            { id: 'gm4', home: 'ФК Истиклол', away: 'ФК Ориён', score: '3 : 0', status: 'FT', time: '13:30' }
+        const STADIUMS_LIST = [
+            { id: 's1', name: { ru: 'Стадиони Боғи Район', tg: 'Варзишгоҳи Боғи Район' }, loc: { ru: 'Пархар', tg: 'Фархор' }, price: 180 },
+            { id: 's2', name: { ru: 'Стадион Уртабуз', tg: 'Варзишгоҳи Уртабуз' }, loc: { ru: 'Пархар', tg: 'Фархор' }, price: 120 }
         ];
 
-        const STADIUMS = [
-            { id: 'st1', name: { ru: 'Стадион ФК Бахор', tg: 'Варзишгоҳи ФК Баҳор' }, loc: { ru: 'Пархар, 1.5 км', tg: 'Фархор, 1.5 км' }, price: 150 },
-            { id: 'st2', name: { ru: 'Стадион Уртабуз', tg: 'Варзишгоҳи Ӯртабуз' }, loc: { ru: 'Пархар, 3.2 км', tg: 'Фархор, 3.2 км' }, price: 120 },
-            { id: 'st3', name: { ru: 'Боғи Район Arena', tg: 'Майдони Боғи Район' }, loc: { ru: 'Пархар, центр', tg: 'Фархор, марказ' }, price: 180 }
-        ];
-
-        const FREE_PLAYERS = [
+        const TRANSFER_PLAYERS = [
             { id: 'p1', role: 'MF', name: { ru: 'С. Назаров', tg: 'С. Назаров' }, club: { ru: 'Свободный агент', tg: 'Бозингари озод' } },
             { id: 'p2', role: 'FW', name: { ru: 'Р. Шарипов', tg: 'Р. Шарипов' }, club: { ru: 'Свободный агент', tg: 'Бозингари озод' } },
             { id: 'p3', role: 'DF', name: { ru: 'Б. Холов', tg: 'Б. Холов' }, club: { ru: 'Свободный агент', tg: 'Бозингари озод' } }
         ];
 
-        function buildDefaultCupList() {
-            const arr = STANDINGS_DATA.map(t => t.name);
-            for (let i = arr.length + 1; i <= 32; i++) {
-                arr.push({ ru: `Клуб ${i}`, tg: `Клуби ${i}` });
+        function defaultCupEntrants() {
+            const list = TEAMS_DATA.map(t => t.name);
+            for (let i = list.length + 1; i <= 32; i++) {
+                list.push({ ru: `Клуб ${i}`, tg: `Клуби ${i}` });
             }
-            return arr.slice(0, MAX_CUP_TEAMS);
+            return list.slice(0, MAX_CUP_TEAMS);
+        }
+
+        function defaultVoteMap() {
+            const map = {};
+            TEAMS_DATA.forEach(t => {
+                map[t.id] = Number(t.votes) || 0;
+            });
+            return map;
         }
 
         function loadState() {
-            const defaults = {
+            const base = {
                 lang: 'ru',
                 theme: 'dark',
                 dayOffset: 0,
-                topMenu: 'matches',
-                bottomTab: 'rating',
-                selectedLeague: 'higher_league',
-                season: '2026',
-                leagueSubTab: 'table',
-                expandAllTeams: false,
-                stadiumIdx: 0,
+                viewMode: 'tournaments',
+                returnMode: 'tournaments',
+                activeLeague: 'higher_league',
+                leagueTab: 'table',
+                showAllStandings: false,
+                bookedStadium: null,
                 bookmarks: ['t1'],
-                votes: { t1: 148, t2: 124, t3: 112 },
-                cupTeams: buildDefaultCupList(),
-                friendlyMatches: [
+                votes: defaultVoteMap(),
+                userVoteTeamId: null,
+                pollPickerOpen: false,
+                cupTeams: defaultCupEntrants(),
+                friendlies: [
                     { home: 'ФК Бахор', away: 'ФК Равшан', score: '2 : 1', time: '16:00' },
                     { home: 'ФК Сурхон', away: 'ФК Ориён', score: '1 : 1', time: '18:00' }
                 ]
             };
+
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return defaults;
+                if (!raw) return base;
                 const parsed = JSON.parse(raw);
+                const allowedModes = [
+                    'matches', 'online', 'bookmarks', 'tournaments',
+                    'league_view', 'more', 'rating', 'stadiums', 'transfers',
+                    'fans', 'settings'
+                ];
+                const mergedVotes = { ...defaultVoteMap(), ...(parsed.votes || {}) };
                 return {
-                    ...defaults,
+                    ...base,
                     ...parsed,
                     theme: parsed.theme === 'light' ? 'light' : 'dark',
+                    viewMode: allowedModes.includes(parsed.viewMode) ? parsed.viewMode : 'tournaments',
+                    returnMode: allowedModes.includes(parsed.returnMode) ? parsed.returnMode : 'tournaments',
+                    votes: mergedVotes,
+                    userVoteTeamId: TEAMS_DATA.some(t => t.id === parsed.userVoteTeamId) ? parsed.userVoteTeamId : null,
+                    pollPickerOpen: Boolean(parsed.pollPickerOpen),
                     cupTeams: Array.isArray(parsed.cupTeams) && parsed.cupTeams.length
                         ? parsed.cupTeams.slice(0, MAX_CUP_TEAMS)
-                        : defaults.cupTeams
+                        : base.cupTeams
                 };
             } catch (_) {
-                return defaults;
+                return base;
             }
         }
 
@@ -541,401 +623,499 @@
         }
 
         function tr(key) {
-            const dict = I18N[state.lang] || I18N.ru;
-            return dict[key] || key;
+            return (I18N[state.lang] || I18N.ru)[key] || key;
         }
 
-        function leagueLabel(key) {
-            const map = (I18N[state.lang] || I18N.ru).leagues || {};
-            return map[key] || key;
+        function leagueName(key) {
+            return ((I18N[state.lang] || I18N.ru).leagues || {})[key] || key;
         }
 
-        function tField(obj) {
-            if (!obj) return '';
-            return obj[state.lang] || obj.ru || '';
+        function txt(obj) {
+            return obj ? (obj[state.lang] || obj.ru || '') : '';
         }
 
-        function esc(s) {
-            return String(s ?? '').replace(/[&<>"']/g, m => ({
+        function esc(str) {
+            return String(str ?? '').replace(/[&<>"']/g, m => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
             }[m]));
         }
 
-        function toast(msg) {
+        function showToast(msg) {
             const el = document.getElementById('vz-toast');
             if (!el) return;
             el.textContent = msg;
             el.classList.remove('hidden');
-            clearTimeout(toast._t);
-            toast._t = setTimeout(() => el.classList.add('hidden'), 1700);
+            clearTimeout(showToast._timer);
+            showToast._timer = setTimeout(() => el.classList.add('hidden'), 1700);
         }
 
         function safeRun(fn) {
             try {
                 return fn();
-            } catch (e) {
-                console.error(e);
+            } catch (err) {
+                console.error(err);
             }
         }
 
-        function getActiveDateObj() {
-            const [y, m, d] = BASE_DATE_ISO.split('-').map(Number);
-            return new Date(y, m - 1, d + (Number(state.dayOffset) || 0));
+        /* Automatic system clock date calculations (DD.MM. + day of week, no year or hardcoded month labels) */
+        function getDateAtOffset(offset) {
+            const now = new Date();
+            return new Date(now.getFullYear(), now.getMonth(), now.getDate() + (Number(offset) || 0));
         }
 
-        function formatDateFull(dt) {
+        function formatDayMonth(dt) {
             const dd = String(dt.getDate()).padStart(2, '0');
             const mm = String(dt.getMonth() + 1).padStart(2, '0');
-            const yyyy = dt.getFullYear();
-            return `${dd}.${mm}.${yyyy}`;
+            return `${dd}.${mm}.`;
         }
 
-        function stepDay(delta) {
+        function getWeekdayShort(dt) {
+            const days = (I18N[state.lang] || I18N.ru).weekdays;
+            return days[dt.getDay()];
+        }
+
+        function selectDateOffset(offset) {
+            state.dayOffset = Number(offset) || 0;
+            saveState();
+            renderApp();
+        }
+
+        function stepDate(delta) {
             state.dayOffset = (Number(state.dayOffset) || 0) + delta;
             saveState();
             renderApp();
         }
 
-        function resetDayToToday() {
-            state.dayOffset = 0;
+        /* State-exclusive navigation helpers */
+        function selectTab(mode) {
+            state.viewMode = mode;
+            if (mode !== 'fans') {
+                state.pollPickerOpen = false;
+            }
             saveState();
             renderApp();
         }
 
-        function setTopMenu(menu) {
-            state.topMenu = menu;
+        function openSubView(subMode, backMode = 'more') {
+            state.returnMode = backMode;
+            state.viewMode = subMode;
             saveState();
             renderApp();
         }
 
-        function setBottomTab(tab) {
-            state.topMenu = 'matches';
-            state.bottomTab = tab;
+        function openLeagueSingleView(leagueKey, backMode = 'tournaments') {
+            state.activeLeague = leagueKey;
+            state.returnMode = backMode;
+            state.viewMode = 'league_view';
+            state.leagueTab = 'table';
             saveState();
             renderApp();
         }
 
-        function goBackToMain() {
-            state.topMenu = 'matches';
-            state.bottomTab = 'rating';
-            saveState();
-            renderApp();
-        }
-
-        function renderSectionBackHeader(titleText) {
+        function renderBackBar(title, backAction) {
             return `
-                <div class="flex items-center justify-between gap-2 pb-1 border-b border-emerald-500/20">
-                    <span class="text-sm font-extrabold text-[#34d399] truncate">${esc(titleText)}</span>
-                    <button type="button" onclick="safeRun(goBackToMain)" class="px-2.5 py-1 rounded-xl vz-chip border text-xs font-extrabold text-emerald-200 hover:text-white active:scale-95 transition cursor-pointer shrink-0">
+                <div class="vz-sec-bar border-b px-3.5 py-2 flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wide break-words">${esc(title)}</span>
+                    <button type="button" onclick="safeRun(() => ${backAction})" class="px-2.5 py-1 rounded-lg vz-pill border text-[11px] font-bold cursor-pointer shrink-0">
                         ${esc(tr('backBtn'))}
                     </button>
                 </div>
             `;
         }
 
-        function selectLeague(leagueKey) {
-            state.selectedLeague = leagueKey;
-            state.topMenu = 'matches';
-            state.bottomTab = 'rating';
-            state.leagueSubTab = 'table';
-            saveState();
-            renderApp();
-        }
-
-        function toggleBookmark(id) {
-            const idx = state.bookmarks.indexOf(id);
+        function toggleBookmark(teamId) {
+            const idx = state.bookmarks.indexOf(teamId);
             if (idx >= 0) state.bookmarks.splice(idx, 1);
-            else state.bookmarks.push(id);
+            else state.bookmarks.push(teamId);
             saveState();
             renderApp();
-            toast(tr('toastSaved'));
+            showToast(tr('toastSaved'));
         }
 
-        function voteTeam(id) {
-            state.votes[id] = (Number(state.votes[id]) || 100) + 1;
-            saveState();
-            renderApp();
-            toast(tr('toastVoted'));
-        }
+        /* Strict 1-vote-per-user rule: moves existing vote cleanly between teams without multiplying */
+        function handleFanVote(teamId) {
+            if (!TEAMS_DATA.some(t => t.id === teamId)) return;
+            const prevId = state.userVoteTeamId;
 
-        function addCupTeam() {
-            const inp = document.getElementById('vz-cup-team');
-            const name = (inp?.value || '').trim();
-            if (!name) return;
-            if (state.cupTeams.length >= MAX_CUP_TEAMS) {
-                toast(tr('toastLimit'));
+            if (prevId === teamId) {
+                state.votes[teamId] = Math.max(0, (Number(state.votes[teamId]) || 0) - 1);
+                state.userVoteTeamId = null;
+                saveState();
+                renderApp();
+                showToast(tr('toastVoteCleared'));
                 return;
             }
-            state.cupTeams.push({ ru: name, tg: name });
-            if (inp) inp.value = '';
+
+            if (prevId && state.votes[prevId] !== undefined) {
+                state.votes[prevId] = Math.max(0, (Number(state.votes[prevId]) || 0) - 1);
+            }
+            state.votes[teamId] = (Number(state.votes[teamId]) || 0) + 1;
+            state.userVoteTeamId = teamId;
             saveState();
             renderApp();
-            toast(tr('toastAdded'));
+            showToast(prevId ? tr('toastVoteSwitched') : tr('toastVoteSet'));
         }
 
-        function addFriendlyMatch() {
-            const h = (document.getElementById('vz-fr-h')?.value || '').trim();
-            const a = (document.getElementById('vz-fr-a')?.value || '').trim();
+        function togglePollPicker() {
+            state.pollPickerOpen = !state.pollPickerOpen;
+            saveState();
+            renderApp();
+        }
+
+        function addCupEntrant() {
+            const input = document.getElementById('vz-cup-input');
+            const val = (input?.value || '').trim();
+            if (!val) return;
+            if (state.cupTeams.length >= MAX_CUP_TEAMS) {
+                showToast(tr('toastLimit'));
+                return;
+            }
+            state.cupTeams.push({ ru: val, tg: val });
+            if (input) input.value = '';
+            saveState();
+            renderApp();
+            showToast(tr('toastAdded'));
+        }
+
+        function addFriendlyGame() {
+            const h = (document.getElementById('vz-fr-home')?.value || '').trim();
+            const a = (document.getElementById('vz-fr-away')?.value || '').trim();
             if (!h || !a) return;
-            state.friendlyMatches.unshift({ home: h, away: a, score: '- : -', time: '18:30' });
+            state.friendlies.unshift({ home: h, away: a, score: '- : -', time: '18:30' });
             saveState();
             renderApp();
-            toast(tr('toastSaved'));
+            showToast(tr('toastSaved'));
         }
 
-        function renderTeamEmblem(team, sizeCls = 'w-6 h-6 text-[9px]') {
-            return `<span class="${sizeCls} rounded-md font-black text-white inline-flex items-center justify-center shrink-0 shadow" style="background:${esc(team.color)}">${esc(team.code)}</span>`;
+        function renderBadge(team, cls = 'w-6 h-6 text-[9px]') {
+            return `<span class="${cls} rounded-md font-black text-white inline-flex items-center justify-center shrink-0" style="background:${esc(team.color)}">${esc(team.code)}</span>`;
         }
 
-        function renderGroupedLeaguesBlock() {
+        function renderEmblem(code, bg = '#10b981') {
             return `
-                <div class="space-y-2.5">
-                    ${LEAGUE_GROUPS.map(grp => `
-                        <div class="vz-panel border rounded-2xl overflow-hidden">
-                            <div class="vz-group-hdr border-b px-3 py-2 text-[11px] font-black uppercase tracking-wider">
-                                ${esc(tr(grp.titleKey))}
-                            </div>
-                            <div class="divide-y divide-emerald-500/15">
-                                ${grp.items.map(lgKey => {
-                                    const active = state.selectedLeague === lgKey;
-                                    const extraInfo = lgKey === 'cup_parkhar' ? `${state.cupTeams.length}/${MAX_CUP_TEAMS}` : '';
-                                    return `
-                                        <div onclick="safeRun(() => selectLeague('${lgKey}'))" class="px-3 py-2.5 flex items-center justify-between gap-2 text-xs cursor-pointer transition ${active ? 'bg-emerald-500/20 text-[#6ee7b7]' : 'hover:bg-white/5'}">
-                                            <div class="flex items-center gap-2 min-w-0">
-                                                <span class="w-2 h-2 rounded-full ${active ? 'bg-[#34d399]' : 'bg-emerald-500/50'} shrink-0"></span>
-                                                <span class="font-bold truncate">${esc(leagueLabel(lgKey))}</span>
-                                            </div>
-                                            <div class="flex items-center gap-1.5 shrink-0">
-                                                ${extraInfo ? `<span class="text-[10px] font-extrabold text-[#34d399]">${esc(extraInfo)}</span>` : ''}
-                                                <span class="vz-muted text-xs">›</span>
-                                            </div>
-                                        </div>
-                                    `;
-                                }).join('')}
-                            </div>
+                <span class="w-6 h-5 rounded-[4px] text-[9px] font-black text-white inline-flex items-center justify-center shrink-0 tracking-tight" style="background:${esc(bg)}">
+                    ${esc(code)}
+                </span>
+            `;
+        }
+
+        function renderCompetitionRow(title, regionLabel, rightValue, onClickExpr) {
+            return `
+                <div onclick="safeRun(() => ${onClickExpr})" class="vz-list-row border-b px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer transition">
+                    <div class="flex items-center gap-3 min-w-0">
+                        ${renderEmblem('VZ', '#10b981')}
+                        <div class="min-w-0">
+                            <div class="text-[13px] font-bold leading-snug break-words">${esc(title)}</div>
+                            <div class="text-[10px] font-semibold uppercase tracking-wider vz-subaccent leading-tight mt-0.5">${esc(regionLabel)}</div>
                         </div>
-                    `).join('')}
+                    </div>
+                    <span class="text-xs font-semibold vz-muted shrink-0">${rightValue !== '' ? esc(rightValue) : '›'}</span>
                 </div>
             `;
         }
 
-        function renderSelectedLeagueDetail() {
-            const lgKey = state.selectedLeague || 'higher_league';
-            const title = leagueLabel(lgKey);
+        /* Focused single-league / single-competition view without stacked league lists below */
+        function renderSingleLeagueView() {
+            const lgKey = state.activeLeague || 'higher_league';
+            const title = leagueName(lgKey);
+            const backExpr = state.returnMode === 'matches' ? "selectTab('matches')" : "selectTab('tournaments')";
 
-            // Friendly matches view: no standings table, supports recording matches
+            /* Friendly matches: match list + entry form only, no standings table */
             if (lgKey === 'friendly_parkhar') {
                 return `
-                    <div class="vz-panel border rounded-3xl p-3 space-y-2.5">
-                        <div class="text-sm font-extrabold text-[#34d399]">${esc(title)}</div>
-                        <div class="grid grid-cols-2 gap-1.5">
-                            <input type="text" id="vz-fr-h" placeholder="${esc(tr('homePlaceholder'))}" class="vz-input border rounded-xl px-2.5 py-1.5 text-xs">
-                            <input type="text" id="vz-fr-a" placeholder="${esc(tr('awayPlaceholder'))}" class="vz-input border rounded-xl px-2.5 py-1.5 text-xs">
-                        </div>
-                        <button type="button" onclick="safeRun(addFriendlyMatch)" class="w-full py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold cursor-pointer">
-                            ${esc(tr('saveBtn'))}
-                        </button>
-                        <div class="space-y-1.5">
-                            ${state.friendlyMatches.map(m => `
-                                <div class="vz-row-mid border rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-                                    <span class="font-bold truncate flex-1">${esc(m.home)}</span>
-                                    <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-[#34d399] font-black mx-1.5">${esc(m.score)}</span>
-                                    <span class="font-bold truncate flex-1 text-right">${esc(m.away)}</span>
-                                </div>
-                            `).join('')}
+                    <div>
+                        ${renderBackBar(title, backExpr)}
+                        <div class="p-3 space-y-2.5">
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <input type="text" id="vz-fr-home" placeholder="${esc(tr('homePh'))}" class="vz-input border rounded-lg px-2.5 py-1.5 text-xs">
+                                <input type="text" id="vz-fr-away" placeholder="${esc(tr('awayPh'))}" class="vz-input border rounded-lg px-2.5 py-1.5 text-xs">
+                            </div>
+                            <button type="button" onclick="safeRun(addFriendlyGame)" class="w-full py-2 rounded-lg bg-[#10b981] text-white text-xs font-bold cursor-pointer">
+                                ${esc(tr('saveBtn'))}
+                            </button>
+                            <div class="border vz-card rounded-xl overflow-hidden divide-y divide-[#163022]">
+                                ${state.friendlies.map(f => `
+                                    <div class="vz-list-row px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                                        <span class="font-semibold break-words flex-1">${esc(f.home)}</span>
+                                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-[#34d399] font-extrabold shrink-0">${esc(f.score)}</span>
+                                        <span class="font-semibold break-words flex-1 text-right">${esc(f.away)}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
                         </div>
                     </div>
                 `;
             }
 
-            // Cup bracket view up to 100 teams
+            /* Cup supporting up to 100 teams */
             if (lgKey === 'cup_parkhar') {
-                const pairs = [];
+                const ties = [];
                 for (let i = 0; i < state.cupTeams.length; i += 2) {
-                    pairs.push({
-                        idx: pairs.length + 1,
-                        home: tField(state.cupTeams[i]),
-                        away: state.cupTeams[i + 1] ? tField(state.cupTeams[i + 1]) : tr('byeLabel')
+                    ties.push({
+                        no: ties.length + 1,
+                        home: txt(state.cupTeams[i]),
+                        away: state.cupTeams[i + 1] ? txt(state.cupTeams[i + 1]) : tr('byeLabel')
                     });
                 }
-
                 return `
-                    <div class="vz-panel border rounded-3xl p-3 space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm font-extrabold text-[#34d399]">${esc(title)}</span>
-                            <span class="text-xs font-extrabold">${state.cupTeams.length} / ${MAX_CUP_TEAMS}</span>
-                        </div>
-                        <div class="flex gap-1.5">
-                            <input type="text" id="vz-cup-team" placeholder="${esc(tr('addTeamPlaceholder'))}" class="flex-1 vz-input border rounded-xl px-2.5 py-1.5 text-xs">
-                            <button type="button" onclick="safeRun(addCupTeam)" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold cursor-pointer">
-                                ${esc(tr('addBtn'))}
-                            </button>
-                        </div>
-                        <div class="space-y-1.5 max-h-56 overflow-y-auto">
-                            ${pairs.map(p => `
-                                <div class="vz-row-mid border rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
-                                    <span class="vz-muted font-bold w-6">#${p.idx}</span>
-                                    <span class="font-bold truncate flex-1">${esc(p.home)}</span>
-                                    <span class="text-[10px] vz-muted font-extrabold">vs</span>
-                                    <span class="font-bold truncate flex-1 text-right">${esc(p.away)}</span>
-                                </div>
-                            `).join('')}
+                    <div>
+                        ${renderBackBar(`${title} (${state.cupTeams.length}/${MAX_CUP_TEAMS})`, backExpr)}
+                        <div class="p-3 space-y-2.5">
+                            <div class="flex gap-1.5">
+                                <input type="text" id="vz-cup-input" placeholder="${esc(tr('addTeamPh'))}" class="flex-1 vz-input border rounded-lg px-2.5 py-1.5 text-xs">
+                                <button type="button" onclick="safeRun(addCupEntrant)" class="px-3 py-1.5 rounded-lg bg-[#10b981] text-white text-xs font-bold cursor-pointer shrink-0">
+                                    ${esc(tr('addBtn'))}
+                                </button>
+                            </div>
+                            <div class="border vz-card rounded-xl overflow-hidden divide-y divide-[#163022] max-h-72 overflow-y-auto">
+                                ${ties.map(t => `
+                                    <div class="vz-list-row px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                                        <span class="vz-muted font-semibold w-6 shrink-0">#${t.no}</span>
+                                        <span class="font-semibold break-words flex-1">${esc(t.home)}</span>
+                                        <span class="text-[10px] vz-muted font-bold shrink-0">vs</span>
+                                        <span class="font-semibold break-words flex-1 text-right">${esc(t.away)}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
                         </div>
                     </div>
                 `;
             }
 
-            const sub = state.leagueSubTab;
-            const visibleRows = state.expandAllTeams ? STANDINGS_DATA : STANDINGS_DATA.slice(0, 5);
+            const sub = state.leagueTab;
+            const visibleTeams = state.showAllStandings ? TEAMS_DATA : TEAMS_DATA.slice(0, 6);
 
             return `
-                <div class="vz-panel border rounded-3xl p-3 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-[#34d399] shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0010 0V4H7v8zm10-6h2a2 2 0 010 4h-2M7 6H5a2 2 0 000 4h2"/>
-                                </svg>
-                            </div>
-                            <div class="min-w-0">
-                                <div class="text-[14px] font-extrabold leading-tight truncate">${esc(title)}</div>
-                                <div class="text-[11px] vz-muted font-semibold truncate">${esc(tr('tableSubtitle'))}</div>
-                            </div>
-                        </div>
-
-                        <select onchange="safeRun(() => { state.season = this.value; saveState(); renderApp(); })" class="vz-input border rounded-xl px-2 py-1.5 text-[11px] font-bold text-[#34d399] shrink-0">
-                            <option value="2026" ${state.season === '2026' ? 'selected' : ''}>${esc(tr('season2026'))}</option>
-                            <option value="2025" ${state.season === '2025' ? 'selected' : ''}>${esc(tr('season2025'))}</option>
-                        </select>
-                    </div>
-
-                    <div class="grid grid-cols-4 gap-1.5">
-                        ${[
-                            ['table', 'subTable'],
-                            ['games', 'subAllGames'],
-                            ['scorers', 'subScorers'],
-                            ['assists', 'subAssists']
-                        ].map(([k, lbl]) => `
-                            <button type="button" onclick="safeRun(() => { state.leagueSubTab = '${k}'; saveState(); renderApp(); })" class="py-1.5 px-1 rounded-xl text-[11px] font-extrabold border truncate cursor-pointer transition ${sub === k ? 'vz-chip-active' : 'vz-chip'}">
-                                ${esc(tr(lbl))}
-                            </button>
-                        `).join('')}
-                    </div>
-
-                    ${sub === 'games' ? `
-                        <div class="space-y-1.5">
-                            ${MATCHES_LIST.map(m => `
-                                <div class="vz-row-mid border rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
-                                    <span class="font-bold truncate flex-1">${esc(m.home)}</span>
-                                    <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-[#34d399] font-black shrink-0">${esc(m.score)}</span>
-                                    <span class="font-bold truncate flex-1 text-right">${esc(m.away)}</span>
-                                    <span class="text-[10px] font-extrabold ${m.status === 'LIVE' ? 'text-rose-400' : 'vz-muted'} w-10 text-right shrink-0">${esc(m.time)}</span>
-                                </div>
+                <div>
+                    ${renderBackBar(title, backExpr)}
+                    <div class="p-3 space-y-2.5">
+                        <div class="grid grid-cols-4 gap-1">
+                            ${[
+                                ['table', 'subTable'],
+                                ['matches', 'subMatches'],
+                                ['scorers', 'subScorers'],
+                                ['assists', 'subAssists']
+                            ].map(([k, lbl]) => `
+                                <button type="button" onclick="safeRun(() => { state.leagueTab = '${k}'; saveState(); renderApp(); })" class="py-1.5 px-1 rounded-lg text-[10px] font-bold border break-words cursor-pointer transition ${sub === k ? 'vz-pill-active' : 'vz-pill'}">
+                                    ${esc(tr(lbl))}
+                                </button>
                             `).join('')}
                         </div>
-                    ` : sub === 'scorers' || sub === 'assists' ? `
-                        <div class="space-y-1.5">
-                            ${SCORERS.map((s, i) => `
-                                <div class="vz-row-mid border rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-                                    <div class="flex items-center gap-2">
-                                        <span class="w-5 h-5 rounded-md bg-emerald-500/20 text-[#34d399] font-black text-[11px] inline-flex items-center justify-center">${i + 1}</span>
-                                        <span class="font-bold">${esc(tField(s.name))}</span>
+
+                        ${sub === 'matches' ? `
+                            <div class="border vz-card rounded-xl overflow-hidden divide-y divide-[#163022]">
+                                ${MATCH_FIXTURES.map(m => `
+                                    <div class="vz-list-row px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                                        <span class="font-semibold break-words flex-1">${esc(txt(m.home))}</span>
+                                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-[#34d399] font-extrabold shrink-0">${esc(m.score)}</span>
+                                        <span class="font-semibold break-words flex-1 text-right">${esc(txt(m.away))}</span>
+                                        <span class="text-[10px] font-bold ${m.status === 'LIVE' ? 'text-rose-400' : 'vz-muted'} w-10 text-right shrink-0">${esc(m.meta)}</span>
                                     </div>
-                                    <span class="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white font-black text-xs">
-                                        ${sub === 'scorers' ? s.goals : s.assists}
-                                    </span>
-                                </div>
-                            `).join('')}
-                        </div>
-                    ` : `
-                        <div class="rounded-2xl overflow-hidden border border-emerald-500/20">
-                            <div class="vz-tbl-grid px-2 py-2 text-[10px] font-bold vz-muted bg-black/50">
-                                <div>${esc(tr('colPos'))}</div>
-                                <div>${esc(tr('colTeam'))}</div>
-                                <div class="text-center">${esc(tr('colP'))}</div>
-                                <div class="text-center">${esc(tr('colW'))}</div>
-                                <div class="text-center">${esc(tr('colD'))}</div>
-                                <div class="text-center">${esc(tr('colL'))}</div>
-                                <div class="text-center">${esc(tr('colGoals'))}</div>
-                                <div class="text-right pr-0.5">${esc(tr('colPts'))}</div>
+                                `).join('')}
                             </div>
-                            <div>
-                                ${visibleRows.map((t, idx) => {
-                                    const rowCls = t.tier === 'top' ? 'vz-row-top' : (t.tier === 'rel' ? 'vz-row-rel' : 'vz-row-mid');
-                                    const badgeBg = t.tier === 'top' ? 'bg-emerald-500 text-white' : (t.tier === 'rel' ? 'bg-rose-600 text-white' : 'bg-white/10 text-emerald-200');
-                                    const ptsBg = t.tier === 'top' ? 'bg-emerald-500 text-white' : (t.tier === 'rel' ? 'bg-rose-600 text-white' : 'bg-white/15 text-white');
-                                    return `
-                                        <div onclick="safeRun(() => toggleBookmark('${t.id}'))" class="${rowCls} border-t vz-tbl-grid px-2 py-1.5 text-xs cursor-pointer transition">
-                                            <div>
-                                                <span class="w-5 h-5 rounded-md ${badgeBg} font-black text-[11px] inline-flex items-center justify-center">${idx + 1}</span>
-                                            </div>
-                                            <div class="flex items-center gap-1.5 min-w-0">
-                                                ${renderTeamEmblem(t, 'w-5 h-5 text-[8px]')}
-                                                <span class="font-bold truncate text-[12px]">${esc(tField(t.name))}</span>
-                                            </div>
-                                            <div class="text-center font-semibold text-[11px]">${t.p}</div>
-                                            <div class="text-center font-semibold text-[11px]">${t.w}</div>
-                                            <div class="text-center font-semibold text-[11px]">${t.d}</div>
-                                            <div class="text-center font-semibold text-[11px]">${t.l}</div>
-                                            <div class="text-center font-bold text-[11px] vz-muted whitespace-nowrap">${t.gf}:${t.ga}</div>
-                                            <div class="flex justify-end">
-                                                <span class="px-1.5 py-0.5 rounded-md ${ptsBg} font-black text-[11px]">${t.pts}</span>
-                                            </div>
+                        ` : sub === 'scorers' || sub === 'assists' ? `
+                            <div class="border vz-card rounded-xl overflow-hidden divide-y divide-[#163022]">
+                                ${TOP_PLAYERS.map((p, i) => `
+                                    <div class="vz-list-row px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="w-5 h-5 rounded bg-emerald-500/20 text-[#34d399] font-extrabold text-[11px] inline-flex items-center justify-center shrink-0">${i + 1}</span>
+                                            <span class="font-semibold break-words">${esc(txt(p.name))}</span>
                                         </div>
-                                    `;
-                                }).join('')}
+                                        <span class="px-2.5 py-0.5 rounded bg-[#10b981] text-white font-extrabold text-xs shrink-0">
+                                            ${sub === 'scorers' ? p.goals : p.assists}
+                                        </span>
+                                    </div>
+                                `).join('')}
                             </div>
-                        </div>
+                        ` : `
+                            <div class="rounded-xl overflow-hidden border vz-card">
+                                <div class="vz-standings-grid px-2 py-2 text-[10px] font-bold vz-muted vz-card-alt">
+                                    <div>${esc(tr('colPos'))}</div>
+                                    <div>${esc(tr('colTeam'))}</div>
+                                    <div class="text-center">${esc(tr('colP'))}</div>
+                                    <div class="text-center">${esc(tr('colW'))}</div>
+                                    <div class="text-center">${esc(tr('colD'))}</div>
+                                    <div class="text-center">${esc(tr('colL'))}</div>
+                                    <div class="text-center">${esc(tr('colGoals'))}</div>
+                                    <div class="text-right pr-0.5">${esc(tr('colPts'))}</div>
+                                </div>
+                                <div>
+                                    ${visibleTeams.map((t, idx) => {
+                                        const rowCls = t.zone === 'top' ? 'vz-row-top' : (t.zone === 'rel' ? 'vz-row-rel' : 'vz-row-mid');
+                                        const badgeBg = t.zone === 'top' ? 'bg-[#10b981] text-white' : (t.zone === 'rel' ? 'bg-rose-600 text-white' : 'bg-amber-500/20 text-amber-300');
+                                        const ptsBg = t.zone === 'top' ? 'bg-[#10b981] text-white' : (t.zone === 'rel' ? 'bg-rose-600 text-white' : 'bg-amber-500/25 text-white');
+                                        return `
+                                            <div onclick="safeRun(() => toggleBookmark('${t.id}'))" class="${rowCls} border-t vz-standings-grid px-2 py-1.5 text-xs cursor-pointer transition">
+                                                <div>
+                                                    <span class="w-5 h-5 rounded ${badgeBg} font-extrabold text-[10px] inline-flex items-center justify-center">${idx + 1}</span>
+                                                </div>
+                                                <div class="flex items-center gap-1.5 min-w-0">
+                                                    ${renderBadge(t, 'w-5 h-5 text-[8px]')}
+                                                    <span class="font-semibold break-words leading-snug text-[11.5px]">${esc(txt(t.name))}</span>
+                                                </div>
+                                                <div class="text-center font-semibold text-[11px]">${t.p}</div>
+                                                <div class="text-center font-semibold text-[11px]">${t.w}</div>
+                                                <div class="text-center font-semibold text-[11px]">${t.d}</div>
+                                                <div class="text-center font-semibold text-[11px]">${t.l}</div>
+                                                <div class="text-center font-bold text-[10.5px] vz-muted whitespace-nowrap">${t.gf}:${t.ga}</div>
+                                                <div class="flex justify-end">
+                                                    <span class="px-1.5 py-0.5 rounded ${ptsBg} font-extrabold text-[10.5px]">${t.pts}</span>
+                                                </div>
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
 
-                        <div class="flex items-center justify-center">
-                            <button type="button" onclick="safeRun(() => { state.expandAllTeams = !state.expandAllTeams; saveState(); renderApp(); })" class="text-xs font-bold text-emerald-300 flex items-center gap-1.5 py-1 cursor-pointer">
-                                <span>${state.expandAllTeams ? '▲' : '▼'}</span>
-                                <span>${esc(state.expandAllTeams ? tr('showLess') : `${tr('showMore')} (${STANDINGS_DATA.length})`)}</span>
-                            </button>
-                        </div>
+                            <div class="flex items-center justify-center">
+                                <button type="button" onclick="safeRun(() => { state.showAllStandings = !state.showAllStandings; saveState(); renderApp(); })" class="text-xs font-bold text-[#34d399] py-1 cursor-pointer">
+                                    ${esc(state.showAllStandings ? `▲ ${tr('showLess')}` : `▼ ${tr('showMore')} (${TEAMS_DATA.length})`)}
+                                </button>
+                            </div>
 
-                        <div class="pt-1 border-t border-emerald-500/20 flex items-center justify-around text-[10px] font-bold vz-muted">
-                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>${esc(tr('legendTop'))}</span>
-                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>${esc(tr('legendMid'))}</span>
-                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>${esc(tr('legendRel'))}</span>
-                        </div>
-                    `}
+                            <div class="pt-1.5 border-t border-[#163022] flex flex-wrap items-center justify-around gap-1 text-[10px] font-semibold vz-muted">
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#10b981]"></span>${esc(tr('legendTop'))}</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>${esc(tr('legendMid'))}</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>${esc(tr('legendRel'))}</span>
+                            </div>
+                        `}
+                    </div>
                 </div>
             `;
         }
 
-        function renderMainContent() {
+        /* Compact 1-vote-per-user poll collapsed behind 'Выбор команд' / 'Интихоби даста' inside a bounded scrollable container */
+        function renderFanPollContent() {
+            const totalVotes = TEAMS_DATA.reduce((acc, t) => acc + (Number(state.votes[t.id] ?? t.votes) || 0), 0) || 1;
+            const currentTeam = state.userVoteTeamId
+                ? TEAMS_DATA.find(t => t.id === state.userVoteTeamId)
+                : null;
+
+            if (!state.pollPickerOpen) {
+                return `
+                    <div class="p-3 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold">${esc(tr('secFans'))}</span>
+                            <button type="button" onclick="safeRun(togglePollPicker)" class="px-2.5 py-1 rounded-lg vz-pill border text-[11px] font-bold text-[#34d399] cursor-pointer shrink-0">
+                                ${esc(tr('pickTeamBtn'))}
+                            </button>
+                        </div>
+
+                        ${currentTeam ? (() => {
+                            const cnt = Number(state.votes[currentTeam.id] ?? currentTeam.votes) || 0;
+                            const pct = Math.round((cnt / totalVotes) * 100);
+                            return `
+                                <div class="vz-card border border-[#34d399] rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        ${renderBadge(currentTeam)}
+                                        <span class="font-bold break-words">${esc(txt(currentTeam.name))}</span>
+                                    </div>
+                                    <button type="button" onclick="safeRun(() => handleFanVote('${currentTeam.id}'))" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#10b981] text-white cursor-pointer shrink-0">
+                                        ${esc(tr('yourVote'))} (${pct}% · ${cnt})
+                                    </button>
+                                </div>
+                            `;
+                        })() : `
+                            <div class="vz-card border rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                                <span class="vz-muted font-medium break-words">${esc(tr('noTeamPicked'))}</span>
+                                <button type="button" onclick="safeRun(togglePollPicker)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#10b981] text-white cursor-pointer shrink-0">
+                                    ${esc(tr('pickTeamBtn'))}
+                                </button>
+                            </div>
+                        `}
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="p-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold">${esc(tr('secFans'))}</span>
+                        <button type="button" onclick="safeRun(togglePollPicker)" class="px-2.5 py-1 rounded-lg bg-[#10b981] text-white text-[11px] font-bold cursor-pointer shrink-0">
+                            ${esc(tr('doneBtn'))}
+                        </button>
+                    </div>
+
+                    <div class="space-y-1.5 max-h-40 overflow-y-auto pr-0.5">
+                        ${TEAMS_DATA.map(t => {
+                            const cnt = Number(state.votes[t.id] ?? t.votes) || 0;
+                            const pct = Math.round((cnt / totalVotes) * 100);
+                            const picked = state.userVoteTeamId === t.id;
+                            return `
+                                <div class="vz-card border rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 text-xs ${picked ? 'border-[#34d399]' : ''}">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        ${renderBadge(t, 'w-5 h-5 text-[8px]')}
+                                        <span class="font-semibold break-words leading-snug">${esc(txt(t.name))}</span>
+                                    </div>
+                                    <button type="button" onclick="safeRun(() => handleFanVote('${t.id}'))" class="px-2.5 py-1 rounded-lg text-[10.5px] font-bold cursor-pointer shrink-0 transition ${picked ? 'bg-[#10b981] text-white' : 'bg-[#0c1b13] hover:bg-[#10b981] text-[#34d399] hover:text-white border border-[#163022]'}">
+                                        ${picked ? esc(tr('yourVote')) : esc(tr('voteBtn'))} (${pct}% · ${cnt})
+                                    </button>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMainView() {
             const main = document.getElementById('vz-main');
             if (!main) return;
 
-            if (state.topMenu === 'tournaments') {
+            if (state.viewMode === 'league_view') {
+                main.innerHTML = renderSingleLeagueView();
+                return;
+            }
+
+            if (state.viewMode === 'tournaments') {
                 main.innerHTML = `
-                    <div class="vz-panel border rounded-3xl p-3 space-y-2.5">
-                        ${renderSectionBackHeader(tr('topTournaments'))}
-                        ${renderGroupedLeaguesBlock()}
+                    <div>
+                        ${TOURNAMENT_GROUPS.map(grp => `
+                            <div>
+                                <div class="vz-sec-bar border-b px-3.5 py-1.5 text-[10.5px] font-extrabold uppercase tracking-wider">
+                                    ${esc(tr(grp.headingKey))}
+                                </div>
+                                ${grp.items.map(item =>
+                                    renderCompetitionRow(
+                                        leagueName(item.key),
+                                        tr('regionLabel'),
+                                        '',
+                                        `openLeagueSingleView('${item.key}', 'tournaments')`
+                                    )
+                                ).join('')}
+                            </div>
+                        `).join('')}
                     </div>
                 `;
                 return;
             }
 
-            if (state.topMenu === 'online') {
-                const liveItems = MATCHES_LIST.filter(m => m.status === 'LIVE' || m.status === 'FT');
+            if (state.viewMode === 'matches') {
                 main.innerHTML = `
-                    <div class="vz-panel border rounded-3xl p-3 space-y-2">
-                        <div class="flex items-center justify-between gap-2 pb-1 border-b border-emerald-500/20">
-                            <div class="flex items-center gap-2 text-xs font-extrabold text-rose-400">
-                                <span class="w-2 h-2 rounded-full bg-rose-500 vz-pulse"></span>
-                                <span>ONLINE</span>
+                    <div>
+                        <div onclick="safeRun(() => openLeagueSingleView('higher_league', 'matches'))" class="vz-list-row border-b px-3.5 py-3 flex items-center justify-between gap-2 cursor-pointer transition">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <svg class="w-4 h-4 text-[#34d399] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                                </svg>
+                                <span class="text-[13px] font-bold break-words">${esc(tr('allGames'))}</span>
                             </div>
-                            <button type="button" onclick="safeRun(goBackToMain)" class="px-2.5 py-1 rounded-xl vz-chip border text-xs font-extrabold text-emerald-200 hover:text-white active:scale-95 transition cursor-pointer shrink-0">
-                                ${esc(tr('backBtn'))}
-                            </button>
+                            <span class="text-xs font-semibold vz-muted shrink-0">${MATCH_FIXTURES.length}</span>
                         </div>
-                        ${liveItems.map(m => `
-                            <div class="vz-row-mid border rounded-2xl p-2.5 flex items-center justify-between text-xs">
-                                <span class="font-bold">${esc(m.home)}</span>
-                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-[#34d399] font-black">${esc(m.score)}</span>
-                                <span class="font-bold">${esc(m.away)}</span>
+
+                        ${TOURNAMENT_GROUPS.map(grp => `
+                            <div>
+                                <div class="vz-sec-bar border-b px-3.5 py-1.5 text-[10.5px] font-extrabold uppercase tracking-wider">
+                                    ${esc(tr(grp.headingKey))}
+                                </div>
+                                ${grp.items.map(item =>
+                                    renderCompetitionRow(
+                                        leagueName(item.key),
+                                        tr('regionLabel'),
+                                        item.count,
+                                        `openLeagueSingleView('${item.key}', 'matches')`
+                                    )
+                                ).join('')}
                             </div>
                         `).join('')}
                     </div>
@@ -943,133 +1123,166 @@
                 return;
             }
 
-            if (state.topMenu === 'bookmarks') {
-                const favs = STANDINGS_DATA.filter(t => state.bookmarks.includes(t.id));
+            if (state.viewMode === 'online') {
+                const liveOrRecent = MATCH_FIXTURES.filter(m => m.status === 'LIVE' || m.status === 'FT');
                 main.innerHTML = `
-                    <div class="vz-panel border rounded-3xl p-3 space-y-2">
-                        ${renderSectionBackHeader(`${tr('topBookmarks')} (${favs.length})`)}
-                        ${favs.length ? favs.map(t => `
-                            <div class="vz-row-top border rounded-2xl px-3 py-2 flex items-center justify-between text-xs">
-                                <div class="flex items-center gap-2">
-                                    ${renderTeamEmblem(t)}
-                                    <span class="font-bold">${esc(tField(t.name))}</span>
-                                </div>
-                                <span class="font-black text-[#34d399]">${t.pts} ${esc(tr('colPts'))}</span>
-                            </div>
-                        `).join('') : `<div class="text-xs vz-muted py-3 text-center">${esc(tr('noItems'))}</div>`}
-                    </div>
-                `;
-                return;
-            }
-
-            if (state.bottomTab === 'stadiums') {
-                main.innerHTML = `
-                    <div class="vz-panel border rounded-3xl p-3 space-y-2">
-                        ${renderSectionBackHeader(tr('stadiumsTitle'))}
-                        ${STADIUMS.map((s, idx) => `
-                            <div class="vz-row-mid border rounded-2xl p-3 flex items-center justify-between gap-2">
-                                <div>
-                                    <div class="text-xs font-extrabold">${esc(tField(s.name))}</div>
-                                    <div class="text-[11px] vz-muted">${esc(tField(s.loc))} • ${esc(tr('rentFrom'))} ${s.price} ${esc(tr('perHour'))}</div>
-                                </div>
-                                <button type="button" onclick="safeRun(() => { state.stadiumIdx = ${idx}; saveState(); renderApp(); toast(tr('toastSaved')); })" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold cursor-pointer">
-                                    ${esc(tr('bookStadium'))}
-                                </button>
-                            </div>
-                        `).join('')}
-                    </div>
-                `;
-                return;
-            }
-
-            if (state.bottomTab === 'transfers') {
-                main.innerHTML = `
-                    <div class="vz-panel border rounded-3xl p-3 space-y-2">
-                        ${renderSectionBackHeader(tr('transfersTitle'))}
-                        ${FREE_PLAYERS.map(p => `
-                            <div class="vz-row-mid border rounded-2xl p-3 flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="px-2 py-1 rounded-lg bg-emerald-500 text-white text-[10px] font-black">${esc(p.role)}</span>
-                                    <div>
-                                        <div class="text-xs font-extrabold">${esc(tField(p.name))}</div>
-                                        <div class="text-[11px] vz-muted">${esc(tField(p.club))}</div>
+                    <div>
+                        ${renderBackBar(tr('tabOnline'), "selectTab('matches')")}
+                        <div class="divide-y divide-[#163022]">
+                            ${liveOrRecent.map(m => `
+                                <div onclick="safeRun(() => openLeagueSingleView('${m.leagueKey}', 'online'))" class="vz-list-row border-b px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="text-[13px] font-bold break-words">${esc(txt(m.home))} — ${esc(txt(m.away))}</div>
+                                        <div class="text-[10px] font-semibold uppercase vz-subaccent mt-0.5">${esc(leagueName(m.leagueKey))}</div>
+                                    </div>
+                                    <div class="text-right shrink-0">
+                                        <div class="text-xs font-extrabold text-[#34d399]">${esc(m.score)}</div>
+                                        <div class="text-[10px] font-bold ${m.status === 'LIVE' ? 'text-rose-400' : 'vz-muted'}">${esc(m.meta)}</div>
                                     </div>
                                 </div>
-                                <button type="button" onclick="safeRun(() => toast(tr('toastSigned')))" class="px-3 py-1.5 rounded-xl vz-chip border text-xs font-extrabold cursor-pointer">
-                                    ${esc(tr('signPlayer'))}
-                                </button>
-                            </div>
-                        `).join('')}
+                            `).join('')}
+                        </div>
                     </div>
                 `;
                 return;
             }
 
-            if (state.bottomTab === 'more') {
+            if (state.viewMode === 'bookmarks') {
+                const savedTeams = TEAMS_DATA.filter(t => state.bookmarks.includes(t.id));
                 main.innerHTML = `
-                    <div class="vz-panel border rounded-3xl p-3 space-y-3">
-                        ${renderSectionBackHeader(tr('moreTitle'))}
-
-                        <div class="space-y-1.5">
-                            <div class="text-xs font-extrabold">${esc(tr('fansTitle'))}</div>
-                            ${STANDINGS_DATA.slice(0, 4).map(t => `
-                                <div class="vz-row-mid border rounded-2xl px-3 py-2 flex items-center justify-between text-xs">
-                                    <div class="flex items-center gap-2">
-                                        ${renderTeamEmblem(t)}
-                                        <span class="font-bold">${esc(tField(t.name))}</span>
+                    <div>
+                        ${renderBackBar(`${tr('tabBookmarks')} (${savedTeams.length})`, "selectTab('matches')")}
+                        ${savedTeams.length ? savedTeams.map(t => `
+                            <div onclick="safeRun(() => toggleBookmark('${t.id}'))" class="vz-list-row border-b px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer transition">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    ${renderBadge(t)}
+                                    <div class="min-w-0">
+                                        <div class="text-[13px] font-bold break-words">${esc(txt(t.name))}</div>
+                                        <div class="text-[10px] font-semibold uppercase vz-subaccent mt-0.5">${esc(leagueName('higher_league'))}</div>
                                     </div>
-                                    <button type="button" onclick="safeRun(() => voteTeam('${t.id}'))" class="px-2.5 py-1 rounded-xl bg-emerald-600 text-white font-extrabold text-[11px] cursor-pointer">
-                                        ${esc(tr('voteBtn'))} (${state.votes[t.id] ?? t.votes})
+                                </div>
+                                <span class="text-xs font-extrabold text-[#34d399] shrink-0">${t.pts} ${esc(tr('colPts'))}</span>
+                            </div>
+                        `).join('') : `<div class="text-xs vz-muted py-6 text-center">${esc(tr('emptyList'))}</div>`}
+                    </div>
+                `;
+                return;
+            }
+
+            /* Ещё / Бештар sub-menu */
+            if (state.viewMode === 'more') {
+                const entries = [
+                    { key: 'rating', title: tr('secRating'), sub: leagueName('higher_league') },
+                    { key: 'stadiums', title: tr('secStadiums'), sub: tr('regionLabel') },
+                    { key: 'transfers', title: tr('secTransfers'), sub: `${TRANSFER_PLAYERS.length}` },
+                    { key: 'fans', title: tr('secFans'), sub: state.userVoteTeamId ? '1/1' : '0/1' },
+                    { key: 'settings', title: tr('secSettings'), sub: state.lang === 'ru' ? 'Русский' : 'Тоҷикӣ' }
+                ];
+                main.innerHTML = `
+                    <div>
+                        ${renderBackBar(tr('moreTitle'), "selectTab('matches')")}
+                        ${entries.map(item =>
+                            renderCompetitionRow(item.title, item.sub, '', `openSubView('${item.key}', 'more')`)
+                        ).join('')}
+                    </div>
+                `;
+                return;
+            }
+
+            if (state.viewMode === 'rating') {
+                main.innerHTML = `
+                    <div>
+                        ${renderBackBar(tr('secRating'), "openSubView('more', 'matches')")}
+                        <div class="p-3 space-y-1.5">
+                            ${TEAMS_DATA.map((t, idx) => `
+                                <div onclick="safeRun(() => toggleBookmark('${t.id}'))" class="${t.zone === 'top' ? 'vz-row-top' : (t.zone === 'rel' ? 'vz-row-rel' : 'vz-row-mid')} border rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <span class="w-5 h-5 rounded bg-emerald-500/20 text-[#34d399] font-extrabold text-[10px] inline-flex items-center justify-center shrink-0">${idx + 1}</span>
+                                        ${renderBadge(t, 'w-5 h-5 text-[8px]')}
+                                        <span class="font-semibold break-words">${esc(txt(t.name))}</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded bg-[#10b981] text-white font-extrabold text-[11px] shrink-0">${t.pts} ${esc(tr('colPts'))}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (state.viewMode === 'stadiums') {
+                main.innerHTML = `
+                    <div>
+                        ${renderBackBar(tr('secStadiums'), "openSubView('more', 'matches')")}
+                        <div class="p-3 space-y-2">
+                            ${STADIUMS_LIST.map((s, i) => {
+                                const booked = state.bookedStadium === i;
+                                return `
+                                    <div class="vz-card border rounded-xl p-3 flex items-center justify-between gap-2 ${booked ? 'border-[#34d399]' : ''}">
+                                        <div class="min-w-0">
+                                            <div class="text-[10px] font-semibold uppercase vz-subaccent">${esc(txt(s.loc))}</div>
+                                            <div class="text-xs font-bold break-words">${esc(txt(s.name))}</div>
+                                            <div class="text-[11px] font-bold text-[#34d399] mt-0.5">${esc(tr('rentFrom'))} ${s.price} ${esc(tr('perHour'))}</div>
+                                        </div>
+                                        <button type="button" onclick="safeRun(() => { state.bookedStadium = ${i}; saveState(); renderApp(); showToast(tr('toastSaved')); })" class="px-3 py-1.5 rounded-lg bg-[#10b981] text-white text-xs font-bold cursor-pointer shrink-0">
+                                            ${esc(tr('bookBtn'))}
+                                        </button>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (state.viewMode === 'transfers') {
+                main.innerHTML = `
+                    <div>
+                        ${renderBackBar(tr('secTransfers'), "openSubView('more', 'matches')")}
+                        <div class="p-3 space-y-2">
+                            ${TRANSFER_PLAYERS.map(p => `
+                                <div class="vz-card border rounded-xl p-3 flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <span class="px-2 py-1 rounded bg-[#10b981] text-white text-[10px] font-extrabold shrink-0">${esc(p.role)}</span>
+                                        <div class="min-w-0">
+                                            <div class="text-xs font-bold break-words">${esc(txt(p.name))}</div>
+                                            <div class="text-[11px] vz-muted break-words">${esc(txt(p.club))}</div>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="safeRun(() => showToast(tr('toastSigned')))" class="px-3 py-1.5 rounded-lg vz-pill border text-xs font-bold cursor-pointer shrink-0">
+                                        ${esc(tr('signBtn'))}
                                     </button>
                                 </div>
                             `).join('')}
                         </div>
+                    </div>
+                `;
+                return;
+            }
 
-                        <div class="border-t border-emerald-500/20 pt-3 space-y-2">
-                            <div class="text-xs font-extrabold">${esc(tr('settingsTitle'))}</div>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button type="button" onclick="safeRun(() => { state.lang = 'ru'; saveState(); renderApp(); })" class="py-2 rounded-xl text-xs font-extrabold border cursor-pointer ${state.lang === 'ru' ? 'vz-chip-active' : 'vz-chip'}">Русский</button>
-                                <button type="button" onclick="safeRun(() => { state.lang = 'tg'; saveState(); renderApp(); })" class="py-2 rounded-xl text-xs font-extrabold border cursor-pointer ${state.lang === 'tg' ? 'vz-chip-active' : 'vz-chip'}">Тоҷикӣ</button>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button type="button" onclick="safeRun(() => { state.theme = 'dark'; saveState(); renderApp(); })" class="py-2 rounded-xl text-xs font-extrabold border cursor-pointer ${state.theme === 'dark' ? 'vz-chip-active' : 'vz-chip'}">${esc(tr('dark'))}</button>
-                                <button type="button" onclick="safeRun(() => { state.theme = 'light'; saveState(); renderApp(); })" class="py-2 rounded-xl text-xs font-extrabold border cursor-pointer ${state.theme === 'light' ? 'vz-chip-active' : 'vz-chip'}">${esc(tr('light'))}</button>
-                            </div>
-                        </div>
+            if (state.viewMode === 'fans') {
+                main.innerHTML = `
+                    <div>
+                        ${renderBackBar(tr('secFans'), "openSubView('more', 'matches')")}
+                        ${renderFanPollContent()}
                     </div>
                 `;
                 return;
             }
 
             main.innerHTML = `
-                ${renderSelectedLeagueDetail()}
-                ${renderGroupedLeaguesBlock()}
-
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div class="vz-panel border rounded-3xl p-2.5 space-y-1.5">
-                        <div class="flex items-center justify-between text-xs font-extrabold text-[#34d399]">
-                            <span>${esc(tr('scorersCard'))}</span>
-                            <span class="vz-muted">»</span>
+                <div>
+                    ${renderBackBar(tr('secSettings'), "openSubView('more', 'matches')")}
+                    <div class="p-3 space-y-2.5">
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="safeRun(() => { state.lang = 'ru'; saveState(); renderApp(); })" class="py-2 rounded-lg text-xs font-bold border cursor-pointer ${state.lang === 'ru' ? 'vz-pill-active' : 'vz-pill'}">Русский</button>
+                            <button type="button" onclick="safeRun(() => { state.lang = 'tg'; saveState(); renderApp(); })" class="py-2 rounded-lg text-xs font-bold border cursor-pointer ${state.lang === 'tg' ? 'vz-pill-active' : 'vz-pill'}">Тоҷикӣ</button>
                         </div>
-                        ${SCORERS.map((s, i) => `
-                            <div class="flex items-center justify-between text-xs py-0.5 border-b border-emerald-500/10 last:border-none">
-                                <span class="font-bold truncate">${i + 1}. ${esc(tField(s.name))}</span>
-                                <span class="font-black">${s.goals}</span>
-                            </div>
-                        `).join('')}
-                    </div>
-
-                    <div class="vz-panel border rounded-3xl p-2.5 space-y-1.5">
-                        <div class="flex items-center justify-between text-xs font-extrabold text-emerald-300">
-                            <span>${esc(tr('bestTeamsCard'))}</span>
-                            <span class="vz-muted">»</span>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="safeRun(() => { state.theme = 'dark'; saveState(); renderApp(); })" class="py-2 rounded-lg text-xs font-bold border cursor-pointer ${state.theme === 'dark' ? 'vz-pill-active' : 'vz-pill'}">${esc(tr('dark'))}</button>
+                            <button type="button" onclick="safeRun(() => { state.theme = 'light'; saveState(); renderApp(); })" class="py-2 rounded-lg text-xs font-bold border cursor-pointer ${state.theme === 'light' ? 'vz-pill-active' : 'vz-pill'}">${esc(tr('light'))}</button>
                         </div>
-                        ${STANDINGS_DATA.slice(0, 3).map((t, i) => `
-                            <div class="flex items-center justify-between text-xs py-0.5 border-b border-emerald-500/10 last:border-none">
-                                <span class="font-bold truncate">${i + 1}. ${esc(tField(t.name))}</span>
-                                <span class="font-black">${t.pts}</span>
-                            </div>
-                        `).join('')}
                     </div>
                 </div>
             `;
@@ -1080,47 +1293,58 @@
             document.body.classList.remove('vz-dark', 'vz-light');
             document.body.classList.add(state.theme === 'light' ? 'vz-light' : 'vz-dark');
 
-            const dt = getActiveDateObj();
-            document.getElementById('vz-date-top').textContent = (Number(state.dayOffset) || 0) === 0 ? tr('today') : formatDateFull(dt).slice(0, 5);
-            document.getElementById('vz-date-sub').textContent = formatDateFull(dt);
+            const currentOffset = Number(state.dayOffset) || 0;
+            const stripEl = document.getElementById('vz-date-strip');
+            if (stripEl) {
+                const offsets = [-1, 0, 1, 2, 3, 4];
+                stripEl.innerHTML = offsets.map(off => {
+                    const dt = getDateAtOffset(off);
+                    const active = currentOffset === off;
+                    const topLbl = off === 0 ? tr('today') : getWeekdayShort(dt);
+                    const subLbl = formatDayMonth(dt);
+                    return `
+                        <button type="button" onclick="safeRun(() => selectDateOffset(${off}))" class="flex-1 min-w-[66px] pt-1.5 pb-1 px-1 text-center cursor-pointer border-b-2 transition ${active ? 'border-[#34d399] text-[#34d399]' : 'border-transparent vz-muted hover:text-[#34d399]'}">
+                            <div class="text-[9.5px] font-extrabold uppercase leading-tight">${esc(topLbl)}</div>
+                            <div class="text-[10.5px] font-bold leading-tight mt-0.5">${esc(subLbl)}</div>
+                        </button>
+                    `;
+                }).join('');
+            }
 
-            const topItems = [
-                ['matches', 'topMatches'],
-                ['online', 'topOnline'],
-                ['bookmarks', 'topBookmarks'],
-                ['tournaments', 'topTournaments']
-            ];
+            document.getElementById('blbl-matches').textContent = tr('tabMatches');
+            document.getElementById('blbl-online').textContent = tr('tabOnline');
+            document.getElementById('blbl-bookmarks').textContent = tr('tabBookmarks');
+            document.getElementById('blbl-tournaments').textContent = tr('tabTournaments');
+            document.getElementById('blbl-more').textContent = tr('tabMore');
 
-            document.getElementById('vz-top-strip').innerHTML = topItems.map(([key, labelKey]) => {
-                const active = state.topMenu === key;
-                return `
-                    <button type="button" onclick="safeRun(() => setTopMenu('${key}'))" class="py-2 px-1.5 rounded-2xl border flex items-center justify-center gap-1 text-[11px] font-extrabold cursor-pointer transition ${active ? 'vz-chip-active' : 'vz-chip'}">
-                        <span class="truncate">${esc(tr(labelKey))}</span>
-                    </button>
-                `;
-            }).join('');
+            const moreFamily = ['more', 'rating', 'stadiums', 'transfers', 'fans', 'settings'];
+            const activeTabs = {
+                matches: state.viewMode === 'matches',
+                online: state.viewMode === 'online',
+                bookmarks: state.viewMode === 'bookmarks',
+                tournaments: state.viewMode === 'tournaments' || state.viewMode === 'league_view',
+                more: moreFamily.includes(state.viewMode)
+            };
 
-            document.getElementById('blbl-transfers').textContent = tr('botTransfers');
-            document.getElementById('blbl-stadiums').textContent = tr('botStadiums');
-            document.getElementById('blbl-rating').textContent = tr('botRating');
-            document.getElementById('blbl-more').textContent = tr('botMore');
-
-            ['transfers', 'stadiums', 'rating', 'more'].forEach(k => {
-                const el = document.getElementById(`bnav-${k}`);
-                if (!el) return;
-                if (state.bottomTab === k && state.topMenu === 'matches') {
-                    el.className = 'flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl vz-chip-active transition cursor-pointer min-w-0';
-                } else {
-                    el.className = 'flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl vz-muted hover:text-white transition cursor-pointer min-w-0';
-                }
+            ['matches', 'online', 'bookmarks', 'tournaments', 'more'].forEach(k => {
+                const btn = document.getElementById(`bnav-${k}`);
+                if (!btn) return;
+                btn.className = activeTabs[k]
+                    ? 'flex flex-col items-center justify-center py-1 px-0.5 rounded-lg text-[#34d399] transition cursor-pointer min-w-0'
+                    : 'flex flex-col items-center justify-center py-1 px-0.5 rounded-lg vz-muted hover:text-[#34d399] transition cursor-pointer min-w-0';
             });
         }
 
-        function openModal(html) {
+        function renderApp() {
+            updateChrome();
+            renderMainView();
+        }
+
+        function openModal(contentHtml) {
             const bg = document.getElementById('vz-modal-bg');
             const card = document.getElementById('vz-modal-card');
             if (!bg || !card) return;
-            card.innerHTML = html;
+            card.innerHTML = contentHtml;
             bg.classList.remove('hidden');
         }
 
@@ -1133,38 +1357,44 @@
             openModal(`
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="text-sm font-extrabold text-[#34d399]">Varzid</span>
-                        <button type="button" onclick="closeModal()" class="px-2.5 py-1 rounded-xl vz-chip border text-xs font-bold cursor-pointer">${esc(tr('close'))}</button>
+                        <span class="text-sm font-extrabold text-[#34d399]">VARZID</span>
+                        <button type="button" onclick="closeModal()" class="px-2.5 py-1 rounded-lg vz-pill border text-xs font-bold cursor-pointer">${esc(tr('closeBtn'))}</button>
                     </div>
-                    <input type="text" id="vz-q" oninput="safeRun(filterSearchResults)" placeholder="${esc(tr('searchPlaceholder'))}" class="w-full vz-input border rounded-2xl px-3 py-2 text-xs">
-                    <div id="vz-q-out" class="space-y-1.5 text-xs"></div>
+                    <input type="text" id="vz-search-input" oninput="safeRun(updateSearchResults)" placeholder="${esc(tr('searchPh'))}" class="w-full vz-input border rounded-xl px-3 py-2 text-xs">
+                    <div id="vz-search-results" class="space-y-1.5 text-xs"></div>
                 </div>
             `);
-            filterSearchResults();
+            updateSearchResults();
         }
 
-        function filterSearchResults() {
-            const q = (document.getElementById('vz-q')?.value || '').trim().toLowerCase();
-            const out = document.getElementById('vz-q-out');
+        function updateSearchResults() {
+            const q = (document.getElementById('vz-search-input')?.value || '').trim().toLowerCase();
+            const out = document.getElementById('vz-search-results');
             if (!out) return;
-            const hits = STANDINGS_DATA.filter(t => tField(t.name).toLowerCase().includes(q));
-            out.innerHTML = hits.map(t => `
-                <div onclick="safeRun(() => { toggleBookmark('${t.id}'); closeModal(); })" class="vz-row-mid border rounded-xl px-3 py-2 flex items-center justify-between cursor-pointer">
-                    <div class="flex items-center gap-2">
-                        ${renderTeamEmblem(t)}
-                        <span class="font-bold">${esc(tField(t.name))}</span>
+            const matchedTeams = TEAMS_DATA.filter(t => txt(t.name).toLowerCase().includes(q));
+            out.innerHTML = matchedTeams.map(t => `
+                <div onclick="safeRun(() => { toggleBookmark('${t.id}'); closeModal(); })" class="vz-card border rounded-xl px-3 py-2 flex items-center justify-between gap-2 cursor-pointer">
+                    <div class="flex items-center gap-2 min-w-0">
+                        ${renderBadge(t)}
+                        <span class="font-semibold break-words">${esc(txt(t.name))}</span>
                     </div>
-                    <span class="text-[#34d399] font-extrabold">${t.pts} ${esc(tr('colPts'))}</span>
+                    <span class="text-[#34d399] font-extrabold shrink-0">${t.pts} ${esc(tr('colPts'))}</span>
                 </div>
             `).join('');
         }
 
-        function renderApp() {
-            updateChrome();
-            renderMainContent();
+        let trackedDayKey = '';
+        function checkDayTransition() {
+            const dt = getDateAtOffset(state.dayOffset);
+            const key = `${dt.getFullYear()}-${dt.getMonth()}-${dt.getDate()}-${state.dayOffset}-${state.lang}-${state.theme}-${state.viewMode}`;
+            if (key !== trackedDayKey) {
+                trackedDayKey = key;
+                renderApp();
+            }
         }
 
-        renderApp();
+        checkDayTransition();
+        setInterval(checkDayTransition, 60000);
     </script>
 </body>
 </html>
