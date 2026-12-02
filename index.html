@@ -117,13 +117,12 @@
         }
 
         .vz-brand-badge {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            background-color: var(--vz-accent);
-            color: var(--vz-on-accent);
-            font-size: 14px;
-            font-weight: 900;
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background-color: var(--vz-elev);
+            border: 1px solid var(--vz-border);
+            color: var(--vz-accent-bright);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -135,15 +134,6 @@
             font-weight: 900;
             letter-spacing: -0.02em;
             line-height: 1;
-        }
-
-        .vz-topbar-sub {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--vz-text-soft);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
 
         .vz-topbar-actions {
@@ -683,8 +673,15 @@
     <div class="vz-app" id="vz-app">
         <header class="vz-header">
             <div class="vz-topbar">
-                <button type="button" class="vz-brand" onclick="safeAction(() => goTab('matches'))">
-                    <span class="vz-brand-badge">V</span>
+                <button type="button" class="vz-brand" onclick="safeAction(() => goTab('tournaments'))">
+                    <span class="vz-brand-badge" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 10.5C6.2 7.1 9.5 4.8 13.5 5" stroke="#10b981" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 2"/>
+                            <path d="M3.5 18.2C6.1 17.2 9.1 17.4 12 19C14.9 17.4 17.9 17.2 20.5 18.2V10.8C17.9 9.8 14.9 10 12 11.6C9.1 10 6.1 9.8 3.5 10.8V18.2Z" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+                            <line x1="12" y1="11.6" x2="12" y2="19" stroke="#10b981" stroke-width="1.3" stroke-linecap="round"/>
+                            <path d="M12 12.6C13.8 9.6 16.9 7.1 20.2 6.2C19.5 9.4 17 12.1 13.7 13.4L12 12.6Z" fill="#f59e0b"/>
+                        </svg>
+                    </span>
                     <span class="vz-brand-name">Varzid</span>
                 </button>
 
@@ -706,46 +703,57 @@
         <nav class="vz-nav" aria-label="Main Navigation">
             <div class="vz-nav-grid">
                 <button type="button" class="vz-nav-item" id="vz-nav-matches" onclick="safeAction(() => goTab('matches'))">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
-                        <line x1="7" y1="9" x2="17" y2="9"></line>
-                        <line x1="7" y1="13" x2="14" y2="13"></line>
-                        <circle cx="17" cy="15.5" r="1.5"></circle>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.5 17.5L3 6V3h3l11.5 11.5"></path>
+                        <path d="M13 19l6-6"></path>
+                        <path d="M16 16l4 4"></path>
+                        <path d="M19 21l2-2"></path>
+                        <path d="M9.5 17.5L21 6V3h-3L6.5 14.5"></path>
+                        <path d="M11 19l-6-6"></path>
+                        <path d="M8 16l-4 4"></path>
+                        <path d="M5 21l-2-2"></path>
                     </svg>
                     <span class="vz-nav-text" id="vz-nav-lbl-matches"></span>
                 </button>
 
                 <button type="button" class="vz-nav-item" id="vz-nav-live" onclick="safeAction(() => goTab('live'))">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M4.93 19.07a10 10 0 0 1 0-14.14"></path>
-                        <path d="M7.76 16.24a6 6 0 0 1 0-8.48"></path>
-                        <circle cx="12" cy="12" r="2"></circle>
-                        <path d="M16.24 7.76a6 6 0 0 1 0 8.48"></path>
-                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="4" y1="10" x2="4" y2="14"></line>
+                        <line x1="8" y1="7" x2="8" y2="17"></line>
+                        <line x1="12" y1="4" x2="12" y2="20"></line>
+                        <line x1="16" y1="7" x2="16" y2="17"></line>
+                        <line x1="20" y1="10" x2="20" y2="14"></line>
                     </svg>
                     <span class="vz-nav-text" id="vz-nav-lbl-live"></span>
                 </button>
 
                 <button type="button" class="vz-nav-item" id="vz-nav-favorites" onclick="safeAction(() => goTab('favorites'))">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
                     </svg>
                     <span class="vz-nav-text" id="vz-nav-lbl-favorites"></span>
                 </button>
 
                 <button type="button" class="vz-nav-item" id="vz-nav-tournaments" onclick="safeAction(() => goTab('tournaments'))">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="9" r="5"></circle>
-                        <path d="M8.5 13.2L7 21l5-3 5 3-1.5-7.8"></path>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                        <polyline points="2 17 12 22 22 17"></polyline>
                     </svg>
                     <span class="vz-nav-text" id="vz-nav-lbl-tournaments"></span>
                 </button>
 
                 <button type="button" class="vz-nav-item" id="vz-nav-more" onclick="safeAction(() => goTab('more'))">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-                        <circle cx="5" cy="12" r="2"></circle>
-                        <circle cx="12" cy="12" r="2"></circle>
-                        <circle cx="19" cy="12" r="2"></circle>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="4.5" height="4.5" rx="1"></rect>
+                        <rect x="9.75" y="3" width="4.5" height="4.5" rx="1"></rect>
+                        <rect x="16.5" y="3" width="4.5" height="4.5" rx="1"></rect>
+                        <rect x="3" y="9.75" width="4.5" height="4.5" rx="1"></rect>
+                        <rect x="9.75" y="9.75" width="4.5" height="4.5" rx="1"></rect>
+                        <rect x="16.5" y="9.75" width="4.5" height="4.5" rx="1"></rect>
+                        <rect x="3" y="16.5" width="4.5" height="4.5" rx="1"></rect>
+                        <rect x="9.75" y="16.5" width="4.5" height="4.5" rx="1"></rect>
+                        <rect x="16.5" y="16.5" width="4.5" height="4.5" rx="1"></rect>
                     </svg>
                     <span class="vz-nav-text" id="vz-nav-lbl-more"></span>
                 </button>
@@ -1116,7 +1124,7 @@
         const appState = {
             lang: 'ru',
             theme: 'dark',
-            tab: 'matches',
+            tab: 'tournaments',
             viewMode: 'tab', // 'tab' | 'section' | 'more_sub'
             activeSection: 'higher_league',
             sectionSubTab: 'table', // 'table' | 'fixtures' | 'scorers' | 'assists'
