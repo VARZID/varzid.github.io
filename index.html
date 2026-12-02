@@ -190,43 +190,77 @@
 
         .vz-date-strip {
             display: flex;
-            align-items: stretch;
-            overflow-x: auto;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 12px;
             border-top: 1px solid var(--vz-border);
             background-color: var(--vz-card);
         }
 
-        .vz-date-btn {
-            flex: 1 0 68px;
-            min-width: 68px;
-            background: transparent;
-            border: none;
-            border-bottom: 2px solid transparent;
-            padding: 8px 6px 7px;
-            text-align: center;
-            color: var(--vz-text-muted);
+        .vz-date-step {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background-color: var(--vz-elev);
+            color: var(--vz-text);
+            border: 1px solid var(--vz-border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
-            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+            flex-shrink: 0;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
         }
 
-        .vz-date-btn.is-active {
-            color: var(--vz-text);
+        .vz-date-step:hover {
+            border-color: var(--vz-accent);
+            background-color: var(--vz-card);
+        }
+
+        .vz-date-center {
+            flex: 1;
+            min-width: 0;
             background-color: var(--vz-elev);
-            border-bottom-color: var(--vz-accent-bright);
+            color: var(--vz-text);
+            border: 1px solid var(--vz-border);
+            border-radius: 9px;
+            padding: 6px 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            cursor: pointer;
+            transition: border-color 0.15s ease;
+        }
+
+        .vz-date-center:hover,
+        .vz-date-center.is-today {
+            border-color: var(--vz-accent);
+        }
+
+        .vz-date-cal-icon {
+            color: var(--vz-accent-bright);
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
         }
 
         .vz-date-dow {
-            font-size: 9.5px;
+            font-size: 10.5px;
             font-weight: 800;
             text-transform: uppercase;
-            line-height: 1.15;
+            line-height: 1.1;
+            color: var(--vz-text-soft);
+            white-space: nowrap;
         }
 
         .vz-date-md {
-            font-size: 11.5px;
-            font-weight: 700;
-            line-height: 1.25;
-            margin-top: 2px;
+            font-size: 12px;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--vz-accent-bright);
+            white-space: nowrap;
         }
 
         /* =====================================================================
@@ -664,7 +698,7 @@
                 </div>
             </div>
 
-            <div class="vz-date-strip vz-scroll-hide" id="vz-date-strip"></div>
+            <div class="vz-date-strip" id="vz-date-strip"></div>
         </header>
 
         <main class="vz-main" id="vz-main"></main>
@@ -673,33 +707,36 @@
             <div class="vz-nav-grid">
                 <button type="button" class="vz-nav-item" id="vz-nav-matches" onclick="safeAction(() => goTab('matches'))">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                        <line x1="12" y1="5" x2="12" y2="19"></line>
-                        <circle cx="12" cy="12" r="2.5"></circle>
+                        <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+                        <line x1="7" y1="9" x2="17" y2="9"></line>
+                        <line x1="7" y1="13" x2="14" y2="13"></line>
+                        <circle cx="17" cy="15.5" r="1.5"></circle>
                     </svg>
                     <span class="vz-nav-text" id="vz-nav-lbl-matches"></span>
                 </button>
 
                 <button type="button" class="vz-nav-item" id="vz-nav-live" onclick="safeAction(() => goTab('live'))">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="2.5"></circle>
-                        <path d="M8.5 8.5a5 5 0 000 7M15.5 8.5a5 5 0 010 7"></path>
-                        <path d="M5.5 5.5a9.2 9.2 0 000 13M18.5 5.5a9.2 9.2 0 010 13"></path>
+                        <path d="M4.93 19.07a10 10 0 0 1 0-14.14"></path>
+                        <path d="M7.76 16.24a6 6 0 0 1 0-8.48"></path>
+                        <circle cx="12" cy="12" r="2"></circle>
+                        <path d="M16.24 7.76a6 6 0 0 1 0 8.48"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
                     </svg>
                     <span class="vz-nav-text" id="vz-nav-lbl-live"></span>
                 </button>
 
                 <button type="button" class="vz-nav-item" id="vz-nav-favorites" onclick="safeAction(() => goTab('favorites'))">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
                     </svg>
                     <span class="vz-nav-text" id="vz-nav-lbl-favorites"></span>
                 </button>
 
                 <button type="button" class="vz-nav-item" id="vz-nav-tournaments" onclick="safeAction(() => goTab('tournaments'))">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0V4z"></path>
-                        <path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3"></path>
+                        <circle cx="12" cy="9" r="5"></circle>
+                        <path d="M8.5 13.2L7 21l5-3 5 3-1.5-7.8"></path>
                     </svg>
                     <span class="vz-nav-text" id="vz-nav-lbl-tournaments"></span>
                 </button>
@@ -733,10 +770,10 @@
                 region: 'Пархар',
                 regionUpper: 'ПАРХАР',
                 langChip: 'RU · ПАРХАР',
-                tabMatches: 'Все игры',
-                tabLive: 'LIVE',
-                tabFavorites: 'Избранное',
-                tabTournaments: 'Турниры',
+                tabMatches: 'Матчи',
+                tabLive: 'Online',
+                tabFavorites: 'Закладки',
+                tabTournaments: 'Чемпионаты',
                 tabMore: 'Ещё',
                 today: 'СЕГОДНЯ',
                 yesterday: 'ВЧЕРА',
@@ -827,10 +864,10 @@
                 region: 'Фархор',
                 regionUpper: 'ФАРХОР',
                 langChip: 'TJ · ФАРХОР',
-                tabMatches: 'Ҳамаи бозиҳо',
-                tabLive: 'LIVE',
-                tabFavorites: 'Дӯстдоштаҳо',
-                tabTournaments: 'Мусобиқаҳо',
+                tabMatches: 'Бозиҳо',
+                tabLive: 'Online',
+                tabFavorites: 'Хатчӯбҳо',
+                tabTournaments: 'Чемпионатҳо',
                 tabMore: 'Бештар',
                 today: 'ИМРӮЗ',
                 yesterday: 'ДИРӮЗ',
@@ -1220,17 +1257,46 @@
         function renderDateStrip() {
             const strip = document.getElementById('vz-date-strip');
             if (!strip) return;
-            const offsets = [-2, -1, 0, 1, 2, 3, 4];
-            strip.innerHTML = offsets.map(off => {
-                const cell = buildDateCell(off);
-                const active = appState.dateOffset === off;
-                return `
-                    <button type="button" class="vz-date-btn ${active ? 'is-active' : ''}" onclick="safeAction(() => setDateOffset(${off}))">
-                        <div class="vz-date-dow">${esc(cell.dow)}</div>
-                        <div class="vz-date-md">${esc(cell.md)}</div>
-                    </button>
-                `;
-            }).join('');
+            const showDateStrip = appState.viewMode === 'tab' && appState.tab === 'matches';
+            strip.style.display = showDateStrip ? 'flex' : 'none';
+            if (!showDateStrip) {
+                strip.innerHTML = '';
+                return;
+            }
+            const cell = buildDateCell(appState.dateOffset);
+            const isToday = appState.dateOffset === 0;
+            strip.innerHTML = `
+                <button type="button" class="vz-date-step" aria-label="Previous day" onclick="safeAction(() => stepDate(-1))">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+
+                <button type="button" class="vz-date-center ${isToday ? 'is-today' : ''}" onclick="safeAction(() => setDateOffset(0))">
+                    <span class="vz-date-cal-icon" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <rect x="3" y="4" width="18" height="18" rx="2.5"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </span>
+                    <span class="vz-date-dow">${esc(cell.dow)}</span>
+                    <span class="vz-date-md">${esc(cell.md)}</span>
+                </button>
+
+                <button type="button" class="vz-date-step" aria-label="Next day" onclick="safeAction(() => stepDate(1))">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            `;
+        }
+
+        function stepDate(delta) {
+            appState.dateOffset = (Number(appState.dateOffset) || 0) + delta;
+            writeState();
+            renderApp();
         }
 
         function setDateOffset(off) {
