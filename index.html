@@ -777,7 +777,6 @@
             ru: {
                 region: 'Пархар',
                 regionUpper: 'ПАРХАР',
-                langChip: 'RU · ПАРХАР',
                 tabMatches: 'Матчи',
                 tabLive: 'Online',
                 tabFavorites: 'Закладки',
@@ -786,7 +785,6 @@
                 today: 'СЕГОДНЯ',
                 yesterday: 'ВЧЕРА',
                 tomorrow: 'ЗАВТРА',
-                allGamesBar: 'Все игры',
                 back: 'Назад',
                 close: 'Закрыть',
                 searchPh: 'Поиск клуба или турнира...',
@@ -823,7 +821,7 @@
                 showAll16: 'Показать все 16 команд',
                 showTop10: 'Свернуть до 10 команд',
                 cupCap: 'До 100 команд',
-                cupTitle: 'Сетка и этапы Кубка Пархар',
+                cupTitle: 'Сетка и этапы Кубка',
                 friendliesNote: 'Товарищеские матчи проводятся без таблицы очков и мест.',
                 homePh: 'Команда хозяев',
                 awayPh: 'Команда гостей',
@@ -872,7 +870,6 @@
             tj: {
                 region: 'Фархор',
                 regionUpper: 'ФАРХОР',
-                langChip: 'TJ · ФАРХОР',
                 tabMatches: 'Бозиҳо',
                 tabLive: 'Online',
                 tabFavorites: 'Хатчӯбҳо',
@@ -881,7 +878,6 @@
                 today: 'ИМРӮЗ',
                 yesterday: 'ДИРӮЗ',
                 tomorrow: 'ПАГОҲ',
-                allGamesBar: 'Ҳамаи бозиҳо',
                 back: 'Бозгашт',
                 close: 'Пӯшидан',
                 searchPh: 'Ҷустуҷӯи даста ё мусобиқа...',
@@ -918,7 +914,7 @@
                 showAll16: 'Нишон додани ҳамаи 16 даста',
                 showTop10: 'Ба 10 даста кам кардан',
                 cupCap: 'То 100 даста',
-                cupTitle: 'Марҳилаҳои Ҷоми Фархор',
+                cupTitle: 'Марҳилаҳои Ҷом',
                 friendliesNote: 'Бозиҳои дӯстона бидуни ҷадвали холҳо ва зинаҳо гузаронида мешаванд.',
                 homePh: 'Дастаи мизбон',
                 awayPh: 'Дастаи меҳмон',
@@ -967,64 +963,64 @@
         };
 
         /* =====================================================================
-           2. FOOTBALL DATASET FOR PARKHAR & FARKHOR
+           2. FOOTBALL DATASET (CLEAN MYSCORE / FLASHSCORE CLUB & LEAGUE NAMES)
            ===================================================================== */
         const HIGHER_CLUBS = [
-            { id: 'c1', name: { ru: 'Ҳосилот Пархар', tj: 'Ҳосилот Фархор' }, tag: 'ҲСЛ', color: '#f59e0b', p: 16, w: 12, d: 2, l: 2, gf: 34, ga: 10, pts: 38, zone: 'top', votes: 168 },
-            { id: 'c2', name: { ru: 'Вахдат Пархар', tj: 'Ваҳдат Фархор' }, tag: 'ВХД', color: '#10b981', p: 16, w: 11, d: 2, l: 3, gf: 29, ga: 13, pts: 35, zone: 'top', votes: 134 },
-            { id: 'c3', name: { ru: 'Сарҳадчӣ Пархар', tj: 'Сарҳадчӣ Фархор' }, tag: 'СРҲ', color: '#eab308', p: 16, w: 10, d: 3, l: 3, gf: 26, ga: 14, pts: 33, zone: 'top', votes: 106 },
-            { id: 'c4', name: { ru: 'Дӯстӣ Пархар', tj: 'Дӯстӣ Фархор' }, tag: 'ДСТ', color: '#06b6d4', p: 16, w: 9, d: 3, l: 4, gf: 24, ga: 15, pts: 30, zone: 'top', votes: 88 },
+            { id: 'c1', name: { ru: 'Ҳосилот', tj: 'Ҳосилот' }, tag: 'ҲСЛ', color: '#f59e0b', p: 16, w: 12, d: 2, l: 2, gf: 34, ga: 10, pts: 38, zone: 'top', votes: 168 },
+            { id: 'c2', name: { ru: 'Вахдат', tj: 'Ваҳдат' }, tag: 'ВХД', color: '#10b981', p: 16, w: 11, d: 2, l: 3, gf: 29, ga: 13, pts: 35, zone: 'top', votes: 134 },
+            { id: 'c3', name: { ru: 'Сарҳадчӣ', tj: 'Сарҳадчӣ' }, tag: 'СРҲ', color: '#eab308', p: 16, w: 10, d: 3, l: 3, gf: 26, ga: 14, pts: 33, zone: 'top', votes: 106 },
+            { id: 'c4', name: { ru: 'Дӯстӣ', tj: 'Дӯстӣ' }, tag: 'ДСТ', color: '#06b6d4', p: 16, w: 9, d: 3, l: 4, gf: 24, ga: 15, pts: 30, zone: 'top', votes: 88 },
 
-            { id: 'c5', name: { ru: 'Уртабуз Пархар', tj: 'Уртабуз Фархор' }, tag: 'УРТ', color: '#6366f1', p: 16, w: 8, d: 4, l: 4, gf: 21, ga: 17, pts: 28, zone: 'surv', votes: 77 },
-            { id: 'c6', name: { ru: 'Боғи Район Пархар', tj: 'Боғи Район Фархор' }, tag: 'БҒР', color: '#14b8a6', p: 16, w: 7, d: 3, l: 6, gf: 19, ga: 18, pts: 24, zone: 'surv', votes: 66 },
-            { id: 'c7', name: { ru: 'Зафар Пархар', tj: 'Зафар Фархор' }, tag: 'ЗФР', color: '#f97316', p: 16, w: 7, d: 3, l: 6, gf: 18, ga: 19, pts: 24, zone: 'surv', votes: 58 },
-            { id: 'c8', name: { ru: 'Шарқ Пархар', tj: 'Шарқ Фархор' }, tag: 'ШРҚ', color: '#84cc16', p: 16, w: 6, d: 4, l: 6, gf: 17, ga: 20, pts: 22, zone: 'surv', votes: 50 },
-            { id: 'c9', name: { ru: 'Пахтакор Пархар', tj: 'Пахтакор Фархор' }, tag: 'ПХТ', color: '#ec4899', p: 16, w: 6, d: 3, l: 7, gf: 16, ga: 21, pts: 21, zone: 'surv', votes: 44 },
-            { id: 'c10', name: { ru: 'Ориён Пархар', tj: 'Ориён Фархор' }, tag: 'ОРН', color: '#8b5cf6', p: 16, w: 5, d: 4, l: 7, gf: 15, ga: 22, pts: 19, zone: 'surv', votes: 39 },
+            { id: 'c5', name: { ru: 'Уртабуз', tj: 'Уртабуз' }, tag: 'УРТ', color: '#6366f1', p: 16, w: 8, d: 4, l: 4, gf: 21, ga: 17, pts: 28, zone: 'surv', votes: 77 },
+            { id: 'c6', name: { ru: 'Боғи Район', tj: 'Боғи Район' }, tag: 'БҒР', color: '#14b8a6', p: 16, w: 7, d: 3, l: 6, gf: 19, ga: 18, pts: 24, zone: 'surv', votes: 66 },
+            { id: 'c7', name: { ru: 'Зафар', tj: 'Зафар' }, tag: 'ЗФР', color: '#f97316', p: 16, w: 7, d: 3, l: 6, gf: 18, ga: 19, pts: 24, zone: 'surv', votes: 58 },
+            { id: 'c8', name: { ru: 'Шарқ', tj: 'Шарқ' }, tag: 'ШРҚ', color: '#84cc16', p: 16, w: 6, d: 4, l: 6, gf: 17, ga: 20, pts: 22, zone: 'surv', votes: 50 },
+            { id: 'c9', name: { ru: 'Пахтакор', tj: 'Пахтакор' }, tag: 'ПХТ', color: '#ec4899', p: 16, w: 6, d: 3, l: 7, gf: 16, ga: 21, pts: 21, zone: 'surv', votes: 44 },
+            { id: 'c10', name: { ru: 'Ориён', tj: 'Ориён' }, tag: 'ОРН', color: '#8b5cf6', p: 16, w: 5, d: 4, l: 7, gf: 15, ga: 22, pts: 19, zone: 'surv', votes: 39 },
 
-            { id: 'c11', name: { ru: 'Ситора Пархар', tj: 'Ситора Фархор' }, tag: 'СТР', color: '#0ea5e9', p: 16, w: 5, d: 3, l: 8, gf: 14, ga: 23, pts: 18, zone: 'rel', votes: 33 },
-            { id: 'c12', name: { ru: 'Ғалаба Пархар', tj: 'Ғалаба Фархор' }, tag: 'ҒЛБ', color: '#a855f7', p: 16, w: 4, d: 4, l: 8, gf: 13, ga: 25, pts: 16, zone: 'rel', votes: 27 },
-            { id: 'c13', name: { ru: 'Наврӯз Пархар', tj: 'Наврӯз Фархор' }, tag: 'НВР', color: '#f43f5e', p: 16, w: 4, d: 3, l: 9, gf: 12, ga: 26, pts: 15, zone: 'rel', votes: 23 },
-            { id: 'c14', name: { ru: 'Меҳнат Пархар', tj: 'Меҳнат Фархор' }, tag: 'МҲН', color: '#e11d48', p: 16, w: 3, d: 4, l: 9, gf: 11, ga: 28, pts: 13, zone: 'rel', votes: 19 },
-            { id: 'c15', name: { ru: 'Чорсу Пархар', tj: 'Чорсу Фархор' }, tag: 'ЧРС', color: '#be123c', p: 16, w: 2, d: 3, l: 11, gf: 9, ga: 31, pts: 9, zone: 'rel', votes: 15 },
-            { id: 'c16', name: { ru: 'Рӯдакӣ Пархар', tj: 'Рӯдакӣ Фархор' }, tag: 'РДК', color: '#9f1239', p: 16, w: 1, d: 2, l: 13, gf: 6, ga: 34, pts: 5, zone: 'rel', votes: 12 }
+            { id: 'c11', name: { ru: 'Ситора', tj: 'Ситора' }, tag: 'СТР', color: '#0ea5e9', p: 16, w: 5, d: 3, l: 8, gf: 14, ga: 23, pts: 18, zone: 'rel', votes: 33 },
+            { id: 'c12', name: { ru: 'Ғалаба', tj: 'Ғалаба' }, tag: 'ҒЛБ', color: '#a855f7', p: 16, w: 4, d: 4, l: 8, gf: 13, ga: 25, pts: 16, zone: 'rel', votes: 27 },
+            { id: 'c13', name: { ru: 'Наврӯз', tj: 'Наврӯз' }, tag: 'НВР', color: '#f43f5e', p: 16, w: 4, d: 3, l: 9, gf: 12, ga: 26, pts: 15, zone: 'rel', votes: 23 },
+            { id: 'c14', name: { ru: 'Меҳнат', tj: 'Меҳнат' }, tag: 'МҲН', color: '#e11d48', p: 16, w: 3, d: 4, l: 9, gf: 11, ga: 28, pts: 13, zone: 'rel', votes: 19 },
+            { id: 'c15', name: { ru: 'Чорсу', tj: 'Чорсу' }, tag: 'ЧРС', color: '#be123c', p: 16, w: 2, d: 3, l: 11, gf: 9, ga: 31, pts: 9, zone: 'rel', votes: 15 },
+            { id: 'c16', name: { ru: 'Рӯдакӣ', tj: 'Рӯдакӣ' }, tag: 'РДК', color: '#9f1239', p: 16, w: 1, d: 2, l: 13, gf: 6, ga: 34, pts: 5, zone: 'rel', votes: 12 }
         ];
 
         const OTHER_TABLES = {
             first_league: [
-                { id: 'fl1', name: { ru: 'Гулшан Пархар', tj: 'Гулшан Фархор' }, tag: 'ГЛШ', color: '#f59e0b', p: 10, w: 8, d: 1, l: 1, gf: 22, ga: 7, pts: 25, zone: 'top' },
-                { id: 'fl2', name: { ru: 'Чашма Пархар', tj: 'Чашма Фархор' }, tag: 'ЧШМ', color: '#10b981', p: 10, w: 6, d: 2, l: 2, gf: 17, ga: 10, pts: 20, zone: 'surv' },
-                { id: 'fl3', name: { ru: 'Садо Пархар', tj: 'Садо Фархор' }, tag: 'СДО', color: '#06b6d4', p: 10, w: 5, d: 1, l: 4, gf: 14, ga: 13, pts: 16, zone: 'surv' },
-                { id: 'fl4', name: { ru: 'Бохтар Пархар', tj: 'Бохтар Фархор' }, tag: 'БХТ', color: '#f43f5e', p: 10, w: 2, d: 2, l: 6, gf: 8, ga: 18, pts: 8, zone: 'rel' }
+                { id: 'fl1', name: { ru: 'Гулшан', tj: 'Гулшан' }, tag: 'ГЛШ', color: '#f59e0b', p: 10, w: 8, d: 1, l: 1, gf: 22, ga: 7, pts: 25, zone: 'top' },
+                { id: 'fl2', name: { ru: 'Чашма', tj: 'Чашма' }, tag: 'ЧШМ', color: '#10b981', p: 10, w: 6, d: 2, l: 2, gf: 17, ga: 10, pts: 20, zone: 'surv' },
+                { id: 'fl3', name: { ru: 'Садо', tj: 'Садо' }, tag: 'СДО', color: '#06b6d4', p: 10, w: 5, d: 1, l: 4, gf: 14, ga: 13, pts: 16, zone: 'surv' },
+                { id: 'fl4', name: { ru: 'Бохтар', tj: 'Бохтар' }, tag: 'БХТ', color: '#f43f5e', p: 10, w: 2, d: 2, l: 6, gf: 8, ga: 18, pts: 8, zone: 'rel' }
             ],
             second_league: [
-                { id: 'sl1', name: { ru: 'Офтоб Пархар', tj: 'Офтоб Фархор' }, tag: 'ОФТ', color: '#f59e0b', p: 8, w: 6, d: 1, l: 1, gf: 18, ga: 6, pts: 19, zone: 'top' },
-                { id: 'sl2', name: { ru: 'Сомон Пархар', tj: 'Сомон Фархор' }, tag: 'СМН', color: '#14b8a6', p: 8, w: 4, d: 2, l: 2, gf: 12, ga: 9, pts: 14, zone: 'surv' },
-                { id: 'sl3', name: { ru: 'Нури Пархар', tj: 'Нури Фархор' }, tag: 'НУР', color: '#f43f5e', p: 8, w: 1, d: 1, l: 6, gf: 6, ga: 17, pts: 4, zone: 'rel' }
+                { id: 'sl1', name: { ru: 'Офтоб', tj: 'Офтоб' }, tag: 'ОФТ', color: '#f59e0b', p: 8, w: 6, d: 1, l: 1, gf: 18, ga: 6, pts: 19, zone: 'top' },
+                { id: 'sl2', name: { ru: 'Сомон', tj: 'Сомон' }, tag: 'СМН', color: '#14b8a6', p: 8, w: 4, d: 2, l: 2, gf: 12, ga: 9, pts: 14, zone: 'surv' },
+                { id: 'sl3', name: { ru: 'Нури', tj: 'Нури' }, tag: 'НУР', color: '#f43f5e', p: 8, w: 1, d: 1, l: 6, gf: 6, ga: 17, pts: 4, zone: 'rel' }
             ],
             reg_east: [
-                { id: 're1', name: { ru: 'Шарқ-1 Пархар', tj: 'Шарқ-1 Фархор' }, tag: 'ШР1', color: '#f59e0b', p: 6, w: 5, d: 1, l: 0, gf: 15, ga: 3, pts: 16, zone: 'top' },
-                { id: 're2', name: { ru: 'Кӯҳсор Пархар', tj: 'Кӯҳсор Фархор' }, tag: 'КҲС', color: '#10b981', p: 6, w: 3, d: 1, l: 2, gf: 9, ga: 8, pts: 10, zone: 'surv' },
-                { id: 're3', name: { ru: 'Деҳқон Пархар', tj: 'Деҳқон Фархор' }, tag: 'ДҲҚ', color: '#f43f5e', p: 6, w: 0, d: 2, l: 4, gf: 4, ga: 13, pts: 2, zone: 'rel' }
+                { id: 're1', name: { ru: 'Шарқ-1', tj: 'Шарқ-1' }, tag: 'ШР1', color: '#f59e0b', p: 6, w: 5, d: 1, l: 0, gf: 15, ga: 3, pts: 16, zone: 'top' },
+                { id: 're2', name: { ru: 'Кӯҳсор', tj: 'Кӯҳсор' }, tag: 'КҲС', color: '#10b981', p: 6, w: 3, d: 1, l: 2, gf: 9, ga: 8, pts: 10, zone: 'surv' },
+                { id: 're3', name: { ru: 'Деҳқон', tj: 'Деҳқон' }, tag: 'ДҲҚ', color: '#f43f5e', p: 6, w: 0, d: 2, l: 4, gf: 4, ga: 13, pts: 2, zone: 'rel' }
             ],
             reg_west: [
-                { id: 'rw1', name: { ru: 'Ғарб Пархар', tj: 'Ғарб Фархор' }, tag: 'ҒРБ', color: '#f59e0b', p: 6, w: 5, d: 0, l: 1, gf: 14, ga: 5, pts: 15, zone: 'top' },
-                { id: 'rw2', name: { ru: 'Замин Пархар', tj: 'Замин Фархор' }, tag: 'ЗМН', color: '#0ea5e9', p: 6, w: 2, d: 2, l: 2, gf: 8, ga: 9, pts: 8, zone: 'surv' },
-                { id: 'rw3', name: { ru: 'Сароб Пархар', tj: 'Сароб Фархор' }, tag: 'СРБ', color: '#f43f5e', p: 6, w: 1, d: 0, l: 5, gf: 5, ga: 14, pts: 3, zone: 'rel' }
+                { id: 'rw1', name: { ru: 'Ғарб', tj: 'Ғарб' }, tag: 'ҒРБ', color: '#f59e0b', p: 6, w: 5, d: 0, l: 1, gf: 14, ga: 5, pts: 15, zone: 'top' },
+                { id: 'rw2', name: { ru: 'Замин', tj: 'Замин' }, tag: 'ЗМН', color: '#0ea5e9', p: 6, w: 2, d: 2, l: 2, gf: 8, ga: 9, pts: 8, zone: 'surv' },
+                { id: 'rw3', name: { ru: 'Сароб', tj: 'Сароб' }, tag: 'СРБ', color: '#f43f5e', p: 6, w: 1, d: 0, l: 5, gf: 5, ga: 14, pts: 3, zone: 'rel' }
             ],
             reg_north: [
-                { id: 'rn1', name: { ru: 'Шимол Пархар', tj: 'Шимол Фархор' }, tag: 'ШМЛ', color: '#f59e0b', p: 6, w: 4, d: 2, l: 0, gf: 12, ga: 4, pts: 14, zone: 'top' },
-                { id: 'rn2', name: { ru: 'Панҷоб Пархар', tj: 'Панҷоб Фархор' }, tag: 'ПНҶ', color: '#8b5cf6', p: 6, w: 2, d: 1, l: 3, gf: 8, ga: 10, pts: 7, zone: 'surv' },
-                { id: 'rn3', name: { ru: 'Канора Пархар', tj: 'Канора Фархор' }, tag: 'КНР', color: '#f43f5e', p: 6, w: 1, d: 1, l: 4, gf: 5, ga: 12, pts: 4, zone: 'rel' }
+                { id: 'rn1', name: { ru: 'Шимол', tj: 'Шимол' }, tag: 'ШМЛ', color: '#f59e0b', p: 6, w: 4, d: 2, l: 0, gf: 12, ga: 4, pts: 14, zone: 'top' },
+                { id: 'rn2', name: { ru: 'Панҷоб', tj: 'Панҷоб' }, tag: 'ПНҶ', color: '#8b5cf6', p: 6, w: 2, d: 1, l: 3, gf: 8, ga: 10, pts: 7, zone: 'surv' },
+                { id: 'rn3', name: { ru: 'Канора', tj: 'Канора' }, tag: 'КНР', color: '#f43f5e', p: 6, w: 1, d: 1, l: 4, gf: 5, ga: 12, pts: 4, zone: 'rel' }
             ],
             reg_south: [
-                { id: 'rs1', name: { ru: 'Ҷануб Пархар', tj: 'Ҷануб Фархор' }, tag: 'ҶНБ', color: '#f59e0b', p: 6, w: 5, d: 0, l: 1, gf: 16, ga: 5, pts: 15, zone: 'top' },
-                { id: 'rs2', name: { ru: 'Марз Пархар', tj: 'Марз Фархор' }, tag: 'МРЗ', color: '#14b8a6', p: 6, w: 3, d: 0, l: 3, gf: 10, ga: 10, pts: 9, zone: 'surv' },
-                { id: 'rs3', name: { ru: 'Водӣ Пархар', tj: 'Водӣ Фархор' }, tag: 'ВДӢ', color: '#f43f5e', p: 6, w: 0, d: 1, l: 5, gf: 4, ga: 15, pts: 1, zone: 'rel' }
+                { id: 'rs1', name: { ru: 'Ҷануб', tj: 'Ҷануб' }, tag: 'ҶНБ', color: '#f59e0b', p: 6, w: 5, d: 0, l: 1, gf: 16, ga: 5, pts: 15, zone: 'top' },
+                { id: 'rs2', name: { ru: 'Марз', tj: 'Марз' }, tag: 'МРЗ', color: '#14b8a6', p: 6, w: 3, d: 0, l: 3, gf: 10, ga: 10, pts: 9, zone: 'surv' },
+                { id: 'rs3', name: { ru: 'Водӣ', tj: 'Водӣ' }, tag: 'ВДӢ', color: '#f43f5e', p: 6, w: 0, d: 1, l: 5, gf: 4, ga: 15, pts: 1, zone: 'rel' }
             ],
             supercup: [
-                { id: 'sc1', name: { ru: 'Ҳосилот Пархар', tj: 'Ҳосилот Фархор' }, tag: 'ҲСЛ', color: '#f59e0b', p: 1, w: 1, d: 0, l: 0, gf: 2, ga: 0, pts: 3, zone: 'top' },
-                { id: 'sc2', name: { ru: 'Сарҳадчӣ Пархар', tj: 'Сарҳадчӣ Фархор' }, tag: 'СРҲ', color: '#10b981', p: 1, w: 0, d: 0, l: 1, gf: 0, ga: 2, pts: 0, zone: 'surv' }
+                { id: 'sc1', name: { ru: 'Ҳосилот', tj: 'Ҳосилот' }, tag: 'ҲСЛ', color: '#f59e0b', p: 1, w: 1, d: 0, l: 0, gf: 2, ga: 0, pts: 3, zone: 'top' },
+                { id: 'sc2', name: { ru: 'Сарҳадчӣ', tj: 'Сарҳадчӣ' }, tag: 'СРҲ', color: '#10b981', p: 1, w: 0, d: 0, l: 1, gf: 0, ga: 2, pts: 0, zone: 'surv' }
             ]
         };
 
@@ -1032,9 +1028,9 @@
             {
                 id: 'm1',
                 section: 'higher_league',
-                league: { ru: 'Высшая лига Пархар', tj: 'Лигаи олии Фархор' },
-                home: { ru: 'Ҳосилот Пархар', tj: 'Ҳосилот Фархор' },
-                away: { ru: 'Вахдат Пархар', tj: 'Ваҳдат Фархор' },
+                league: { ru: 'Высшая лига', tj: 'Лигаи олӣ' },
+                home: { ru: 'Ҳосилот', tj: 'Ҳосилот' },
+                away: { ru: 'Вахдат', tj: 'Ваҳдат' },
                 score: '2 : 1',
                 status: 'LIVE',
                 clock: "68'",
@@ -1044,9 +1040,9 @@
             {
                 id: 'm2',
                 section: 'higher_league',
-                league: { ru: 'Высшая лига Пархар', tj: 'Лигаи олии Фархор' },
-                home: { ru: 'Сарҳадчӣ Пархар', tj: 'Сарҳадчӣ Фархор' },
-                away: { ru: 'Дӯстӣ Пархар', tj: 'Дӯстӣ Фархор' },
+                league: { ru: 'Высшая лига', tj: 'Лигаи олӣ' },
+                home: { ru: 'Сарҳадчӣ', tj: 'Сарҳадчӣ' },
+                away: { ru: 'Дӯстӣ', tj: 'Дӯстӣ' },
                 score: '1 : 1',
                 status: 'LIVE',
                 clock: "53'",
@@ -1057,8 +1053,8 @@
                 id: 'm3',
                 section: 'first_league',
                 league: { ru: 'Первая лига', tj: 'Лигаи якум' },
-                home: { ru: 'Гулшан Пархар', tj: 'Гулшан Фархор' },
-                away: { ru: 'Чашма Пархар', tj: 'Чашма Фархор' },
+                home: { ru: 'Гулшан', tj: 'Гулшан' },
+                away: { ru: 'Чашма', tj: 'Чашма' },
                 score: '3 : 0',
                 status: 'FT',
                 clock: 'FT',
@@ -1069,8 +1065,8 @@
                 id: 'm4',
                 section: 'reg_east',
                 league: { ru: 'Регион Восток', tj: 'Минтақаи Шарқ' },
-                home: { ru: 'Шарқ-1 Пархар', tj: 'Шарқ-1 Фархор' },
-                away: { ru: 'Кӯҳсор Пархар', tj: 'Кӯҳсор Фархор' },
+                home: { ru: 'Шарқ-1', tj: 'Шарқ-1' },
+                away: { ru: 'Кӯҳсор', tj: 'Кӯҳсор' },
                 score: '16:00',
                 status: 'UP',
                 clock: '16:00',
@@ -1080,9 +1076,9 @@
             {
                 id: 'm5',
                 section: 'supercup',
-                league: { ru: 'Суперкубок Пархар', tj: 'Суперҷоми Фархор' },
-                home: { ru: 'Ҳосилот Пархар', tj: 'Ҳосилот Фархор' },
-                away: { ru: 'Сарҳадчӣ Пархар', tj: 'Сарҳадчӣ Фархор' },
+                league: { ru: 'Суперкубок', tj: 'Суперҷом' },
+                home: { ru: 'Ҳосилот', tj: 'Ҳосилот' },
+                away: { ru: 'Сарҳадчӣ', tj: 'Сарҳадчӣ' },
                 score: '2 : 0',
                 status: 'FT',
                 clock: 'FT',
@@ -1092,9 +1088,9 @@
             {
                 id: 'm6',
                 section: 'cup',
-                league: { ru: 'Кубок Пархар', tj: 'Ҷоми Фархор' },
-                home: { ru: 'Уртабуз Пархар', tj: 'Уртабуз Фархор' },
-                away: { ru: 'Боғи Район Пархар', tj: 'Боғи Район Фархор' },
+                league: { ru: 'Кубок', tj: 'Ҷом' },
+                home: { ru: 'Уртабуз', tj: 'Уртабуз' },
+                away: { ru: 'Боғи Район', tj: 'Боғи Район' },
                 score: '15:30',
                 status: 'UP',
                 clock: '15:30',
@@ -1126,7 +1122,7 @@
         const appState = {
             lang: 'ru',
             theme: 'dark',
-            tab: 'tournaments',
+            tab: 'matches',
             viewMode: 'tab', // 'tab' | 'section' | 'more_sub'
             activeSection: 'higher_league',
             sectionSubTab: 'table', // 'table' | 'fixtures' | 'scorers' | 'assists'
@@ -1144,10 +1140,22 @@
                 { player: 'Рустам Ёров', from: 'Пахтакор', to: 'Вахдат' }
             ],
             friendlies: [
-                { home: 'Ҳосилот Пархар', away: 'Зафар Пархар', score: '2 : 1' },
-                { home: 'Уртабуз Пархар', away: 'Ситора Пархар', score: '1 : 1' }
+                { home: 'Ҳосилот', away: 'Зафар', score: '2 : 1' },
+                { home: 'Уртабуз', away: 'Ситора', score: '1 : 1' }
             ]
         };
+
+        /**
+         * Normalizes legacy or user-entered club/league labels by stripping
+         * repeated trailing "Пархар" or "Фархор" tokens so league & club
+         * items remain clean like MyScore / Flashscore.
+         */
+        function cleanEntityLabel(val) {
+            if (!val) return '';
+            return String(val)
+                .replace(/\s+(?:пархар|фархор)\s*$/iu, '')
+                .trim();
+        }
 
         function readState() {
             try {
@@ -1173,8 +1181,20 @@
                 if (Array.isArray(d.favs)) appState.favs = d.favs;
                 if (Array.isArray(d.favMatches)) appState.favMatches = d.favMatches;
                 if (typeof d.bookedStadium === 'string' || d.bookedStadium === null) appState.bookedStadium = d.bookedStadium;
-                if (Array.isArray(d.transfers) && d.transfers.length) appState.transfers = d.transfers;
-                if (Array.isArray(d.friendlies) && d.friendlies.length) appState.friendlies = d.friendlies;
+                if (Array.isArray(d.transfers) && d.transfers.length) {
+                    appState.transfers = d.transfers.map(item => ({
+                        player: cleanEntityLabel(item.player),
+                        from: cleanEntityLabel(item.from),
+                        to: cleanEntityLabel(item.to)
+                    }));
+                }
+                if (Array.isArray(d.friendlies) && d.friendlies.length) {
+                    appState.friendlies = d.friendlies.map(item => ({
+                        home: cleanEntityLabel(item.home),
+                        away: cleanEntityLabel(item.away),
+                        score: item.score || '0 : 0'
+                    }));
+                }
             } catch (err) {
                 console.warn('Failed to read VARZID state:', err);
             }
@@ -1215,8 +1235,8 @@
 
         function l(obj) {
             if (!obj) return '';
-            if (typeof obj === 'string') return obj;
-            return obj[appState.lang] || obj.ru || obj.tj || '';
+            if (typeof obj === 'string') return cleanEntityLabel(obj);
+            return cleanEntityLabel(obj[appState.lang] || obj.ru || obj.tj || '');
         }
 
         function esc(val) {
@@ -1225,6 +1245,16 @@
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;');
+        }
+
+        /**
+         * Renders the bookmark icon matching the bottom navigation 'Закладки' /
+         * 'Хатчӯбҳо' tab (filled with accent when saved, outline when not).
+         */
+        function renderBookmarkIcon(isFav, size = 14) {
+            const fill = isFav ? 'var(--vz-accent-bright)' : 'none';
+            const stroke = isFav ? 'var(--vz-accent-bright)' : 'var(--vz-text-muted)';
+            return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>`;
         }
 
         function safeAction(fn) {
@@ -1345,13 +1375,6 @@
             writeState();
             renderApp();
             window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function switchLanguage() {
-            appState.lang = appState.lang === 'ru' ? 'tj' : 'ru';
-            document.documentElement.lang = appState.lang === 'tj' ? 'tg' : 'ru';
-            writeState();
-            renderApp();
         }
 
         function switchTheme(mode) {
@@ -1524,7 +1547,7 @@
                             <div style="font-size:12.5px;font-weight:800;color:var(--vz-accent-bright);">${esc(m.score)}</div>
                             <div style="font-size:10px;font-weight:700;color:${live ? 'var(--vz-live)' : 'var(--vz-text-muted)'};">${esc(m.clock)}</div>
                         </div>
-                        <span style="font-size:14px;color:${isFav ? 'var(--vz-accent-bright)' : 'var(--vz-text-muted)'};">${isFav ? '★' : '☆'}</span>
+                        ${renderBookmarkIcon(isFav, 15)}
                     </div>
                 </button>
             `;
@@ -1552,8 +1575,8 @@
                                 ${appState.friendlies.map(item => `
                                     <div class="vz-row" style="cursor:default;">
                                         <div class="vz-row-body">
-                                            <div class="vz-row-title">${esc(item.home)}</div>
-                                            <div class="vz-row-sub" style="text-transform:none;font-size:12px;font-weight:600;color:var(--vz-text-soft);">${esc(item.away)}</div>
+                                            <div class="vz-row-title">${esc(cleanEntityLabel(item.home))}</div>
+                                            <div class="vz-row-sub" style="text-transform:none;font-size:12px;font-weight:600;color:var(--vz-text-soft);">${esc(cleanEntityLabel(item.away))}</div>
                                         </div>
                                         <span class="vz-pill" style="color:var(--vz-accent-bright);">${esc(item.score)}</span>
                                     </div>
@@ -1668,7 +1691,7 @@
                                             <div style="display:flex;align-items:center;gap:6px;min-width:0;">
                                                 <span class="vz-club-chip" style="background-color:${esc(club.color)};">${esc(club.tag)}</span>
                                                 <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(l(club.name))}</span>
-                                                ${isFav ? '<span style="color:var(--vz-accent-bright);font-size:10px;flex-shrink:0;">★</span>' : ''}
+                                                ${isFav ? renderBookmarkIcon(true, 12) : ''}
                                             </div>
                                             <div style="text-align:center;font-weight:600;font-size:11px;">${club.p}</div>
                                             <div style="text-align:center;font-weight:600;font-size:11px;">${club.w}</div>
@@ -1695,8 +1718,8 @@
         }
 
         function addFriendly() {
-            const h = (document.getElementById('vz-fr-home')?.value || '').trim();
-            const a = (document.getElementById('vz-fr-away')?.value || '').trim();
+            const h = cleanEntityLabel((document.getElementById('vz-fr-home')?.value || '').trim());
+            const a = cleanEntityLabel((document.getElementById('vz-fr-away')?.value || '').trim());
             if (!h || !a) return;
             appState.friendlies.unshift({ home: h, away: a, score: '0 : 0' });
             writeState();
@@ -1772,10 +1795,10 @@
                                 ${appState.transfers.map(trItem => `
                                     <div class="vz-row" style="cursor:default;">
                                         <div class="vz-row-body">
-                                            <div class="vz-row-title">${esc(trItem.player)}</div>
+                                            <div class="vz-row-title">${esc(cleanEntityLabel(trItem.player))}</div>
                                             <div class="vz-row-sub">${esc(t('regionUpper'))}</div>
                                         </div>
-                                        <span class="vz-pill" style="color:var(--vz-accent-bright);">${esc(trItem.from)} → ${esc(trItem.to)}</span>
+                                        <span class="vz-pill" style="color:var(--vz-accent-bright);">${esc(cleanEntityLabel(trItem.from))} → ${esc(cleanEntityLabel(trItem.to))}</span>
                                     </div>
                                 `).join('')}
                             </div>
@@ -1805,8 +1828,8 @@
                         <div class="vz-card vz-stack" style="gap:8px;">
                             <div style="font-size:12.5px;font-weight:800;">${esc(t('setLang'))}</div>
                             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                                <button type="button" class="${appState.lang === 'ru' ? 'vz-btn-primary' : 'vz-btn-ghost'}" onclick="safeAction(() => { appState.lang='ru'; writeState(); renderApp(); })">RU · Пархар</button>
-                                <button type="button" class="${appState.lang === 'tj' ? 'vz-btn-primary' : 'vz-btn-ghost'}" onclick="safeAction(() => { appState.lang='tj'; writeState(); renderApp(); })">TJ · Фархор</button>
+                                <button type="button" class="${appState.lang === 'ru' ? 'vz-btn-primary' : 'vz-btn-ghost'}" onclick="safeAction(() => { appState.lang='ru'; document.documentElement.lang='ru'; writeState(); renderApp(); })">RU · Пархар</button>
+                                <button type="button" class="${appState.lang === 'tj' ? 'vz-btn-primary' : 'vz-btn-ghost'}" onclick="safeAction(() => { appState.lang='tj'; document.documentElement.lang='tg'; writeState(); renderApp(); })">TJ · Фархор</button>
                             </div>
                         </div>
 
@@ -1828,9 +1851,9 @@
         }
 
         function addTransfer() {
-            const player = (document.getElementById('vz-tr-player')?.value || '').trim();
-            const from = (document.getElementById('vz-tr-from')?.value || '').trim();
-            const to = (document.getElementById('vz-tr-to')?.value || '').trim();
+            const player = cleanEntityLabel((document.getElementById('vz-tr-player')?.value || '').trim());
+            const from = cleanEntityLabel((document.getElementById('vz-tr-from')?.value || '').trim());
+            const to = cleanEntityLabel((document.getElementById('vz-tr-to')?.value || '').trim());
             if (!player || !from || !to) return;
             appState.transfers.unshift({ player, from, to });
             writeState();
@@ -1847,6 +1870,9 @@
             appState.userVoteClubId = null;
             appState.bookedStadium = null;
             appState.dateOffset = 0;
+            appState.tab = 'matches';
+            appState.viewMode = 'tab';
+            appState.activeMoreSub = null;
             appState.showAll16 = false;
             appState.pollPickerOpen = false;
             appState.favs = ['higher_league', 'c1'];
@@ -1862,7 +1888,7 @@
         /* =====================================================================
            9. MAIN RENDER & MODALS
            ===================================================================== */
-        function renderTournamentItem(secId, label, badge) {
+        function renderTournamentItem(secId, label) {
             const starred = appState.favs.includes(secId);
             return `
                 <button type="button" class="vz-row" onclick="safeAction(() => openLeagueView('${secId}', 'table'))">
@@ -1875,7 +1901,7 @@
                         <div class="vz-row-title">${esc(label)}</div>
                     </div>
                     <div class="vz-row-meta">
-                        ${starred ? '<span style="color:var(--vz-accent-bright);font-size:13px;">★</span>' : ''}
+                        ${starred ? renderBookmarkIcon(true, 14) : ''}
                         <span style="color:var(--vz-text-muted);font-size:15px;font-weight:700;">›</span>
                     </div>
                 </button>
@@ -1934,7 +1960,7 @@
                                             <div class="vz-row-body">
                                                 <div class="vz-row-title">${esc(getSectionName(id))}</div>
                                             </div>
-                                            <span style="color:var(--vz-accent-bright);font-weight:800;">★</span>
+                                            ${renderBookmarkIcon(true, 15)}
                                         </button>
                                     `).join('')}
                                     ${fClubs.map(c => `
@@ -1962,24 +1988,24 @@
                 main.innerHTML = `
                     <div>
                         <div class="vz-section-header">${esc(t('grpHigher'))}</div>
-                        ${renderTournamentItem('higher_league', t('secHigher'), '16')}
+                        ${renderTournamentItem('higher_league', t('secHigher'))}
 
                         <div class="vz-section-header">${esc(t('grpDistrict'))}</div>
-                        ${renderTournamentItem('first_league', t('secFirst'), t('subTable'))}
-                        ${renderTournamentItem('second_league', t('secSecond'), t('subTable'))}
+                        ${renderTournamentItem('first_league', t('secFirst'))}
+                        ${renderTournamentItem('second_league', t('secSecond'))}
 
                         <div class="vz-section-header">${esc(t('grpRegional'))}</div>
-                        ${renderTournamentItem('reg_east', t('secEast'), t('subTable'))}
-                        ${renderTournamentItem('reg_west', t('secWest'), t('subTable'))}
-                        ${renderTournamentItem('reg_north', t('secNorth'), t('subTable'))}
-                        ${renderTournamentItem('reg_south', t('secSouth'), t('subTable'))}
+                        ${renderTournamentItem('reg_east', t('secEast'))}
+                        ${renderTournamentItem('reg_west', t('secWest'))}
+                        ${renderTournamentItem('reg_north', t('secNorth'))}
+                        ${renderTournamentItem('reg_south', t('secSouth'))}
 
                         <div class="vz-section-header">${esc(t('grpCompetitions'))}</div>
-                        ${renderTournamentItem('supercup', t('secSupercup'), 'CUP')}
-                        ${renderTournamentItem('cup', t('secCup'), '100')}
+                        ${renderTournamentItem('supercup', t('secSupercup'))}
+                        ${renderTournamentItem('cup', t('secCup'))}
 
                         <div class="vz-section-header">${esc(t('grpOtherMatches'))}</div>
-                        ${renderTournamentItem('friendlies', t('secFriendlies'), t('subFixtures'))}
+                        ${renderTournamentItem('friendlies', t('secFriendlies'))}
                     </div>
                 `;
             } else if (appState.tab === 'more') {
@@ -2049,8 +2075,8 @@
                         <span>${esc(t('statusLbl'))}: <b>${esc(m.clock)}</b></span>
                         <span>${esc(t('venueLbl'))}: <b>${esc(l(m.stadium))}</b></span>
                     </div>
-                    <button type="button" class="vz-btn-primary" onclick="safeAction(() => { toggleFavMatch('${m.id}'); closeModal(); })">
-                        ${fav ? '★ ' : '☆ '}${esc(t('favMatchBtn'))}
+                    <button type="button" class="vz-btn-primary" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;" onclick="safeAction(() => { toggleFavMatch('${m.id}'); closeModal(); })">
+                        ${renderBookmarkIcon(fav, 14)}<span>${esc(t('favMatchBtn'))}</span>
                     </button>
                 </div>
             `;
