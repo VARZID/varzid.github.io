@@ -669,7 +669,7 @@
         }
     </style>
 </head>
-<body class="vz-dark">
+<body class="vz-light">
     <div class="vz-app" id="vz-app">
         <header class="vz-header">
             <div class="vz-topbar">
@@ -769,9 +769,9 @@
 
     <script>
         /* =====================================================================
-           1. STORAGE KEY & BILINGUAL DICTIONARY (RU -> Пархар, TJ -> Фархор)
+           1. STORAGE KEY & RUSSIAN DICTIONARY (ПАРХАР)
            ===================================================================== */
-        const STORAGE_KEY = 'varzid_parkhar_emerald_v3';
+        const STORAGE_KEY = 'varzid_parkhar_ru_light_v4';
 
         const TEXTS = {
             ru: {
@@ -851,7 +851,6 @@
                 pollVote: 'Голосовать',
                 pollMine: 'Ваш голос',
                 pollClear: 'Отменить голос',
-                setLang: 'Язык интерфейса',
                 setTheme: 'Тема оформления',
                 themeDark: 'Тёмная',
                 themeLight: 'Светлая',
@@ -866,99 +865,6 @@
                 toastUnvoted: 'Голос отменён',
                 toastFav: 'Избранное обновлено',
                 toastReset: 'Данные сброшены'
-            },
-            tj: {
-                region: 'Фархор',
-                regionUpper: 'ФАРХОР',
-                tabMatches: 'Бозиҳо',
-                tabLive: 'Online',
-                tabFavorites: 'Хатчӯбҳо',
-                tabTournaments: 'Чемпионатҳо',
-                tabMore: 'Бештар',
-                today: 'ИМРӮЗ',
-                yesterday: 'ДИРӮЗ',
-                tomorrow: 'ПАГОҲ',
-                back: 'Бозгашт',
-                close: 'Пӯшидан',
-                searchPh: 'Ҷустуҷӯи даста ё мусобиқа...',
-                grpHigher: 'Лигаи олии Фархор',
-                grpDistrict: 'Лигаҳои ноҳияи Фархор',
-                grpRegional: 'Лигаи минтақавии Фархор',
-                grpCompetitions: 'Ҷомҳои Фархор',
-                grpOtherMatches: 'Бозиҳои дигар',
-                secHigher: 'Лигаи олӣ',
-                secFirst: 'Лигаи якум',
-                secSecond: 'Лигаи дуюм',
-                secEast: 'Минтақаи Шарқ',
-                secWest: 'Минтақаи Ғарб',
-                secNorth: 'Минтақаи Шимол',
-                secSouth: 'Минтақаи Ҷануб',
-                secSupercup: 'Суперҷом',
-                secCup: 'Ҷом',
-                secFriendlies: 'Бозиҳои дӯстона',
-                subTable: 'Ҷадвал',
-                subFixtures: 'Бозиҳо',
-                subScorers: 'Нишонзанҳо',
-                subAssists: 'Партофтҳо',
-                colPos: '#',
-                colTeam: 'Даста',
-                colP: 'Б',
-                colW: 'Ғ',
-                colD: 'М',
-                colL: 'Бх',
-                colGD: 'Т',
-                colPts: 'Х',
-                zoneTop: '1–4: Пешсафон / Топ-4',
-                zoneSurv: '5–10: Мубориза барои бақо',
-                zoneRel: '11–16: Поёнравӣ',
-                showAll16: 'Нишон додани ҳамаи 16 даста',
-                showTop10: 'Ба 10 даста кам кардан',
-                cupCap: 'То 100 даста',
-                cupTitle: 'Марҳилаҳои Ҷом',
-                friendliesNote: 'Бозиҳои дӯстона бидуни ҷадвали холҳо ва зинаҳо гузаронида мешаванд.',
-                homePh: 'Дастаи мизбон',
-                awayPh: 'Дастаи меҳмон',
-                addMatch: 'Иловаи бозӣ',
-                favLeaguesClubs: 'Мусобиқаҳо ва дастаҳои дӯстдошта',
-                favMatches: 'Бозиҳои дӯстдошта',
-                favEmpty: 'Рӯйхат ҳоло холӣ аст',
-                moreHeading: 'Бахши Бештар',
-                moreRating: 'Рейтинг',
-                moreStadiums: 'Варзишгоҳҳо',
-                moreTransfers: 'Интиқолҳо',
-                moreFans: 'Мухлисон',
-                moreSettings: 'Танзимот',
-                stadiumBog: 'Стадиони Боғи Район',
-                stadiumUrta: 'Стадион Уртабуз',
-                rentFrom: 'Иҷора аз',
-                somoniHr: 'сомонӣ/соат',
-                bookBtn: 'Банд кардан',
-                bookedBtn: 'Банд шудааст',
-                trPlayerPh: 'Номи бозингар',
-                trFromPh: 'Аз кадом даста',
-                trToPh: 'Ба кадом даста',
-                trAddBtn: 'Иловаи интиқол',
-                pollTitle: 'Овоздиҳии мухлисон',
-                pollOneVote: 'Танҳо 1 овоз барои ҳар корбар',
-                pollChoose: 'Интихоби даста',
-                pollVote: 'Овоз додан',
-                pollMine: 'Овози шумо',
-                pollClear: 'Бекор кардани овоз',
-                setLang: 'Забони барнома',
-                setTheme: 'Намуди зоҳирӣ',
-                themeDark: 'Торик',
-                themeLight: 'Равшан',
-                setStorage: 'Маълумоти localStorage',
-                resetStorage: 'Тоза кардани маълумот',
-                matchDetails: 'Тафсилоти бозӣ',
-                statusLbl: 'Ҳолат',
-                venueLbl: 'Варзишгоҳ',
-                favMatchBtn: 'Ба дӯстдоштаҳо',
-                toastSaved: 'Захира шуд',
-                toastVoted: 'Овоз сабт шуд (1 овоз барои корбар)',
-                toastUnvoted: 'Овоз бекор карда шуд',
-                toastFav: 'Дӯстдоштаҳо навсозӣ шуданд',
-                toastReset: 'Маълумот тоза карда шуд'
             }
         };
 
@@ -1107,12 +1013,12 @@
         ];
 
         const STADIUM_LIST = [
-            { id: 'bog', nameKey: 'stadiumBog', sub: { ru: 'Пархар · Центральный парк', tj: 'Фархор · Боғи марказӣ' }, price: 120 },
-            { id: 'urta', nameKey: 'stadiumUrta', sub: { ru: 'Пархар · Зона Уртабуз', tj: 'Фархор · Минтақаи Уртабуз' }, price: 90 }
+            { id: 'bog', nameKey: 'stadiumBog', sub: 'Пархар · Центральный парк', price: 120 },
+            { id: 'urta', nameKey: 'stadiumUrta', sub: 'Пархар · Зона Уртабуз', price: 90 }
         ];
 
         /* =====================================================================
-           3. STATE & PERSISTENCE ('varzid_parkhar_emerald_v3')
+           3. STATE & PERSISTENCE ('varzid_parkhar_ru_light_v4')
            ===================================================================== */
         const baseVotes = {};
         HIGHER_CLUBS.forEach(c => {
@@ -1121,7 +1027,7 @@
 
         const appState = {
             lang: 'ru',
-            theme: 'dark',
+            theme: 'light',
             tab: 'matches',
             viewMode: 'tab', // 'tab' | 'section' | 'more_sub'
             activeSection: 'higher_league',
@@ -1147,8 +1053,7 @@
 
         /**
          * Normalizes legacy or user-entered club/league labels by stripping
-         * repeated trailing "Пархар" or "Фархор" tokens so league & club
-         * items remain clean like MyScore / Flashscore.
+         * repeated trailing region tokens so league & club items remain clean.
          */
         function cleanEntityLabel(val) {
             if (!val) return '';
@@ -1162,13 +1067,10 @@
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) return;
                 const d = JSON.parse(raw);
-                if (d.lang === 'ru' || d.lang === 'tj') appState.lang = d.lang;
+                appState.lang = 'ru';
                 if (d.theme === 'dark' || d.theme === 'light') appState.theme = d.theme;
-                if (['matches', 'live', 'favorites', 'tournaments', 'more'].includes(d.tab)) appState.tab = d.tab;
-                if (['tab', 'section', 'more_sub'].includes(d.viewMode)) appState.viewMode = d.viewMode;
                 if (typeof d.activeSection === 'string') appState.activeSection = d.activeSection;
                 if (['table', 'fixtures', 'scorers', 'assists'].includes(d.sectionSubTab)) appState.sectionSubTab = d.sectionSubTab;
-                if (typeof d.activeMoreSub === 'string' || d.activeMoreSub === null) appState.activeMoreSub = d.activeMoreSub;
                 if (typeof d.dateOffset === 'number') appState.dateOffset = d.dateOffset;
                 if (typeof d.showAll16 === 'boolean') appState.showAll16 = d.showAll16;
                 if (typeof d.pollPickerOpen === 'boolean') appState.pollPickerOpen = d.pollPickerOpen;
@@ -1203,13 +1105,10 @@
         function writeState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    lang: appState.lang,
+                    lang: 'ru',
                     theme: appState.theme,
-                    tab: appState.tab,
-                    viewMode: appState.viewMode,
                     activeSection: appState.activeSection,
                     sectionSubTab: appState.sectionSubTab,
-                    activeMoreSub: appState.activeMoreSub,
                     dateOffset: appState.dateOffset,
                     showAll16: appState.showAll16,
                     pollPickerOpen: appState.pollPickerOpen,
@@ -1230,13 +1129,13 @@
            4. HELPERS & SAFE ACTION HANDLER
            ===================================================================== */
         function t(key) {
-            return (TEXTS[appState.lang] && TEXTS[appState.lang][key]) || TEXTS.ru[key] || key;
+            return TEXTS.ru[key] || key;
         }
 
         function l(obj) {
             if (!obj) return '';
             if (typeof obj === 'string') return cleanEntityLabel(obj);
-            return cleanEntityLabel(obj[appState.lang] || obj.ru || obj.tj || '');
+            return cleanEntityLabel(obj.ru || obj.tj || '');
         }
 
         function esc(val) {
@@ -1281,10 +1180,8 @@
             const now = new Date();
             const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
             const ruDays = ['ВС', 'ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ'];
-            const tjDays = ['Якш', 'Душ', 'Сеш', 'Чор', 'Пан', 'Ҷум', 'Шан'];
-            const list = appState.lang === 'tj' ? tjDays : ruDays;
 
-            let dow = list[d.getDay()];
+            let dow = ruDays[d.getDay()];
             if (offset === 0) dow = t('today');
             else if (offset === -1) dow = t('yesterday');
             else if (offset === 1) dow = t('tomorrow');
@@ -1826,14 +1723,6 @@
                     ${backHeader(t('moreSettings'), "goTab('more')")}
                     <div class="vz-pad vz-stack">
                         <div class="vz-card vz-stack" style="gap:8px;">
-                            <div style="font-size:12.5px;font-weight:800;">${esc(t('setLang'))}</div>
-                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                                <button type="button" class="${appState.lang === 'ru' ? 'vz-btn-primary' : 'vz-btn-ghost'}" onclick="safeAction(() => { appState.lang='ru'; document.documentElement.lang='ru'; writeState(); renderApp(); })">RU · Пархар</button>
-                                <button type="button" class="${appState.lang === 'tj' ? 'vz-btn-primary' : 'vz-btn-ghost'}" onclick="safeAction(() => { appState.lang='tj'; document.documentElement.lang='tg'; writeState(); renderApp(); })">TJ · Фархор</button>
-                            </div>
-                        </div>
-
-                        <div class="vz-card vz-stack" style="gap:8px;">
                             <div style="font-size:12.5px;font-weight:800;">${esc(t('setTheme'))}</div>
                             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
                                 <button type="button" class="${appState.theme === 'dark' ? 'vz-btn-primary' : 'vz-btn-ghost'}" onclick="safeAction(() => switchTheme('dark'))">${esc(t('themeDark'))}</button>
@@ -2009,12 +1898,12 @@
                     </div>
                 `;
             } else if (appState.tab === 'more') {
-                const entries = [
+                entries = [
                     { key: 'rating', title: t('moreRating'), sub: t('secHigher') },
                     { key: 'stadiums', title: t('moreStadiums'), sub: `${t('stadiumBog')} · ${t('stadiumUrta')}` },
                     { key: 'transfers', title: t('moreTransfers'), sub: t('regionUpper') },
                     { key: 'fans', title: t('moreFans'), sub: t('pollOneVote') },
-                    { key: 'settings', title: t('moreSettings'), sub: `${t('setLang')} · ${t('setTheme')}` }
+                    { key: 'settings', title: t('moreSettings'), sub: `${t('setTheme')} · ${t('setStorage')}` }
                 ];
                 main.innerHTML = `
                     <div>
@@ -2129,6 +2018,11 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             readState();
+            appState.lang = 'ru';
+            document.documentElement.lang = 'ru';
+            appState.tab = 'matches';
+            appState.viewMode = 'tab';
+            appState.activeMoreSub = null;
             renderApp();
         });
     </script>
