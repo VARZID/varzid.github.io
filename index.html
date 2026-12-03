@@ -793,16 +793,17 @@
                 grpHigher: 'Высшая лига Пархар',
                 grpDistrict: 'Лиги района Пархар',
                 grpRegional: 'Региональная лига Пархар',
-                grpCompetitions: 'Соревнования Пархар',
-                secHigher: 'Высшая лига Пархар',
+                grpCompetitions: 'КУБКИ ПАРХАР',
+                grpOtherMatches: 'ДРУГИЕ МАТЧИ',
+                secHigher: 'Высшая лига',
                 secFirst: 'Первая лига',
                 secSecond: 'Вторая лига',
                 secEast: 'Регион Восток',
                 secWest: 'Регион Запад',
                 secNorth: 'Регион Север',
                 secSouth: 'Регион Юг',
-                secSupercup: 'Суперкубок Пархар',
-                secCup: 'Кубок Пархар',
+                secSupercup: 'Суперкубок',
+                secCup: 'Кубок',
                 secFriendlies: 'Товарищеские матчи',
                 subTable: 'Таблица',
                 subFixtures: 'Матчи',
@@ -887,16 +888,17 @@
                 grpHigher: 'Лигаи олии Фархор',
                 grpDistrict: 'Лигаҳои ноҳияи Фархор',
                 grpRegional: 'Лигаи минтақавии Фархор',
-                grpCompetitions: 'Мусобиқаҳои Фархор',
-                secHigher: 'Лигаи олии Фархор',
+                grpCompetitions: 'Ҷомҳои Фархор',
+                grpOtherMatches: 'Бозиҳои дигар',
+                secHigher: 'Лигаи олӣ',
                 secFirst: 'Лигаи якум',
                 secSecond: 'Лигаи дуюм',
                 secEast: 'Минтақаи Шарқ',
                 secWest: 'Минтақаи Ғарб',
                 secNorth: 'Минтақаи Шимол',
                 secSouth: 'Минтақаи Ҷануб',
-                secSupercup: 'Суперҷоми Фархор',
-                secCup: 'Ҷоми Фархор',
+                secSupercup: 'Суперҷом',
+                secCup: 'Ҷом',
                 secFriendlies: 'Бозиҳои дӯстона',
                 subTable: 'Ҷадвал',
                 subFixtures: 'Бозиҳо',
@@ -1871,7 +1873,6 @@
                     </div>
                     <div class="vz-row-body">
                         <div class="vz-row-title">${esc(label)}</div>
-                        <div class="vz-row-sub">${esc(t('regionUpper'))}</div>
                     </div>
                     <div class="vz-row-meta">
                         ${starred ? '<span style="color:var(--vz-accent-bright);font-size:13px;">★</span>' : ''}
@@ -1932,7 +1933,6 @@
                                         <button type="button" class="vz-row" onclick="safeAction(() => openLeagueView('${id}', 'table'))">
                                             <div class="vz-row-body">
                                                 <div class="vz-row-title">${esc(getSectionName(id))}</div>
-                                                <div class="vz-row-sub">${esc(t('regionUpper'))}</div>
                                             </div>
                                             <span style="color:var(--vz-accent-bright);font-weight:800;">★</span>
                                         </button>
@@ -1941,7 +1941,6 @@
                                         <button type="button" class="vz-row" onclick="safeAction(() => toggleFav('${c.id}'))">
                                             <div class="vz-row-body">
                                                 <div class="vz-row-title">${esc(l(c.name))}</div>
-                                                <div class="vz-row-sub">${esc(t('regionUpper'))}</div>
                                             </div>
                                             <span class="vz-pill" style="color:var(--vz-accent-bright);">${c.pts} ${esc(t('colPts'))}</span>
                                         </button>
@@ -1978,6 +1977,8 @@
                         <div class="vz-section-header">${esc(t('grpCompetitions'))}</div>
                         ${renderTournamentItem('supercup', t('secSupercup'), 'CUP')}
                         ${renderTournamentItem('cup', t('secCup'), '100')}
+
+                        <div class="vz-section-header">${esc(t('grpOtherMatches'))}</div>
                         ${renderTournamentItem('friendlies', t('secFriendlies'), t('subFixtures'))}
                     </div>
                 `;
