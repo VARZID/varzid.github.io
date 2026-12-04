@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Varzid — Футбол</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         /* =====================================================================
            1. BASE TOKENS & RESET
@@ -16,7 +17,7 @@
         html, body {
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
             -webkit-tap-highlight-color: transparent;
             overflow-x: hidden;
         }
@@ -144,7 +145,7 @@
         .vz-icon-btn {
             height: 38px;
             min-width: 38px;
-            padding: 0 10px;
+            padding: 0 11px;
             border-radius: 12px;
             border: 1px solid var(--vz-border);
             background: var(--vz-glass-strong);
@@ -526,10 +527,12 @@
     </style>
 </head>
 <body>
+    <!-- Ambient football pitch glow overlay -->
     <div class="vz-pitch-waves" aria-hidden="true"></div>
 
     <div class="vz-app" id="vz-app">
         <div class="vz-content-wrap">
+            <!-- Top header with Varzid title, subtitle, RU/TJ language toggle, and search button -->
             <header class="vz-header">
                 <button type="button" class="vz-brand-btn" onclick="goTab('tournaments')">
                     <div class="vz-brand-title">Varzid</div>
@@ -549,44 +552,48 @@
                 </div>
             </header>
 
+            <!-- Dynamic date strip shown on Matches tab -->
             <div class="vz-date-strip" id="vz-date-strip"></div>
+
+            <!-- Main dynamic screen container -->
             <main id="vz-main"></main>
         </div>
 
+        <!-- Bottom 5-tab floating navigation bar -->
         <div class="vz-bottom-nav-wrap">
             <nav class="vz-bottom-nav" aria-label="Navigation">
                 <button type="button" class="vz-nav-btn" id="vz-nav-matches" onclick="goTab('matches')">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 3L3 10.5V21h6v-6h6v6h6V10.5L12 3z"></path>
                     </svg>
                     <span class="vz-nav-label" id="vz-lbl-matches">Матчи</span>
                 </button>
 
                 <button type="button" class="vz-nav-btn" id="vz-nav-live" onclick="goTab('live')">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                        <rect x="4" y="12" width="3.5" height="8" rx="1"></rect>
-                        <rect x="10.25" y="7" width="3.5" height="13" rx="1"></rect>
-                        <rect x="16.5" y="4" width="3.5" height="16" rx="1"></rect>
+                    <svg width="20" height="18" viewBox="0 0 20 18" fill="currentColor" aria-hidden="true">
+                        <rect x="3.2" y="9.5" width="3" height="6.5" rx="1.5"></rect>
+                        <rect x="8.5" y="2.5" width="3" height="13.5" rx="1.5"></rect>
+                        <rect x="13.8" y="6" width="3" height="10" rx="1.5"></rect>
                     </svg>
                     <span class="vz-nav-label" id="vz-lbl-live">Online</span>
                 </button>
 
                 <button type="button" class="vz-nav-btn" id="vz-nav-favorites" onclick="goTab('favorites')">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
                         <path d="M6 4h12v16l-6-4-6 4V4z"></path>
                     </svg>
                     <span class="vz-nav-label" id="vz-lbl-favorites">Закладки</span>
                 </button>
 
                 <button type="button" class="vz-nav-btn is-active" id="vz-nav-tournaments" onclick="goTab('tournaments')">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M7 4h10v5a5 5 0 0 1-10 0V4zm-3 1h2v3a2 2 0 0 1-2-2V5zm14 0h2v1a2 2 0 0 1-2 2V5zm-8 10h4v3h3v2H7v-2h3v-3z"></path>
                     </svg>
                     <span class="vz-nav-label" id="vz-lbl-tournaments">Чемпионаты</span>
                 </button>
 
                 <button type="button" class="vz-nav-btn" id="vz-nav-more" onclick="goTab('more')">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
                         <rect x="4" y="4" width="6" height="6" rx="1.2"></rect>
                         <rect x="14" y="4" width="6" height="6" rx="1.2"></rect>
                         <rect x="4" y="14" width="6" height="6" rx="1.2"></rect>
@@ -598,17 +605,19 @@
         </div>
     </div>
 
+    <!-- Modal backdrop for match details and club search -->
     <div class="vz-backdrop" id="vz-backdrop" onclick="onBackdropClick(event)">
         <div class="vz-modal" id="vz-modal"></div>
     </div>
 
+    <!-- Toast notification -->
     <div class="vz-toast" id="vz-toast"></div>
 
     <script>
         /* =====================================================================
-           1. ISOLATED BILINGUAL DICTIONARIES (RU: ПАРХАР / TJ: ФАРХОР)
+           1. ISOLATED BILINGUAL DICTIONARIES (DEFAULT: RU / TOGGLE: TJ)
            ===================================================================== */
-        const STORAGE_KEY = 'varzid_parkhar_farxor_v8';
+        const STORAGE_KEY = 'varzid_parkhar_farxor_v10';
 
         const I18N = {
             ru: {
@@ -792,7 +801,7 @@
         ];
 
         /* =====================================================================
-           3. STATE & STORAGE
+           3. STATE & STORAGE (DEFAULT LANGUAGE: RU)
            ===================================================================== */
         const initialVotes = {};
         CLUBS.forEach(c => { initialVotes[c.id] = c.votes; });
@@ -822,11 +831,17 @@
             ]
         };
 
+        /**
+         * Translates a localization key into the active language with fallback to Russian.
+         */
         function t(key) {
             const pack = I18N[state.lang] || I18N.ru;
             return pack[key] !== undefined ? pack[key] : key;
         }
 
+        /**
+         * Escapes HTML characters to prevent injection in dynamic templates.
+         */
         function esc(s) {
             return String(s ?? '')
                 .replace(/&/g, '&amp;')
@@ -835,6 +850,9 @@
                 .replace(/"/g, '&quot;');
         }
 
+        /**
+         * Persists user state into localStorage safely.
+         */
         function saveState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -853,7 +871,11 @@
             } catch (_) {}
         }
 
+        /**
+         * Loads saved state while defaulting to Russian ('ru').
+         */
         function loadState() {
+            state.lang = 'ru';
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) return;
@@ -876,6 +898,9 @@
             } catch (_) {}
         }
 
+        /**
+         * Displays a temporary confirmation toast message.
+         */
         function toast(msg) {
             const el = document.getElementById('vz-toast');
             if (!el) return;
@@ -888,11 +913,26 @@
         /* =====================================================================
            4. MENU ICONS & NAVIGATION
            ===================================================================== */
+        /**
+         * Renders professional tournament icons including a refined gold-gradient crown for Higher League.
+         */
         function renderIcon(type) {
             if (type === 'crown') {
-                return `<svg width="28" height="24" viewBox="0 0 28 24" fill="none">
-                    <path d="M3 19L5 7l6 5 3-7 3 7 6-5 2 12H3z" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4" stroke-linejoin="round"/>
-                    <rect x="3" y="19" width="22" height="2.5" rx="1" fill="#94a3b8"/>
+                return `<svg width="28" height="24" viewBox="0 0 28 24" fill="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="vzCrownGrad" x1="14" y1="3" x2="14" y2="21.5" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#fde047"/>
+                            <stop offset="52%" stop-color="#eab308"/>
+                            <stop offset="100%" stop-color="#ca8a04"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M3.5 18.2L5.2 7.4L10.7 12.2L14 5.4L17.3 12.2L22.8 7.4L24.5 18.2H3.5Z"
+                          fill="url(#vzCrownGrad)" stroke="#854d0e" stroke-width="1.35" stroke-linejoin="round"/>
+                    <rect x="3.5" y="18.6" width="21" height="2.6" rx="1.3"
+                          fill="#ca8a04" stroke="#854d0e" stroke-width="1.1"/>
+                    <circle cx="14" cy="4.3" r="1.4" fill="#fef9c3" stroke="#854d0e" stroke-width="0.75"/>
+                    <circle cx="5.2" cy="6.3" r="1.15" fill="#fef9c3" stroke="#854d0e" stroke-width="0.75"/>
+                    <circle cx="22.8" cy="6.3" r="1.15" fill="#fef9c3" stroke="#854d0e" stroke-width="0.75"/>
                 </svg>`;
             }
             if (type === 'num1' || type === 'num2') {
@@ -1367,6 +1407,7 @@
 
         function resetAll() {
             try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+            state.lang = 'ru';
             state.userVote = null;
             state.booked = null;
             state.dateOffset = 0;
