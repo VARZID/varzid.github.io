@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Varzid — Футбол</title>
+    <title>VARZID — футбол фархор</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         /* =====================================================================
@@ -79,7 +79,7 @@
         }
 
         /* =====================================================================
-           2. HEADER, DATE SWITCHER & LEAGUE FILTER PILLS
+           2. HEADER, RU/TJ SWITCH, DATE SWITCHER & LEAGUE FILTER PILLS
            ===================================================================== */
         .vz-header {
             position: sticky;
@@ -105,6 +105,7 @@
             text-align: left;
             cursor: pointer;
             color: var(--vz-ink);
+            min-width: 0;
         }
 
         .vz-brand-title {
@@ -132,7 +133,7 @@
         .vz-icon-btn {
             height: 38px;
             min-width: 38px;
-            padding: 0 11px;
+            padding: 0 10px;
             border-radius: 12px;
             border: 1px solid var(--vz-glass-edge);
             background: var(--vz-surface-strong);
@@ -779,18 +780,18 @@
 </head>
 <body>
     <div class="vz-app" id="vz-app">
-        <!-- Header: Brand, silent RU/TJ toggle, and Club Search -->
+        <!-- Header: Brand, RU/TJ buttons, and Club Search -->
         <header class="vz-header">
             <button type="button" class="vz-brand-btn" onclick="goTab('matches')">
-                <div class="vz-brand-title">Varzid</div>
-                <div class="vz-brand-sub" id="vz-brand-sub">Футбол · Пархар</div>
+                <div class="vz-brand-title" id="vz-brand-title">VARZID</div>
+                <div class="vz-brand-sub" id="vz-brand-sub">футбол фархор</div>
             </button>
 
             <div class="vz-header-actions">
                 <button type="button" class="vz-icon-btn" id="vz-lang-btn" onclick="toggleLang()" title="RU / TJ">
-                    <span id="vz-lang-label">TJ</span>
+                    <span id="vz-lang-label">Ru</span>
                 </button>
-                <button type="button" class="vz-icon-btn" onclick="openSearchModal()" aria-label="Search">
+                <button type="button" class="vz-icon-btn" id="vz-search-btn" onclick="openSearchModal()" aria-label="Search">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
                         <circle cx="11" cy="11" r="7"></circle>
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -810,7 +811,7 @@
 
         <!-- Bottom 5-tab navigation -->
         <div class="vz-bottom-nav-wrap">
-            <nav class="vz-bottom-nav" aria-label="Primary Navigation">
+            <nav class="vz-bottom-nav" id="vz-bottom-nav" aria-label="Primary Navigation">
                 <button type="button" class="vz-nav-btn is-active" id="vz-nav-matches" onclick="goTab('matches')">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 3L3 10.5V21h6v-6h6v6h6V10.5L12 3z"></path>
@@ -864,15 +865,21 @@
 
     <script>
         /* =====================================================================
-           1. BILINGUAL DICTIONARY (DEFAULT: RU / TOGGLE: TJ — SILENT SWITCH)
+           1. COMPLETE BILINGUAL DICTIONARY (RU / TJ)
            ===================================================================== */
-        const STORAGE_KEY = 'varzid_parkhar_farxor_hub_v2';
+        const STORAGE_KEY = 'varzid_parkhar_farxor_hub_v4';
 
         const I18N = {
             ru: {
                 htmlLang: 'ru',
-                sub: 'Футбол · Пархар',
-                switchBtn: 'Tj',
+                brandTitle: 'VARZID',
+                pageTitle: 'VARZID — футбол фархор',
+                sub: 'футбол фархор',
+                districtTag: 'Пархар',
+                switchBtn: 'Ru',
+                langBtnTitle: 'Переключить язык: Русский / Тоҷикӣ',
+                searchBtnLabel: 'Поиск клуба',
+                primaryNavAria: 'Основная навигация',
                 tabMatches: 'Матчи',
                 tabLive: 'Online',
                 tabFavorites: 'Закладки',
@@ -881,11 +888,12 @@
                 today: 'СЕГОДНЯ',
                 yesterday: 'ВЧЕРА',
                 tomorrow: 'ЗАВТРА',
+                weekdayShort: ['ВС', 'ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ'],
                 allLeagues: 'Все лиги',
-                grpHigher: 'Высшая лига Пархар',
-                grpDistrict: 'Лиги района Пархар',
-                grpRegional: 'Региональная лига Пархар',
-                grpCompetitions: 'Кубки Пархар',
+                grpHigher: 'Высшая лига · Пархар',
+                grpDistrict: 'Лиги района · Пархар',
+                grpRegional: 'Региональная лига · Пархар',
+                grpCompetitions: 'Кубки · Пархар',
                 grpOther: 'Другие матчи',
                 secHigher: 'Высшая лига',
                 secFirst: 'Первая лига',
@@ -904,6 +912,11 @@
                 subScorers: 'Бомбардиры',
                 subAssists: 'Ассистенты',
                 colTeam: 'Команда',
+                colPlayed: 'И',
+                colWon: 'В',
+                colDraw: 'Н',
+                colLoss: 'П',
+                colDiff: '±',
                 colPts: 'О',
                 empty: 'Пока пусто',
                 loadDemoBtn: 'Загрузить демо-данные',
@@ -911,19 +924,21 @@
                 favMatches: 'Закладки матчей',
                 favBtn: 'В закладки',
                 moreTitle: 'Ещё',
-                moreAdmin: 'Админ-панел',
-                moreFifa: 'Рейтинг FIFA',
+                moreAdmin: 'Админ-панель',
+                moreRating: 'Рейтинг клубов',
                 moreFans: 'Голосование',
                 moreStadiums: 'Стадионы',
                 moreTransfers: 'Трансферы',
                 moreSettings: 'Настройки',
-                selectCompetition: 'Выбор',
-                selectLeagueLbl: 'Выбор',
-                selectCupLbl: 'Выбор',
-                selectFriendlyLbl: 'Выбор',
+                selectCompetition: 'Выбор соревнования',
+                selectLeagueLbl: 'Выбор лиги',
+                selectCupLbl: 'Выбор кубка',
+                selectFriendlyLbl: 'Выбор матча',
                 addClub: 'Добавить клуб',
                 clubNamePh: 'Название клуба',
                 clubWhatsappPh: 'WhatsApp (992...)',
+                deleteBtnTitle: 'Удалить',
+                editBtnTitle: 'Изменить',
                 drawTitle: 'Жеребьёвка',
                 drawLeagueBtn: 'Жеребьёвка лиги',
                 drawCupBtn: 'Жеребьёвка кубка',
@@ -949,17 +964,25 @@
                 statusUpLbl: 'Расписание (UP)',
                 statusOnlineLbl: 'Online',
                 statusFtLbl: 'Завершён (FT)',
+                statusUpShort: 'UP',
+                statusOnlineShort: 'ONLINE',
+                statusFtShort: 'FT',
                 minutePh: 'Минута',
                 startClockLbl: 'Таймер',
-                fifaSubtitle: 'Общий рейтинг клубов',
-                fifaPtsLbl: 'очк.',
-                fansSubtitle: 'Голосование',
-                fansLeagueTitle: 'Голосование',
-                fansLeagueSubtitle: 'Выбор',
-                fansCupTitle: 'Голосование',
-                fansCupSubtitle: 'Выбор',
-                fansFriendlyTitle: 'Голосование',
-                fansFriendlySubtitle: 'Выбор',
+                timerStartedToast: 'Таймер запущен',
+                timerPausedToast: 'Таймер на паузе',
+                ratingSubtitle: 'Общий рейтинг клубов',
+                ratingPtsLbl: 'очк.',
+                winShort: 'В',
+                drawShort: 'Н',
+                lossShort: 'П',
+                fansSubtitle: 'Голосование за лучший клуб',
+                fansLeagueTitle: 'Голосование в лиге',
+                fansLeagueSubtitle: 'Выбор клуба',
+                fansCupTitle: 'Голосование в Кубке',
+                fansCupSubtitle: 'Выбор клуба',
+                fansFriendlyTitle: 'Голосование в товарищеских матчах',
+                fansFriendlySubtitle: 'Выбор клуба',
                 votesWord: 'голосов',
                 stadiumNamePh: 'Название стадиона',
                 slotsPh: 'Часы (18:00, 19:30, 21:00)',
@@ -967,7 +990,7 @@
                 ownerWhatsappPh: 'WhatsApp',
                 addStadiumBtn: 'Добавить',
                 somoniHr: 'сомони/час',
-                freeSlotsLbl: 'Часы',
+                freeSlotsLbl: 'Свободные часы',
                 whatsappBtn: 'WhatsApp',
                 posGk: 'Вратарь',
                 posDef: 'Защитник',
@@ -975,7 +998,7 @@
                 posFwd: 'Нападающий',
                 posUni: 'Универсал',
                 expStreet: 'Уличный',
-                expSchool: 'Школа',
+                expSchool: 'Школа футбола',
                 expPro: 'Опыт лиг',
                 freeAgentTitle: 'Свободный игрок',
                 agePh: 'Возраст',
@@ -992,25 +1015,32 @@
                 savedToast: 'Сохранено',
                 drawnToast: 'Жеребьёвка готова',
                 demoToast: 'Демо-данные загружены',
-                resetToast: 'Сброшено'
+                resetToast: 'Данные сброшены'
             },
             tj: {
                 htmlLang: 'tg',
-                sub: 'Футбол · Фархор',
-                switchBtn: 'Ru',
+                brandTitle: 'VARZID',
+                pageTitle: 'VARZID — футбол фархор',
+                sub: 'футбол фархор',
+                districtTag: 'Фархор',
+                switchBtn: 'Tj',
+                langBtnTitle: 'Ивази забон: Тоҷикӣ / Русский',
+                searchBtnLabel: 'Ҷустуҷӯи даста',
+                primaryNavAria: 'Паймоиши асосӣ',
                 tabMatches: 'Бозиҳо',
-                tabLive: 'Online',
+                tabLive: 'Зинда / Online',
                 tabFavorites: 'Хатчӯбҳо',
                 tabTournaments: 'Чемпионатҳо',
                 tabMore: 'Бештар',
                 today: 'ИМРӮЗ',
                 yesterday: 'ДИРӮЗ',
                 tomorrow: 'ПАРДО',
+                weekdayShort: ['ЯШ', 'ДШ', 'СШ', 'ЧШ', 'ПШ', 'ҶМ', 'ШБ'],
                 allLeagues: 'Ҳамаи лигаҳо',
-                grpHigher: 'Лигаи олии Фархор',
-                grpDistrict: 'Лигаҳои ноҳияи Фархор',
-                grpRegional: 'Лигаи минтақавии Фархор',
-                grpCompetitions: 'Ҷомҳои Фархор',
+                grpHigher: 'Лигаи олӣ · Фархор',
+                grpDistrict: 'Лигаҳои ноҳия · Фархор',
+                grpRegional: 'Лигаи минтақавӣ · Фархор',
+                grpCompetitions: 'Ҷомҳо · Фархор',
                 grpOther: 'Бозиҳои дигар',
                 secHigher: 'Лигаи олӣ',
                 secFirst: 'Лигаи якум',
@@ -1029,6 +1059,11 @@
                 subScorers: 'Нишонзанҳо',
                 subAssists: 'Партофтҳо',
                 colTeam: 'Даста',
+                colPlayed: 'Б',
+                colWon: 'Ғ',
+                colDraw: 'М',
+                colLoss: 'Ш',
+                colDiff: '±',
                 colPts: 'Х',
                 empty: 'Ҳоло холӣ аст',
                 loadDemoBtn: 'Боркунии маълумоти намунавӣ',
@@ -1037,18 +1072,20 @@
                 favBtn: 'Ба хатчӯб',
                 moreTitle: 'Бештар',
                 moreAdmin: 'Админ-панел',
-                moreFifa: 'Рейтинги FIFA',
+                moreRating: 'Рейтинги дастаҳо',
                 moreFans: 'Овоздиҳӣ',
                 moreStadiums: 'Варзишгоҳҳо',
                 moreTransfers: 'Трансферҳо',
                 moreSettings: 'Танзимот',
-                selectCompetition: 'Интихоб',
-                selectLeagueLbl: 'Интихоб',
-                selectCupLbl: 'Интихоб',
-                selectFriendlyLbl: 'Интихоб',
+                selectCompetition: 'Интихоби мусобиқа',
+                selectLeagueLbl: 'Интихоби лига',
+                selectCupLbl: 'Интихоби Ҷом',
+                selectFriendlyLbl: 'Интихоби бозӣ',
                 addClub: 'Иловаи даста',
                 clubNamePh: 'Номи даста',
                 clubWhatsappPh: 'WhatsApp (992...)',
+                deleteBtnTitle: 'Нест кардан',
+                editBtnTitle: 'Таҳрир',
                 drawTitle: 'Қуръакашӣ',
                 drawLeagueBtn: 'Қуръакашии лига',
                 drawCupBtn: 'Қуръакашии Ҷом',
@@ -1061,38 +1098,46 @@
                 playerNamePh: 'Номи бозингар',
                 goalsPh: 'Голҳо',
                 assistsPh: 'Партофтҳо',
-                addStatBtn: 'Сабт',
+                addStatBtn: 'Сабт кардан',
                 rolesTitle: 'Админҳо ва мураббиён',
                 adminNamePh: 'Номи админ',
                 adminPinPh: 'PIN-рамз',
-                assignAdminBtn: 'Таъйин',
+                assignAdminBtn: 'Таъйин кардан',
                 coachRosterTitle: 'Ҳайати даста',
                 playerNumPh: '№',
-                addRosterBtn: 'Илова',
+                addRosterBtn: 'Илова кардан',
                 statusEditLbl: 'Ҳолат',
-                saveScoreBtn: 'Сабт',
-                statusUpLbl: 'Расписание (UP)',
-                statusOnlineLbl: 'Online',
-                statusFtLbl: 'Завершён (FT)',
+                saveScoreBtn: 'Сабт кардан',
+                statusUpLbl: 'Нақша (UP)',
+                statusOnlineLbl: 'Зинда / Online',
+                statusFtLbl: 'Анҷомёфта (FT)',
+                statusUpShort: 'НАҚША',
+                statusOnlineShort: 'ЗИНДА',
+                statusFtShort: 'FT',
                 minutePh: 'Дақиқа',
                 startClockLbl: 'Таймер',
-                fifaSubtitle: 'Рейтинги умумии дастаҳо',
-                fifaPtsLbl: 'хол',
-                fansSubtitle: 'Овоздиҳӣ',
-                fansLeagueTitle: 'Овоздиҳӣ',
-                fansLeagueSubtitle: 'Интихоб',
-                fansCupTitle: 'Овоздиҳӣ',
-                fansCupSubtitle: 'Интихоб',
-                fansFriendlyTitle: 'Овоздиҳӣ',
-                fansFriendlySubtitle: 'Интихоб',
+                timerStartedToast: 'Таймер фаъол шуд',
+                timerPausedToast: 'Таймер таваққуф кард',
+                ratingSubtitle: 'Рейтинги умумии дастаҳо',
+                ratingPtsLbl: 'хол',
+                winShort: 'Ғ',
+                drawShort: 'М',
+                lossShort: 'Ш',
+                fansSubtitle: 'Овоздиҳӣ барои беҳтарин даста',
+                fansLeagueTitle: 'Овоздиҳӣ дар лига',
+                fansLeagueSubtitle: 'Интихоби даста',
+                fansCupTitle: 'Овоздиҳӣ дар Ҷом',
+                fansCupSubtitle: 'Интихоби даста',
+                fansFriendlyTitle: 'Овоздиҳӣ дар бозиҳои дӯстона',
+                fansFriendlySubtitle: 'Интихоби даста',
                 votesWord: 'овоз',
                 stadiumNamePh: 'Номи варзишгоҳ',
                 slotsPh: 'Соатҳо (18:00, 19:30, 21:00)',
                 pricePh: 'Нарх/соат (сомонӣ)',
                 ownerWhatsappPh: 'WhatsApp',
-                addStadiumBtn: 'Илова',
+                addStadiumBtn: 'Илова кардан',
                 somoniHr: 'сомонӣ/соат',
-                freeSlotsLbl: 'Соатҳо',
+                freeSlotsLbl: 'Соатҳои озод',
                 whatsappBtn: 'WhatsApp',
                 posGk: 'Дарвозабон',
                 posDef: 'Ҳимоятгар',
@@ -1100,24 +1145,24 @@
                 posFwd: 'Ҳамлагар',
                 posUni: 'Универсал',
                 expStreet: 'Кӯчагӣ',
-                expSchool: 'Мактаб',
-                expPro: 'Таҷрибаи лига',
+                expSchool: 'Мактаби футбол',
+                expPro: 'Таҷрибаи лигаҳо',
                 freeAgentTitle: 'Бозингари озод',
                 agePh: 'Синну сол',
                 phoneWhatsappPh: 'WhatsApp (992...)',
-                submitProfileBtn: 'Сабт',
-                clubNeedTitle: 'Дархости даста',
+                submitProfileBtn: 'Сабт кардан',
+                clubNeedTitle: 'Дархости даста (ниёз ба бозингар)',
                 needPosPh: 'Позицияҳо',
-                publishNeedBtn: 'Илова',
-                themeLbl: 'Намуд',
+                publishNeedBtn: 'Илова кардан',
+                themeLbl: 'Намуди зоҳирӣ',
                 light: 'Равшан',
                 dark: 'Торик',
-                resetBtn: 'Тоза кардан',
+                resetBtn: 'Тоза кардани маълумот',
                 searchPh: 'Ҷустуҷӯи даста...',
                 savedToast: 'Сабт шуд',
-                drawnToast: 'Қуръакашӣ шуд',
+                drawnToast: 'Қуръакашӣ омода шуд',
                 demoToast: 'Маълумоти намунавӣ бор шуд',
-                resetToast: 'Тоза шуд'
+                resetToast: 'Маълумот тоза шуд'
             }
         };
 
@@ -1383,7 +1428,7 @@
                 { id: 'ps_3', tid: 'higher_league', name: 'Беҳрӯз Шарифов', goals: 2, assists: 1 }
             ];
             state.stadiums = [
-                { id: 'st_1', name: 'Стадион Марказӣ (Пархар / Фархор)', slots: '17:00, 18:30, 20:00', price: '120', whatsapp: '992900112233' }
+                { id: 'st_1', name: 'Стадион Марказӣ', slots: '17:00, 18:30, 20:00', price: '120', whatsapp: '992900112233' }
             ];
             state.freeAgents = [
                 { id: 'fa_1', name: 'Фирдавс Раҳимов', age: '21', pos: t('posFwd'), exp: t('expPro'), whatsapp: '992900551122' }
@@ -1406,7 +1451,7 @@
         }
 
         /* =====================================================================
-           4. STANDINGS & REAL FIFA CROSS-COMPETITION RANKING
+           4. STANDINGS & DYNAMIC CLUB RATING (STARTS AT 0, CLAMPED AT 0)
            ===================================================================== */
         function parseScorePair(scoreStr) {
             const m = String(scoreStr || '').match(/(\d+)\s*[:\-]\s*(\d+)/);
@@ -1457,57 +1502,91 @@
             );
         }
 
-        function computeFifaRanking() {
+        function computeClubRating() {
             const rankMap = {};
-            state.clubs.forEach(c => {
-                if (!rankMap[c.name]) {
-                    rankMap[c.name] = {
-                        name: c.name,
-                        tid: c.tid,
+            const ensureEntry = (name, tid) => {
+                if (!rankMap[name]) {
+                    rankMap[name] = {
+                        name,
+                        tid: tid || 'higher_league',
                         played: 0,
                         wins: 0,
                         draws: 0,
                         losses: 0,
-                        fifaPts: 1000
+                        rating: 0,
+                        prevRating: 0,
+                        delta: 0
                     };
+                }
+                return rankMap[name];
+            };
+
+            state.clubs.forEach(c => ensureEntry(c.name, c.tid));
+
+            const completedMatches = state.matches.filter(m => m.status === 'FT');
+            completedMatches.forEach((m, idx) => {
+                const pair = parseScorePair(m.score);
+                if (!pair) return;
+                const [hg, ag] = pair;
+                const trn = getTournament(m.tid);
+                const baseWin = trn.kind === 'cup' ? 36 : (trn.kind === 'friendly' ? 18 : 30);
+                const baseDraw = trn.kind === 'cup' ? 12 : (trn.kind === 'friendly' ? 6 : 10);
+                const baseLoss = trn.kind === 'cup' ? 18 : (trn.kind === 'friendly' ? 10 : 15);
+
+                const h = ensureEntry(m.home, m.tid);
+                const a = ensureEntry(m.away, m.tid);
+
+                const isLastMatchForHome = !completedMatches.slice(idx + 1).some(x => x.home === m.home || x.away === m.home);
+                const isLastMatchForAway = !completedMatches.slice(idx + 1).some(x => x.home === m.away || x.away === m.away);
+
+                const hBefore = h.rating;
+                const aBefore = a.rating;
+
+                const diffRating = hBefore - aBefore;
+                const homeAdvantage = Math.max(0.75, Math.min(1.35, 1 - diffRating / 250));
+                const awayAdvantage = Math.max(0.75, Math.min(1.35, 1 + diffRating / 250));
+
+                const goalDiff = Math.abs(hg - ag);
+                const gdMult = goalDiff <= 1 ? 1 : (goalDiff === 2 ? 1.25 : (1.25 + (goalDiff - 2) * 0.2));
+
+                let homeChange = 0;
+                let awayChange = 0;
+
+                if (hg > ag) {
+                    homeChange = Math.max(1, Math.round(baseWin * gdMult * homeAdvantage));
+                    awayChange = -Math.max(1, Math.round(baseLoss * gdMult * homeAdvantage));
+                    h.wins += 1;
+                    a.losses += 1;
+                } else if (hg < ag) {
+                    awayChange = Math.max(1, Math.round(baseWin * gdMult * awayAdvantage));
+                    homeChange = -Math.max(1, Math.round(baseLoss * gdMult * awayAdvantage));
+                    a.wins += 1;
+                    h.losses += 1;
+                } else {
+                    homeChange = Math.max(1, Math.round(baseDraw * awayAdvantage));
+                    awayChange = Math.max(1, Math.round(baseDraw * homeAdvantage));
+                    h.draws += 1;
+                    a.draws += 1;
+                }
+
+                h.rating = Math.max(0, hBefore + homeChange);
+                a.rating = Math.max(0, aBefore + awayChange);
+                h.played += 1;
+                a.played += 1;
+
+                if (isLastMatchForHome) {
+                    h.prevRating = hBefore;
+                    h.delta = h.rating - hBefore;
+                }
+                if (isLastMatchForAway) {
+                    a.prevRating = aBefore;
+                    a.delta = a.rating - aBefore;
                 }
             });
 
-            state.matches
-                .filter(m => m.status === 'FT')
-                .forEach(m => {
-                    const pair = parseScorePair(m.score);
-                    if (!pair) return;
-                    const [hg, ag] = pair;
-                    const trn = getTournament(m.tid);
-                    const winBonus = trn.kind === 'cup' ? 35 : (trn.kind === 'friendly' ? 15 : 30);
-                    const drawBonus = trn.kind === 'cup' ? 15 : (trn.kind === 'friendly' ? 5 : 10);
-
-                    if (!rankMap[m.home]) rankMap[m.home] = { name: m.home, tid: m.tid, played: 0, wins: 0, draws: 0, losses: 0, fifaPts: 1000 };
-                    if (!rankMap[m.away]) rankMap[m.away] = { name: m.away, tid: m.tid, played: 0, wins: 0, draws: 0, losses: 0, fifaPts: 1000 };
-
-                    const h = rankMap[m.home];
-                    const a = rankMap[m.away];
-                    h.played += 1;
-                    a.played += 1;
-
-                    if (hg > ag) {
-                        h.wins += 1;
-                        h.fifaPts += winBonus;
-                        a.losses += 1;
-                    } else if (hg < ag) {
-                        a.wins += 1;
-                        a.fifaPts += winBonus;
-                        h.losses += 1;
-                    } else {
-                        h.draws += 1;
-                        a.draws += 1;
-                        h.fifaPts += drawBonus;
-                        a.fifaPts += drawBonus;
-                    }
-                });
-
-            return Object.values(rankMap).sort((a, b) => (b.fifaPts - a.fifaPts) || (b.wins - a.wins));
+            return Object.values(rankMap).sort((a, b) =>
+                (b.rating - a.rating) || (b.wins - a.wins) || (a.losses - b.losses)
+            );
         }
 
         /* =====================================================================
@@ -1573,12 +1652,17 @@
         }
 
         /* =====================================================================
-           6. NAVIGATION & TOP FILTER BARS
+           6. LANGUAGE & NAVIGATION & TOP FILTER BARS
            ===================================================================== */
-        function toggleLang() {
-            state.lang = state.lang === 'ru' ? 'tj' : 'ru';
+        function setLang(langCode) {
+            if (langCode !== 'ru' && langCode !== 'tj') return;
+            state.lang = langCode;
             saveState();
             render();
+        }
+
+        function toggleLang() {
+            setLang(state.lang === 'ru' ? 'tj' : 'ru');
         }
 
         function goTab(tabName) {
@@ -1630,9 +1714,8 @@
 
             const parts = state.selectedDate.split('-').map(Number);
             const dt = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
-            const ruWeek = ['ВС', 'ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ'];
-            const tjWeek = ['ЯШ', 'ДШ', 'СШ', 'ЧШ', 'ПШ', 'ҶМ', 'ШБ'];
-            const dayName = state.lang === 'tj' ? tjWeek[dt.getDay()] : ruWeek[dt.getDay()];
+            const weekArr = t('weekdayShort');
+            const dayName = Array.isArray(weekArr) ? weekArr[dt.getDay()] : '';
             return `${dayName} · ${short}`;
         }
 
@@ -1645,9 +1728,9 @@
                 strip.style.display = onMatches ? 'flex' : 'none';
                 if (onMatches) {
                     strip.innerHTML = `
-                        <button type="button" class="vz-date-step" onclick="stepDate(-1)">‹</button>
+                        <button type="button" class="vz-date-step" onclick="stepDate(-1)" aria-label="${esc(t('yesterday'))}">‹</button>
                         <button type="button" class="vz-date-center" onclick="state.selectedDate=todayIso();saveState();render();">${esc(getDateBannerLabel())}</button>
-                        <button type="button" class="vz-date-step" onclick="stepDate(1)">›</button>
+                        <button type="button" class="vz-date-step" onclick="stepDate(1)" aria-label="${esc(t('tomorrow'))}">›</button>
                     `;
                 }
             }
@@ -1703,9 +1786,10 @@
             } else {
                 const hg = pair ? String(pair[0]) : '0';
                 const ag = pair ? String(pair[1]) : '0';
+                const statusTagText = m.status === 'FT' ? t('statusFtShort') : (m.time || '14:00');
                 const stateBadge = isOnline
                     ? `<span class="vz-online-pill"><span class="vz-online-dot"></span>${esc(onlineMin)}</span>`
-                    : `<span class="vz-status-tag">${esc(m.status === 'FT' ? 'FT' : (m.time || '14:00'))}</span>`;
+                    : `<span class="vz-status-tag">${esc(statusTagText)}</span>`;
                 const scoreCls = isOnline ? 'vz-score-line is-online' : 'vz-score-line';
 
                 rightBlock = `
@@ -1770,7 +1854,7 @@
                                 ${renderIcon(trn.icon)}
                                 <div style="min-width:0;">
                                     <div class="vz-hub-title">${esc(tournamentTitle(tid))}</div>
-                                    <div class="vz-hub-sub">${esc(t('sub'))}</div>
+                                    <div class="vz-hub-sub">${esc(t('districtTag'))}</div>
                                 </div>
                             </div>
                             ${rightCounter}
@@ -1907,11 +1991,11 @@
                         <div class="vz-t-head">
                             <div>#</div>
                             <div>${esc(t('colTeam'))}</div>
-                            <div style="text-align:center;">И</div>
-                            <div style="text-align:center;">В</div>
-                            <div style="text-align:center;">Н</div>
-                            <div style="text-align:center;">П</div>
-                            <div style="text-align:center;">±</div>
+                            <div style="text-align:center;">${esc(t('colPlayed'))}</div>
+                            <div style="text-align:center;">${esc(t('colWon'))}</div>
+                            <div style="text-align:center;">${esc(t('colDraw'))}</div>
+                            <div style="text-align:center;">${esc(t('colLoss'))}</div>
+                            <div style="text-align:center;">${esc(t('colDiff'))}</div>
                             <div style="text-align:center;">${esc(t('colPts'))}</div>
                         </div>
                         ${rows.length ? rows.map((r, idx) => {
@@ -1980,8 +2064,7 @@
         }
 
         /* =====================================================================
-           9. MORE TAB: ADMIN (DRAWS & MANUAL MATCHES), FIFA RANKING, FANS,
-              STADIUMS (WHATSAPP), TRANSFERS & SETTINGS
+           9. MORE TAB: ADMIN, CLUB RATING (🏅), FANS, STADIUMS, TRANSFERS & SETTINGS
            ===================================================================== */
         function renderMoreTab() {
             if (state.view === 'more_sub' && state.moreSub) {
@@ -1990,7 +2073,7 @@
 
             const menuItems = [
                 { key: 'admin', label: t('moreAdmin'), icon: '⚙️' },
-                { key: 'fifa', label: t('moreFifa'), icon: '🌍' },
+                { key: 'rating', label: t('moreRating'), icon: '🏅' },
                 { key: 'fans', label: t('moreFans'), icon: '📣' },
                 { key: 'stadiums', label: t('moreStadiums'), icon: '🏟️' },
                 { key: 'transfers', label: t('moreTransfers'), icon: '🔄' },
@@ -2020,7 +2103,7 @@
         function renderMoreSubView() {
             const titles = {
                 admin: t('moreAdmin'),
-                fifa: t('moreFifa'),
+                rating: t('moreRating'),
                 fans: t('moreFans'),
                 stadiums: t('moreStadiums'),
                 transfers: t('moreTransfers'),
@@ -2029,7 +2112,7 @@
 
             let inner = '';
             if (state.moreSub === 'admin') inner = renderUnifiedAdminPanel();
-            else if (state.moreSub === 'fifa') inner = renderFifaRankingView();
+            else if (state.moreSub === 'rating') inner = renderClubRatingView();
             else if (state.moreSub === 'fans') inner = renderFansVotingView();
             else if (state.moreSub === 'stadiums') inner = renderStadiumsView();
             else if (state.moreSub === 'transfers') inner = renderTransfersView();
@@ -2043,6 +2126,12 @@
                 </div>
                 ${inner}
             `;
+        }
+
+        function localizedStatusLabel(st) {
+            if (st === 'ONLINE') return t('statusOnlineShort');
+            if (st === 'FT') return t('statusFtShort');
+            return t('statusUpShort');
         }
 
         function renderUnifiedAdminPanel() {
@@ -2074,7 +2163,7 @@
                         ${compClubs.map(c => `
                             <span class="vz-pill" style="display:inline-flex;align-items:center;gap:6px;padding:4px 8px;">
                                 ${esc(c.name)}
-                                <button type="button" style="border:none;background:none;color:#dc2626;font-weight:800;cursor:pointer;" onclick="adminDeleteClub('${c.id}')">×</button>
+                                <button type="button" style="border:none;background:none;color:#dc2626;font-weight:800;cursor:pointer;" onclick="adminDeleteClub('${c.id}')" title="${esc(t('deleteBtnTitle'))}">×</button>
                             </span>
                         `).join('')}
                     </div>
@@ -2116,11 +2205,11 @@
                             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--vz-border);">
                                 <div style="min-width:0;flex:1;">
                                     <div style="font-weight:800;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(m.home)} — ${esc(m.away)}</div>
-                                    <div style="font-size:11px;color:var(--vz-ink-muted);">${esc(formatFullDate(m.date))} · ${esc(m.time || '14:00')} · <strong>${esc(m.score || '0 : 0')}</strong> (${esc(m.status)}${esc(minBadge)})</div>
+                                    <div style="font-size:11px;color:var(--vz-ink-muted);">${esc(formatFullDate(m.date))} · ${esc(m.time || '14:00')} · <strong>${esc(m.score || '0 : 0')}</strong> (${esc(localizedStatusLabel(m.status))}${esc(minBadge)})</div>
                                 </div>
                                 <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-                                    <button type="button" class="vz-btn-soft" style="padding:5px 8px;" onclick="openMatchEditModal('${m.id}')" title="Edit">✏️</button>
-                                    <button type="button" class="vz-btn-soft" style="padding:5px 8px;color:#dc2626;" onclick="adminDeleteMatch('${m.id}')">×</button>
+                                    <button type="button" class="vz-btn-soft" style="padding:5px 8px;" onclick="openMatchEditModal('${m.id}')" title="${esc(t('editBtnTitle'))}">✏️</button>
+                                    <button type="button" class="vz-btn-soft" style="padding:5px 8px;color:#dc2626;" onclick="adminDeleteMatch('${m.id}')" title="${esc(t('deleteBtnTitle'))}">×</button>
                                 </div>
                             </div>
                         `;
@@ -2153,7 +2242,7 @@
                                 ${(selectedCoachClub.roster || []).map((pl, idx) => `
                                     <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--vz-border);font-size:12px;">
                                         <span><strong>#${esc(pl.num || '-')}</strong> ${esc(pl.name)}</span>
-                                        <button type="button" style="border:none;background:none;color:#dc2626;font-weight:800;cursor:pointer;" onclick="coachRemovePlayer('${selectedCoachClub.id}',${idx})">×</button>
+                                        <button type="button" style="border:none;background:none;color:#dc2626;font-weight:800;cursor:pointer;" onclick="coachRemovePlayer('${selectedCoachClub.id}',${idx})" title="${esc(t('deleteBtnTitle'))}">×</button>
                                     </div>
                                 `).join('')}
                             </div>
@@ -2390,7 +2479,7 @@
 
         function toggleModalOnlineClock() {
             window._vzModalClockRunning = !window._vzModalClockRunning;
-            toast(window._vzModalClockRunning ? '▶' : '⏸');
+            toast(window._vzModalClockRunning ? t('timerStartedToast') : t('timerPausedToast'));
         }
 
         function saveMatchEditModal(matchId) {
@@ -2483,23 +2572,34 @@
             toast(t('savedToast'));
         }
 
-        function renderFifaRankingView() {
-            const list = computeFifaRanking();
+        function renderClubRatingView() {
+            const list = computeClubRating();
             return `
                 <div class="vz-sub-card">
-                    <div style="font-weight:800;font-size:14px;">${esc(t('moreFifa'))}</div>
-                    <div style="font-size:11.5px;color:var(--vz-ink-muted);margin-top:3px;">${esc(t('fifaSubtitle'))}</div>
+                    <div style="font-weight:800;font-size:14px;">${esc(t('moreRating'))}</div>
+                    <div style="font-size:11.5px;color:var(--vz-ink-muted);margin-top:3px;">${esc(t('ratingSubtitle'))}</div>
                 </div>
                 <div class="vz-sub-card">
-                    ${list.length ? list.map((item, idx) => `
-                        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--vz-border);font-size:12.5px;">
-                            <div style="min-width:0;flex:1;">
-                                <strong>${idx + 1}.</strong> ${esc(item.name)}
-                                <div style="font-size:10.5px;color:var(--vz-ink-muted);">${esc(tournamentTitle(item.tid))} · ${item.wins}W / ${item.draws}D / ${item.losses}L</div>
+                    ${list.length ? list.map((item, idx) => {
+                        let trendHtml = `<span style="color:var(--vz-ink-muted);font-size:11px;font-weight:800;">— 0</span>`;
+                        if (item.delta > 0) {
+                            trendHtml = `<span style="color:#16a34a;font-size:11px;font-weight:800;">▲ +${item.delta}</span>`;
+                        } else if (item.delta < 0) {
+                            trendHtml = `<span style="color:#dc2626;font-size:11px;font-weight:800;">▼ ${item.delta}</span>`;
+                        }
+                        return `
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--vz-border);font-size:12.5px;">
+                                <div style="min-width:0;flex:1;">
+                                    <strong>${idx + 1}.</strong> ${esc(item.name)}
+                                    <div style="font-size:10.5px;color:var(--vz-ink-muted);">${esc(tournamentTitle(item.tid))} · ${item.wins}${esc(t('winShort'))} / ${item.draws}${esc(t('drawShort'))} / ${item.losses}${esc(t('lossShort'))}</div>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                                    ${trendHtml}
+                                    <strong style="color:var(--vz-accent);">${item.rating} ${esc(t('ratingPtsLbl'))}</strong>
+                                </div>
                             </div>
-                            <strong style="color:var(--vz-accent);">${item.fifaPts} ${esc(t('fifaPtsLbl'))}</strong>
-                        </div>
-                    `).join('') : `<div style="font-size:12px;color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`}
+                        `;
+                    }).join('') : `<div style="font-size:12px;color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`}
                 </div>
             `;
         }
@@ -2511,8 +2611,8 @@
                 ? t('fansCupTitle')
                 : (trn.kind === 'friendly' ? t('fansFriendlyTitle') : t('fansLeagueTitle'));
             const fanSelectLabel = trn.kind === 'cup'
-                ? t('selectCupLbl')
-                : (trn.kind === 'friendly' ? t('selectFriendlyLbl') : t('selectLeagueLbl'));
+                ? t('fansCupSubtitle')
+                : (trn.kind === 'friendly' ? t('fansFriendlySubtitle') : t('fansLeagueSubtitle'));
             const clubs = state.clubs.filter(c => c.tid === tid);
             const votesMap = state.champVotes[tid] || {};
             const pickedId = state.userChampPick[tid];
@@ -2769,12 +2869,22 @@
            ===================================================================== */
         function render() {
             document.documentElement.lang = t('htmlLang');
+            document.title = t('pageTitle');
             document.body.classList.toggle('vz-dark', state.theme === 'dark');
 
+            const brandTitle = document.getElementById('vz-brand-title');
             const brandSub = document.getElementById('vz-brand-sub');
+            const langBtn = document.getElementById('vz-lang-btn');
             const langLbl = document.getElementById('vz-lang-label');
+            const searchBtn = document.getElementById('vz-search-btn');
+            const bottomNav = document.getElementById('vz-bottom-nav');
+
+            if (brandTitle) brandTitle.textContent = t('brandTitle');
             if (brandSub) brandSub.textContent = t('sub');
+            if (langBtn) langBtn.title = t('langBtnTitle');
             if (langLbl) langLbl.textContent = t('switchBtn');
+            if (searchBtn) searchBtn.setAttribute('aria-label', t('searchBtnLabel'));
+            if (bottomNav) bottomNav.setAttribute('aria-label', t('primaryNavAria'));
 
             const lblMap = {
                 matches: 'tabMatches',
