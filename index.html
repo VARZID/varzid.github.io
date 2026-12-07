@@ -41,7 +41,6 @@
             --vz-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
         }
 
-        /* Explicit high-contrast dark surfaces without darkening backdrop-filter */
         body.vz-dark {
             --vz-bg-top: #10241b;
             --vz-bg-mid: #142d22;
@@ -482,6 +481,17 @@
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+        }
+
+        .vz-menu-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 8px;
+            background: var(--vz-surface-muted);
+            border: 1px solid var(--vz-border);
+            color: var(--vz-ink-soft);
+            flex-shrink: 0;
         }
 
         .vz-chevron {
@@ -1320,6 +1330,7 @@
             view: 'tab',
             selectedFilterTid: 'all',
             adminTid: 'first_league',
+            adminSection: null,
             adminDrawTimeMode: 'different_times',
             adminDrawStepMinutes: 90,
             adminDrawCustomSlots: '15:00, 17:30, 20:00',
@@ -1328,7 +1339,7 @@
             adminSeasonCustomDays: 180,
             adminDrawLegs: 1,
             adminDrawClubCount: 6,
-            adminShowMatchesList: false,
+            adminShowMatchesList: true,
             seededFirstLeague: false,
             deletedClubNames: {},
             selectedAdminClubId: '',
@@ -1837,6 +1848,7 @@
             state.tab = tabName;
             state.view = 'tab';
             state.moreSub = null;
+            state.adminSection = null;
             render();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -1860,6 +1872,16 @@
             state.tab = 'more';
             state.view = 'more_sub';
             state.moreSub = subKey;
+            state.adminSection = null;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openAdminSection(secKey) {
+            state.tab = 'more';
+            state.view = 'more_sub';
+            state.moreSub = 'admin';
+            state.adminSection = secKey;
             render();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -2233,7 +2255,7 @@
         }
 
         /* =====================================================================
-           9. MORE TAB: ADMIN (WITH 6-16 CLUBS & 3M-1Y DRAW), RATING, FANS, STADIUMS, TRANSFERS & SETTINGS
+           9. MORE TAB: MENU-DRIVEN ADMIN, RATING, FANS, STADIUMS, TRANSFERS & SETTINGS
            ===================================================================== */
         function renderMoreTab() {
             if (state.view === 'more_sub' && state.moreSub) {
@@ -2279,6 +2301,15 @@
                 settings: t('moreSettings')
             };
 
+            const backAction = state.moreSub === 'admin' && state.adminSection
+                ? `state.adminSection=null;render();`
+                : `goTab('more')`;
+
+            let headerTitle = titles[state.moreSub] || t('moreTitle');
+            if (state.moreSub === 'admin' && state.adminSection) {
+                headerTitle = `${t('moreAdmin')} · ${getAdminSectionTitle(state.adminSection)}`;
+            }
+
             let inner = '';
             if (state.moreSub === 'admin') inner = renderUnifiedAdminPanel();
             else if (state.moreSub === 'rating') inner = renderClubRatingView();
@@ -2289,12 +2320,25 @@
 
             return `
                 <div class="vz-back-row">
-                    <button type="button" class="vz-back-btn" onclick="goTab('more')">← ${esc(t('back'))}</button>
-                    <div class="vz-back-title">${esc(titles[state.moreSub] || t('moreTitle'))}</div>
+                    <button type="button" class="vz-back-btn" onclick="${backAction}">← ${esc(t('back'))}</button>
+                    <div class="vz-back-title">${esc(headerTitle)}</div>
                     <span style="width:12px;"></span>
                 </div>
                 ${inner}
             `;
+        }
+
+        function getAdminSectionTitle(secKey) {
+            const map = {
+                clubs: t('addClub'),
+                draw: t('drawTitle'),
+                new_match: t('manualMatchTitle'),
+                matches_list: t('subMatches'),
+                stats: t('statsTitle'),
+                roster: t('coachRosterTitle'),
+                roles: t('rolesTitle')
+            };
+            return map[secKey] || t('moreAdmin');
         }
 
         function localizedStatusLabel(st) {
@@ -2452,200 +2496,284 @@
             const activeClubCount = compClubs.length >= 2 ? compClubs.length : selectedCount;
             const plan = computeSeasonSchedulePlan(activeClubCount, legs, durationMode, customDays, state.adminDrawDayStep);
 
-            const timeModeRowHtml = isStepMode
-                ? `
-                    <div style="display:grid;grid-template-columns:1.35fr 0.85fr;gap:8px;margin-bottom:8px;">
-                        <div>
-                            <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:4px;">${esc(t('drawTimeModeLbl'))}</div>
-                            <select id="vz-draw-time-mode" class="vz-select" onchange="state.adminDrawTimeMode=this.value;saveState();render();">
-                                <option value="same_time" ${mode === 'same_time' ? 'selected' : ''}>${esc(t('drawSameTime'))}</option>
-                                <option value="different_times" selected>${esc(t('drawDifferentTimes'))}</option>
-                            </select>
-                        </div>
-                        <div>
-                            <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:4px;">${esc(t('drawStepMinLbl'))}</div>
-                            <input id="vz-draw-step-min" type="number" min="1" max="720" class="vz-input" value="${esc(state.adminDrawStepMinutes || 90)}" onchange="state.adminDrawStepMinutes=Math.max(1,Math.min(720,Number(this.value)||90));saveState();">
-                        </div>
-                    </div>
-                `
-                : `
-                    <div style="margin-bottom:8px;">
-                        <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:4px;">${esc(t('drawTimeModeLbl'))}</div>
-                        <select id="vz-draw-time-mode" class="vz-select" onchange="state.adminDrawTimeMode=this.value;saveState();render();">
-                            <option value="same_time" selected>${esc(t('drawSameTime'))}</option>
-                            <option value="different_times">${esc(t('drawDifferentTimes'))}</option>
-                        </select>
-                    </div>
-                `;
-
-            const presetButtonsHtml = [6, 8, 10, 12, 14, 16].map(num => `
-                <button type="button" class="${selectedCount === num ? 'vz-btn-green' : 'vz-btn-soft'}" style="padding:5px 8px;font-size:11px;" onclick="applyClubCountPreset('${tid}', ${num})">${num}</button>
-            `).join('');
-
-            return `
+            const leagueSelectorCard = `
                 <div class="vz-sub-card">
                     <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(compSelectorLabel)}</div>
-                    <select id="vz-admin-comp-select" class="vz-select" onchange="state.adminTid=this.value;state.adminShowMatchesList=false;saveState();render();">
+                    <select id="vz-admin-comp-select" class="vz-select" onchange="state.adminTid=this.value;saveState();render();">
                         ${TOURNAMENTS.map(x => `<option value="${x.id}" ${x.id === tid ? 'selected' : ''}>${esc(tournamentTitle(x.id))}</option>`).join('')}
                     </select>
                 </div>
+            `;
 
-                <div class="vz-sub-card">
-                    <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('addClub'))} (${esc(tournamentTitle(tid))})</div>
-                    <div style="display:grid;gap:8px;">
-                        <input id="vz-club-name" class="vz-input" placeholder="${esc(t('clubNamePh'))}">
-                        <input id="vz-club-wa" class="vz-input" placeholder="${esc(t('clubWhatsappPh'))}">
-                        <button type="button" class="vz-btn-green" onclick="adminAddClub()">${esc(t('addClub'))}</button>
-                    </div>
-                </div>
+            if (!state.adminSection) {
+                const adminMenuList = [
+                    { key: 'clubs', icon: '🛡️', label: t('addClub'), badge: String(compClubs.length) },
+                    { key: 'draw', icon: '🎲', label: t('drawTitle'), badge: `${plan.totalMatches} ${t('matchesWord')}` },
+                    { key: 'new_match', icon: '➕', label: t('manualMatchTitle'), badge: '' },
+                    { key: 'matches_list', icon: '⚽', label: t('subMatches'), badge: String(compMatches.length) },
+                    { key: 'stats', icon: '🎯', label: t('statsTitle'), badge: String(state.playerStats.filter(p => p.tid === tid).length) },
+                    { key: 'roster', icon: '📋', label: t('coachRosterTitle'), badge: String(state.clubs.length) },
+                    { key: 'roles', icon: '👔', label: t('rolesTitle'), badge: assignedAdmin ? '✓' : '' }
+                ];
 
-                <div class="vz-sub-card">
-                    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;">
-                        <span style="font-weight:800;font-size:13px;">${esc(t('drawTitle'))} · ${esc(tournamentTitle(tid))}</span>
-                        <span style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);">${plan.totalRounds} ${esc(t('roundsWord'))} · ${plan.totalMatches} ${esc(t('matchesWord'))}</span>
-                    </div>
-
-                    <div style="padding:8px;border-radius:12px;background:var(--vz-surface-muted);border:1px solid var(--vz-border);margin-bottom:8px;">
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
-                            <span style="font-size:11px;font-weight:700;color:var(--vz-ink-soft);">${esc(t('clubCountPresetLbl'))}</span>
-                            <span class="vz-pill">${compClubs.length} / ${selectedCount}</span>
-                        </div>
-                        <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-bottom:6px;">
-                            ${presetButtonsHtml}
-                        </div>
-                        <div style="display:grid;grid-template-columns:76px 1fr;gap:6px;">
-                            <select id="vz-draw-club-count" class="vz-select" style="padding:6px 8px;" onchange="state.adminDrawClubCount=Number(this.value);saveState();">
-                                ${Array.from({ length: 11 }, (_, i) => i + 6).map(n => `<option value="${n}" ${selectedCount === n ? 'selected' : ''}>${n}</option>`).join('')}
-                            </select>
-                            <button type="button" class="vz-btn-soft" style="padding:6px 8px;font-size:11px;" onclick="applyClubCountPreset('${tid}', Number((document.getElementById('vz-draw-club-count')||{}).value)||${selectedCount})">${esc(t('applyClubCountBtn'))}</button>
-                        </div>
-                    </div>
-
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
-                        <div>
-                            <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:3px;">${esc(t('drawSeasonLengthLbl'))}</div>
-                            <select id="vz-draw-season-mode" class="vz-select" style="padding:7px 8px;font-size:11.5px;" onchange="state.adminSeasonDurationMode=this.value;saveState();render();">
-                                <option value="3m" ${durationMode === '3m' ? 'selected' : ''}>${esc(t('season3mLbl'))}</option>
-                                <option value="6m" ${durationMode === '6m' ? 'selected' : ''}>${esc(t('season6mLbl'))}</option>
-                                <option value="9m" ${durationMode === '9m' ? 'selected' : ''}>${esc(t('season9mLbl'))}</option>
-                                <option value="12m" ${durationMode === '12m' ? 'selected' : ''}>${esc(t('season12mLbl'))}</option>
-                                <option value="custom_days" ${durationMode === 'custom_days' ? 'selected' : ''}>${esc(t('seasonCustomDaysLbl'))}</option>
-                                <option value="manual" ${durationMode === 'manual' ? 'selected' : ''}>${esc(t('seasonManualStepLbl'))}</option>
-                            </select>
+                return `
+                    ${leagueSelectorCard}
+                    <section class="vz-hub-card">
+                        <div class="vz-hub-header">
+                            <span class="vz-hub-title">${esc(t('moreAdmin'))} · ${esc(tournamentTitle(tid))}</span>
                         </div>
                         <div>
-                            <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:3px;">${esc(t('roundRobinModeLbl'))}</div>
-                            <select id="vz-draw-legs" class="vz-select" style="padding:7px 8px;font-size:11.5px;" onchange="state.adminDrawLegs=Number(this.value);saveState();render();">
-                                <option value="1" ${legs === 1 ? 'selected' : ''}>${esc(t('singleRoundRobinLbl'))}</option>
-                                <option value="2" ${legs === 2 ? 'selected' : ''}>${esc(t('doubleRoundRobinLbl'))}</option>
-                            </select>
+                            ${adminMenuList.map(item => `
+                                <button type="button" class="vz-menu-row" onclick="openAdminSection('${item.key}')">
+                                    <span class="vz-menu-left">
+                                        <span style="font-size:17px;">${item.icon}</span>
+                                        <span class="vz-menu-label">${esc(item.label)}</span>
+                                    </span>
+                                    <span style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                                        ${item.badge ? `<span class="vz-menu-badge">${esc(item.badge)}</span>` : ''}
+                                        <span class="vz-chevron">›</span>
+                                    </span>
+                                </button>
+                            `).join('')}
                         </div>
-                    </div>
+                    </section>
+                `;
+            }
 
-                    ${durationMode === 'custom_days' ? `
-                        <div style="margin-bottom:8px;">
-                            <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:3px;">${esc(t('seasonCustomDaysLbl'))}</div>
-                            <input id="vz-draw-custom-days" type="number" min="7" max="365" class="vz-input" style="padding:7px 8px;" value="${esc(customDays)}" placeholder="${esc(t('seasonCustomDaysPh'))}" onchange="state.adminSeasonCustomDays=Math.max(7,Math.min(365,Number(this.value)||180));saveState();render();">
+            if (state.adminSection === 'clubs') {
+                return `
+                    ${leagueSelectorCard}
+                    <div class="vz-sub-card">
+                        <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('addClub'))} (${esc(tournamentTitle(tid))})</div>
+                        <div style="display:grid;gap:8px;">
+                            <input id="vz-club-name" class="vz-input" placeholder="${esc(t('clubNamePh'))}">
+                            <input id="vz-club-wa" class="vz-input" placeholder="${esc(t('clubWhatsappPh'))}">
+                            <button type="button" class="vz-btn-green" onclick="adminAddClub()">${esc(t('addClub'))}</button>
                         </div>
-                    ` : ''}
-
-                    ${durationMode === 'manual' ? `
-                        <div style="margin-bottom:8px;">
-                            <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:3px;">${esc(t('drawDayStepLbl'))}</div>
-                            <select id="vz-draw-day-step" class="vz-select" style="padding:7px 8px;font-size:11.5px;" onchange="state.adminDrawDayStep=Number(this.value);saveState();render();">
-                                <option value="1" ${Number(state.adminDrawDayStep) === 1 ? 'selected' : ''}>${esc(t('drawNextDayLbl'))}</option>
-                                <option value="0" ${Number(state.adminDrawDayStep) === 0 ? 'selected' : ''}>${esc(t('drawSameDayLbl'))}</option>
-                                <option value="7" ${Number(state.adminDrawDayStep) === 7 ? 'selected' : ''}>${esc(t('drawWeeklyLbl'))}</option>
-                            </select>
-                        </div>
-                    ` : ''}
-
-                    <div style="display:grid;grid-template-columns:1fr 86px;gap:6px;margin-bottom:8px;">
-                        <input id="vz-draw-date" type="date" class="vz-input" style="padding:7px 8px;font-size:11.5px;" value="${esc(tomorrowIso)}">
-                        <input id="vz-draw-time" class="vz-input" style="padding:7px 8px;font-size:11.5px;" value="14:00" placeholder="${esc(t('timePh'))}">
-                    </div>
-                    ${timeModeRowHtml}
-
-                    <button type="button" class="vz-btn-green" style="width:100%;" onclick="adminRunDraw()">
-                        ${esc(trn.kind === 'cup' ? t('drawCupBtn') : t('drawLeagueBtn'))}
-                    </button>
-                </div>
-
-                <div class="vz-sub-card">
-                    <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('manualMatchTitle'))}</div>
-                    <div style="display:grid;gap:8px;">
-                        <input id="vz-m-home" class="vz-input" list="vz-club-datalist" placeholder="${esc(t('homePh'))}">
-                        <input id="vz-m-away" class="vz-input" list="vz-club-datalist" placeholder="${esc(t('awayPh'))}">
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                            <input id="vz-m-date" type="date" class="vz-input" value="${esc(tomorrowIso)}">
-                            <input id="vz-m-time" class="vz-input" value="15:00" placeholder="${esc(t('timePh'))}">
-                        </div>
-                        <button type="button" class="vz-btn-green" onclick="adminAddManualMatch()">${esc(t('addMatchBtn'))}</button>
-                    </div>
-                    <datalist id="vz-club-datalist">
-                        ${state.clubs.map(c => `<option value="${esc(c.name)}"></option>`).join('')}
-                    </datalist>
-                </div>
-
-                <div class="vz-sub-card">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                        <div style="font-weight:800;font-size:13px;">${esc(t('subMatches'))} (${compMatches.length})</div>
-                        <button type="button" class="vz-btn-soft" style="padding:5px 10px;font-size:11.5px;" onclick="state.adminShowMatchesList=!state.adminShowMatchesList;render();">
-                            ${esc(state.adminShowMatchesList ? t('hideLeagueMatchesBtn') : t('showLeagueMatchesBtn'))}
-                        </button>
-                    </div>
-                    ${state.adminShowMatchesList ? (compMatches.length ? `<div style="margin-top:8px;">` + compMatches.map(m => {
-                        const isOnline = m.status === 'ONLINE';
-                        const minBadge = isOnline ? ` · ${getOnlineMinuteDisplay(m)}` : '';
-                        return `
-                            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--vz-border);">
-                                <div style="min-width:0;flex:1;">
-                                    <div style="font-weight:800;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(m.home)} — ${esc(m.away)}</div>
-                                    <div style="font-size:11px;color:var(--vz-ink-muted);">${esc(formatFullDate(m.date))} · ${esc(m.time || '14:00')} · <strong>${esc(m.score || '0 : 0')}</strong> (${esc(localizedStatusLabel(m.status))}${esc(minBadge)})</div>
-                                </div>
-                                <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-                                    <button type="button" class="vz-btn-soft" style="padding:5px 8px;" onclick="openMatchEditModal('${m.id}')" title="${esc(t('editBtnTitle'))}">✏️</button>
-                                    <button type="button" class="vz-btn-soft" style="padding:5px 8px;color:#dc2626;" onclick="adminDeleteMatch('${m.id}')" title="${esc(t('deleteBtnTitle'))}">×</button>
-                                </div>
-                            </div>
-                        `;
-                    }).join('') + `</div>` : `<div style="margin-top:8px;font-size:12px;color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`) : ''}
-                </div>
-
-                <div class="vz-sub-card">
-                    <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('statsTitle'))}</div>
-                    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;margin-bottom:8px;">
-                        <input id="vz-stat-name" class="vz-input" placeholder="${esc(t('playerNamePh'))}">
-                        <input id="vz-stat-goals" type="number" min="0" class="vz-input" placeholder="${esc(t('goalsPh'))}">
-                        <input id="vz-stat-assists" type="number" min="0" class="vz-input" placeholder="${esc(t('assistsPh'))}">
-                    </div>
-                    <button type="button" class="vz-btn-green" style="width:100%;" onclick="adminAddPlayerStat()">${esc(t('addStatBtn'))}</button>
-                </div>
-
-                <div class="vz-sub-card">
-                    <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('coachRosterTitle'))}</div>
-                    ${state.clubs.length ? `
-                        <select class="vz-select" style="margin-bottom:8px;" onchange="state.selectedCoachClubId=this.value;render();">
-                            ${state.clubs.map(c => `<option value="${c.id}" ${selectedCoachClub && selectedCoachClub.id === c.id ? 'selected' : ''}>${esc(c.name)} (${esc(tournamentTitle(c.tid))})</option>`).join('')}
-                        </select>
-                        ${selectedCoachClub ? `
-                            <div style="display:grid;grid-template-columns:60px 1fr auto;gap:6px;margin-bottom:8px;">
-                                <input id="vz-roster-num" class="vz-input" placeholder="${esc(t('playerNumPh'))}">
-                                <input id="vz-roster-name" class="vz-input" placeholder="${esc(t('playerNamePh'))}">
-                                <button type="button" class="vz-btn-green" onclick="coachAddPlayer('${selectedCoachClub.id}')">${esc(t('addRosterBtn'))}</button>
-                            </div>
-                            <div>
-                                ${(selectedCoachClub.roster || []).map((pl, idx) => `
-                                    <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--vz-border);font-size:12px;">
-                                        <span><strong>#${esc(pl.num || '-')}</strong> ${esc(pl.name)}</span>
-                                        <button type="button" style="border:none;background:none;color:#dc2626;font-weight:800;cursor:pointer;" onclick="coachRemovePlayer('${selectedCoachClub.id}',${idx})" title="${esc(t('deleteBtnTitle'))}">×</button>
+                        ${compClubs.length ? `
+                            <div style="margin-top:10px;border-top:1px solid var(--vz-border);padding-top:8px;">
+                                ${compClubs.map(c => `
+                                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--vz-border);font-size:12.5px;">
+                                        <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(c.name)}</span>
+                                        <button type="button" class="vz-btn-soft" style="padding:4px 8px;color:#dc2626;" onclick="adminDeleteClub('${c.id}')" title="${esc(t('deleteBtnTitle'))}">×</button>
                                     </div>
                                 `).join('')}
                             </div>
                         ` : ''}
-                    ` : `<div style="font-size:12px;color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`}
-                </div>
+                    </div>
+                `;
+            }
 
+            if (state.adminSection === 'draw') {
+                const timeModeRowHtml = isStepMode
+                    ? `
+                        <div style="display:grid;grid-template-columns:1.35fr 0.85fr;gap:8px;margin-bottom:8px;">
+                            <div>
+                                <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:4px;">${esc(t('drawTimeModeLbl'))}</div>
+                                <select id="vz-draw-time-mode" class="vz-select" onchange="state.adminDrawTimeMode=this.value;saveState();render();">
+                                    <option value="same_time" ${mode === 'same_time' ? 'selected' : ''}>${esc(t('drawSameTime'))}</option>
+                                    <option value="different_times" selected>${esc(t('drawDifferentTimes'))}</option>
+                                </select>
+                            </div>
+                            <div>
+                                <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:4px;">${esc(t('drawStepMinLbl'))}</div>
+                                <input id="vz-draw-step-min" type="number" min="1" max="720" class="vz-input" value="${esc(state.adminDrawStepMinutes || 90)}" onchange="state.adminDrawStepMinutes=Math.max(1,Math.min(720,Number(this.value)||90));saveState();">
+                            </div>
+                        </div>
+                    `
+                    : `
+                        <div style="margin-bottom:8px;">
+                            <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:4px;">${esc(t('drawTimeModeLbl'))}</div>
+                            <select id="vz-draw-time-mode" class="vz-select" onchange="state.adminDrawTimeMode=this.value;saveState();render();">
+                                <option value="same_time" selected>${esc(t('drawSameTime'))}</option>
+                                <option value="different_times">${esc(t('drawDifferentTimes'))}</option>
+                            </select>
+                        </div>
+                    `;
+
+                const presetButtonsHtml = [6, 8, 10, 12, 14, 16].map(num => `
+                    <button type="button" class="${selectedCount === num ? 'vz-btn-green' : 'vz-btn-soft'}" style="padding:5px 8px;font-size:11px;" onclick="applyClubCountPreset('${tid}', ${num})">${num}</button>
+                `).join('');
+
+                return `
+                    ${leagueSelectorCard}
+                    <div class="vz-sub-card">
+                        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;">
+                            <span style="font-weight:800;font-size:13px;">${esc(t('drawTitle'))} · ${esc(tournamentTitle(tid))}</span>
+                            <span style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);">${plan.totalRounds} ${esc(t('roundsWord'))} · ${plan.totalMatches} ${esc(t('matchesWord'))}</span>
+                        </div>
+
+                        <div style="padding:8px;border-radius:12px;background:var(--vz-surface-muted);border:1px solid var(--vz-border);margin-bottom:8px;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+                                <span style="font-size:11px;font-weight:700;color:var(--vz-ink-soft);">${esc(t('clubCountPresetLbl'))}</span>
+                                <span class="vz-pill">${compClubs.length} / ${selectedCount}</span>
+                            </div>
+                            <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-bottom:6px;">
+                                ${presetButtonsHtml}
+                            </div>
+                            <div style="display:grid;grid-template-columns:76px 1fr;gap:6px;">
+                                <select id="vz-draw-club-count" class="vz-select" style="padding:6px 8px;" onchange="state.adminDrawClubCount=Number(this.value);saveState();">
+                                    ${Array.from({ length: 11 }, (_, i) => i + 6).map(n => `<option value="${n}" ${selectedCount === n ? 'selected' : ''}>${n}</option>`).join('')}
+                                </select>
+                                <button type="button" class="vz-btn-soft" style="padding:6px 8px;font-size:11px;" onclick="applyClubCountPreset('${tid}', Number((document.getElementById('vz-draw-club-count')||{}).value)||${selectedCount})">${esc(t('applyClubCountBtn'))}</button>
+                            </div>
+                        </div>
+
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+                            <div>
+                                <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:3px;">${esc(t('drawSeasonLengthLbl'))}</div>
+                                <select id="vz-draw-season-mode" class="vz-select" style="padding:7px 8px;font-size:11.5px;" onchange="state.adminSeasonDurationMode=this.value;saveState();render();">
+                                    <option value="3m" ${durationMode === '3m' ? 'selected' : ''}>${esc(t('season3mLbl'))}</option>
+                                    <option value="6m" ${durationMode === '6m' ? 'selected' : ''}>${esc(t('season6mLbl'))}</option>
+                                    <option value="9m" ${durationMode === '9m' ? 'selected' : ''}>${esc(t('season9mLbl'))}</option>
+                                    <option value="12m" ${durationMode === '12m' ? 'selected' : ''}>${esc(t('season12mLbl'))}</option>
+                                    <option value="custom_days" ${durationMode === 'custom_days' ? 'selected' : ''}>${esc(t('seasonCustomDaysLbl'))}</option>
+                                    <option value="manual" ${durationMode === 'manual' ? 'selected' : ''}>${esc(t('seasonManualStepLbl'))}</option>
+                                </select>
+                            </div>
+                            <div>
+                                <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:3px;">${esc(t('roundRobinModeLbl'))}</div>
+                                <select id="vz-draw-legs" class="vz-select" style="padding:7px 8px;font-size:11.5px;" onchange="state.adminDrawLegs=Number(this.value);saveState();render();">
+                                    <option value="1" ${legs === 1 ? 'selected' : ''}>${esc(t('singleRoundRobinLbl'))}</option>
+                                    <option value="2" ${legs === 2 ? 'selected' : ''}>${esc(t('doubleRoundRobinLbl'))}</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        ${durationMode === 'custom_days' ? `
+                            <div style="margin-bottom:8px;">
+                                <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:3px;">${esc(t('seasonCustomDaysLbl'))}</div>
+                                <input id="vz-draw-custom-days" type="number" min="7" max="365" class="vz-input" style="padding:7px 8px;" value="${esc(customDays)}" placeholder="${esc(t('seasonCustomDaysPh'))}" onchange="state.adminSeasonCustomDays=Math.max(7,Math.min(365,Number(this.value)||180));saveState();render();">
+                            </div>
+                        ` : ''}
+
+                        ${durationMode === 'manual' ? `
+                            <div style="margin-bottom:8px;">
+                                <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:3px;">${esc(t('drawDayStepLbl'))}</div>
+                                <select id="vz-draw-day-step" class="vz-select" style="padding:7px 8px;font-size:11.5px;" onchange="state.adminDrawDayStep=Number(this.value);saveState();render();">
+                                    <option value="1" ${Number(state.adminDrawDayStep) === 1 ? 'selected' : ''}>${esc(t('drawNextDayLbl'))}</option>
+                                    <option value="0" ${Number(state.adminDrawDayStep) === 0 ? 'selected' : ''}>${esc(t('drawSameDayLbl'))}</option>
+                                    <option value="7" ${Number(state.adminDrawDayStep) === 7 ? 'selected' : ''}>${esc(t('drawWeeklyLbl'))}</option>
+                                </select>
+                            </div>
+                        ` : ''}
+
+                        <div style="display:grid;grid-template-columns:1fr 86px;gap:6px;margin-bottom:8px;">
+                            <input id="vz-draw-date" type="date" class="vz-input" style="padding:7px 8px;font-size:11.5px;" value="${esc(tomorrowIso)}">
+                            <input id="vz-draw-time" class="vz-input" style="padding:7px 8px;font-size:11.5px;" value="14:00" placeholder="${esc(t('timePh'))}">
+                        </div>
+                        ${timeModeRowHtml}
+
+                        <button type="button" class="vz-btn-green" style="width:100%;" onclick="adminRunDraw()">
+                            ${esc(trn.kind === 'cup' ? t('drawCupBtn') : t('drawLeagueBtn'))}
+                        </button>
+                    </div>
+                `;
+            }
+
+            if (state.adminSection === 'new_match') {
+                return `
+                    ${leagueSelectorCard}
+                    <div class="vz-sub-card">
+                        <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('manualMatchTitle'))}</div>
+                        <div style="display:grid;gap:8px;">
+                            <input id="vz-m-home" class="vz-input" list="vz-club-datalist" placeholder="${esc(t('homePh'))}">
+                            <input id="vz-m-away" class="vz-input" list="vz-club-datalist" placeholder="${esc(t('awayPh'))}">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                                <input id="vz-m-date" type="date" class="vz-input" value="${esc(tomorrowIso)}">
+                                <input id="vz-m-time" class="vz-input" value="15:00" placeholder="${esc(t('timePh'))}">
+                            </div>
+                            <button type="button" class="vz-btn-green" onclick="adminAddManualMatch()">${esc(t('addMatchBtn'))}</button>
+                        </div>
+                        <datalist id="vz-club-datalist">
+                            ${state.clubs.map(c => `<option value="${esc(c.name)}"></option>`).join('')}
+                        </datalist>
+                    </div>
+                `;
+            }
+
+            if (state.adminSection === 'matches_list') {
+                return `
+                    ${leagueSelectorCard}
+                    <div class="vz-sub-card">
+                        <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('subMatches'))} (${compMatches.length})</div>
+                        ${compMatches.length ? compMatches.map(m => {
+                            const isOnline = m.status === 'ONLINE';
+                            const minBadge = isOnline ? ` · ${getOnlineMinuteDisplay(m)}` : '';
+                            return `
+                                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--vz-border);">
+                                    <div style="min-width:0;flex:1;">
+                                        <div style="font-weight:800;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(m.home)} — ${esc(m.away)}</div>
+                                        <div style="font-size:11px;color:var(--vz-ink-muted);">${esc(formatFullDate(m.date))} · ${esc(m.time || '14:00')} · <strong>${esc(m.score || '0 : 0')}</strong> (${esc(localizedStatusLabel(m.status))}${esc(minBadge)})</div>
+                                    </div>
+                                    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                                        <button type="button" class="vz-btn-soft" style="padding:5px 8px;" onclick="openMatchEditModal('${m.id}')" title="${esc(t('editBtnTitle'))}">✏️</button>
+                                        <button type="button" class="vz-btn-soft" style="padding:5px 8px;color:#dc2626;" onclick="adminDeleteMatch('${m.id}')" title="${esc(t('deleteBtnTitle'))}">×</button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('') : `<div style="font-size:12px;color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`}
+                    </div>
+                `;
+            }
+
+            if (state.adminSection === 'stats') {
+                const list = state.playerStats.filter(p => p.tid === tid);
+                return `
+                    ${leagueSelectorCard}
+                    <div class="vz-sub-card">
+                        <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('statsTitle'))}</div>
+                        <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;margin-bottom:8px;">
+                            <input id="vz-stat-name" class="vz-input" placeholder="${esc(t('playerNamePh'))}">
+                            <input id="vz-stat-goals" type="number" min="0" class="vz-input" placeholder="${esc(t('goalsPh'))}">
+                            <input id="vz-stat-assists" type="number" min="0" class="vz-input" placeholder="${esc(t('assistsPh'))}">
+                        </div>
+                        <button type="button" class="vz-btn-green" style="width:100%;" onclick="adminAddPlayerStat()">${esc(t('addStatBtn'))}</button>
+                        ${list.length ? `
+                            <div style="margin-top:10px;border-top:1px solid var(--vz-border);padding-top:6px;">
+                                ${list.map(p => `
+                                    <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--vz-border);font-size:12px;">
+                                        <span style="font-weight:700;">${esc(p.name)}</span>
+                                        <span style="color:var(--vz-accent);font-weight:800;">${Number(p.goals || 0)} ${esc(t('goalsPh'))} · ${Number(p.assists || 0)} ${esc(t('assistsPh'))}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            if (state.adminSection === 'roster') {
+                return `
+                    ${leagueSelectorCard}
+                    <div class="vz-sub-card">
+                        <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('coachRosterTitle'))}</div>
+                        ${state.clubs.length ? `
+                            <select class="vz-select" style="margin-bottom:8px;" onchange="state.selectedCoachClubId=this.value;render();">
+                                ${state.clubs.map(c => `<option value="${c.id}" ${selectedCoachClub && selectedCoachClub.id === c.id ? 'selected' : ''}>${esc(c.name)} (${esc(tournamentTitle(c.tid))})</option>`).join('')}
+                            </select>
+                            ${selectedCoachClub ? `
+                                <div style="display:grid;grid-template-columns:60px 1fr auto;gap:6px;margin-bottom:8px;">
+                                    <input id="vz-roster-num" class="vz-input" placeholder="${esc(t('playerNumPh'))}">
+                                    <input id="vz-roster-name" class="vz-input" placeholder="${esc(t('playerNamePh'))}">
+                                    <button type="button" class="vz-btn-green" onclick="coachAddPlayer('${selectedCoachClub.id}')">${esc(t('addRosterBtn'))}</button>
+                                </div>
+                                <div>
+                                    ${(selectedCoachClub.roster || []).map((pl, idx) => `
+                                        <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--vz-border);font-size:12px;">
+                                            <span><strong>#${esc(pl.num || '-')}</strong> ${esc(pl.name)}</span>
+                                            <button type="button" style="border:none;background:none;color:#dc2626;font-weight:800;cursor:pointer;" onclick="coachRemovePlayer('${selectedCoachClub.id}',${idx})" title="${esc(t('deleteBtnTitle'))}">×</button>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                        ` : `<div style="font-size:12px;color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`}
+                    </div>
+                `;
+            }
+
+            return `
+                ${leagueSelectorCard}
                 <div class="vz-sub-card">
                     <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('rolesTitle'))}</div>
                     ${adminClubPool.length ? `
@@ -2671,6 +2799,7 @@
                 </div>
             `;
         }
+
         function onSelectAdminClub(clubId) {
             state.selectedAdminClubId = clubId;
             const club = state.clubs.find(c => c.id === clubId);
@@ -2690,6 +2819,35 @@
             }
             saveState();
             render();
+        }
+
+        function adminAddClub() {
+            const nameEl = document.getElementById('vz-club-name');
+            const waEl = document.getElementById('vz-club-wa');
+            const name = ((nameEl && nameEl.value) || '').trim();
+            const whatsapp = ((waEl && waEl.value) || '').trim();
+            if (!name) return;
+            const tid = state.adminTid || 'first_league';
+            clearClubDeletedMark(tid, name);
+            const existing = state.clubs.find(c => c.tid === tid && c.name.toLowerCase() === name.toLowerCase());
+            if (existing) {
+                if (whatsapp) existing.whatsapp = whatsapp;
+                state.selectedAdminClubId = existing.id;
+            } else {
+                const newClub = {
+                    id: 'club_' + tid + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    name,
+                    tid,
+                    whatsapp,
+                    roster: []
+                };
+                state.clubs.push(newClub);
+                state.selectedAdminClubId = newClub.id;
+            }
+            if (tid === 'first_league') state.seededFirstLeague = true;
+            saveState();
+            render();
+            toast(t('savedToast'));
         }
 
         function adminAssignLeagueAdmin() {
@@ -3040,17 +3198,6 @@
             const club = state.clubs.find(c => c.id === clubId);
             if (!club || !Array.isArray(club.roster)) return;
             club.roster.splice(idx, 1);
-            saveState();
-            render();
-            toast(t('savedToast'));
-        }
-
-        function adminAssignLeagueAdmin() {
-            const name = ((document.getElementById('vz-admin-name') || {}).value || '').trim();
-            const pin = ((document.getElementById('vz-admin-pin') || {}).value || '').trim();
-            if (!name) return;
-            const tid = state.adminTid || 'first_league';
-            state.admins[tid] = { name, pin };
             saveState();
             render();
             toast(t('savedToast'));
