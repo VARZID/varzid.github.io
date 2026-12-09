@@ -4,15 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Varzid — футбол фархор</title>
+    <title>Varzid — футбол пархар · любительский</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        /* =====================================================================
-           1. THEME TOKENS & TOUCH-FRIENDLY MOBILE DESIGN SYSTEM
-           ===================================================================== */
+        /* Базовые стили, цветовые токены светлой/тёмной темы и мобильная сетка */
         *, *::before, *::after {
             box-sizing: border-box;
         }
@@ -33,7 +31,6 @@
             --vz-surface-strong: #ffffff;
             --vz-surface-muted: #f4f7f5;
             --vz-border: rgba(15, 23, 42, 0.11);
-            --vz-glass-edge: rgba(15, 23, 42, 0.08);
             --vz-ink: #0f172a;
             --vz-ink-soft: #334155;
             --vz-ink-muted: #64748b;
@@ -52,7 +49,6 @@
             --vz-surface-strong: #224234;
             --vz-surface-muted: #294e3e;
             --vz-border: rgba(226, 232, 240, 0.18);
-            --vz-glass-edge: rgba(74, 222, 128, 0.28);
             --vz-ink: #f8fafc;
             --vz-ink-soft: #e2e8f0;
             --vz-ink-muted: #cbd5e1;
@@ -75,12 +71,10 @@
             min-height: 100vh;
             margin: 0 auto;
             position: relative;
-            padding-bottom: 112px;
+            padding-bottom: 184px;
         }
 
-        /* =====================================================================
-           2. HEADER, SINGLE RU/TJ TOGGLE, DATE STRIP & LEAGUE PILLS
-           ===================================================================== */
+        /* Шапка, лента дат и полоса групп */
         .vz-header {
             position: sticky;
             top: 0;
@@ -115,7 +109,7 @@
         .vz-brand-sub {
             font-size: 12.5px;
             font-weight: 600;
-            line-height: 1.25;
+            line-height: 1.3;
             color: var(--vz-ink-soft);
             margin-top: 2px;
         }
@@ -143,7 +137,7 @@
             font-weight: 800;
             cursor: pointer;
             box-shadow: var(--vz-shadow);
-            transition: transform 0.12s ease, background 0.15s ease;
+            transition: transform 0.12s ease;
         }
 
         .vz-icon-btn:active {
@@ -228,9 +222,7 @@
             border-color: transparent;
         }
 
-        /* =====================================================================
-           3. SPORTS HUB CARDS, MATCH ROWS, STANDINGS & CONTROLS
-           ===================================================================== */
+        /* Карточки групп, строки матчей, таблицы и кнопки */
         .vz-hub-card {
             margin: 0 12px 12px;
             border-radius: 18px;
@@ -255,15 +247,16 @@
             align-items: center;
             gap: 9px;
             min-width: 0;
+            flex: 1;
         }
 
         .vz-hub-title {
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 800;
             color: var(--vz-ink);
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            line-height: 1.3;
+            white-space: normal;
+            word-break: break-word;
         }
 
         .vz-hub-sub {
@@ -285,6 +278,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
         }
 
         .vz-hub-live-badge-count {
@@ -299,6 +293,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
         }
 
         .vz-match-row {
@@ -361,7 +356,7 @@
             align-items: flex-end;
             justify-content: center;
             min-width: 44px;
-            gap: 2px;
+            gap: 3px;
         }
 
         .vz-scores-col {
@@ -485,9 +480,9 @@
             font-size: 13.5px;
             font-weight: 700;
             color: var(--vz-ink);
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            line-height: 1.3;
+            white-space: normal;
+            word-break: break-word;
         }
 
         .vz-menu-badge {
@@ -542,14 +537,16 @@
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .vz-back-title {
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 800;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            line-height: 1.25;
+            white-space: normal;
+            word-break: break-word;
+            flex: 1;
         }
 
         .vz-subtabs {
@@ -691,13 +688,11 @@
             color: var(--vz-accent);
         }
 
-        /* =====================================================================
-           4. BOTTOM 5-TAB FLOATING NAVIGATION
-           ===================================================================== */
+        /* Нижняя панель навигации */
         .vz-bottom-nav-wrap {
             position: fixed;
             left: 50%;
-            bottom: 10px;
+            bottom: 28px;
             transform: translateX(-50%);
             width: calc(100% - 16px);
             max-width: 464px;
@@ -709,7 +704,7 @@
             grid-template-columns: repeat(5, minmax(0, 1fr));
             align-items: center;
             gap: 2px;
-            padding: 4px;
+            padding: 5px 4px;
             border-radius: 22px;
             background: var(--vz-surface-strong);
             border: 1px solid var(--vz-border);
@@ -720,15 +715,15 @@
             background: transparent;
             border: none;
             border-radius: 16px;
-            padding: 7px 2px;
-            min-height: 48px;
+            padding: 7px 3px;
+            min-height: 50px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 3px;
             color: var(--vz-ink);
-            font-size: 10px;
+            font-size: 9px;
             font-weight: 700;
             cursor: pointer;
             min-width: 0;
@@ -743,15 +738,14 @@
 
         .vz-nav-label {
             width: 100%;
+            line-height: 1.15;
+            white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            white-space: nowrap;
             text-align: center;
         }
 
-        /* =====================================================================
-           5. MODAL & TOAST
-           ===================================================================== */
+        /* Модальное окно и уведомление */
         .vz-backdrop {
             position: fixed;
             inset: 0;
@@ -803,18 +797,18 @@
 </head>
 <body>
     <div class="vz-app" id="vz-app">
-        <!-- Header: Brand, single RU/TJ toggle button, and Club Search -->
+        <!-- Шапка с названием, переключателем языка Ru/Tj и поиском клуба -->
         <header class="vz-header">
             <button type="button" class="vz-brand-btn" onclick="goTab('matches')">
                 <div class="vz-brand-title" id="vz-brand-title">Varzid</div>
-                <div class="vz-brand-sub" id="vz-brand-sub">футбол фархор</div>
+                <div class="vz-brand-sub" id="vz-brand-sub">футбол пархар · любительский</div>
             </button>
 
             <div class="vz-header-actions">
-                <button type="button" class="vz-icon-btn" id="vz-lang-btn" onclick="toggleLang()" aria-label="Switch language">
+                <button type="button" class="vz-icon-btn" id="vz-lang-btn" onclick="toggleLang()" aria-label="Переключить язык">
                     <span id="vz-lang-label">Ru</span>
                 </button>
-                <button type="button" class="vz-icon-btn" id="vz-search-btn" onclick="openSearchModal()" aria-label="Search">
+                <button type="button" class="vz-icon-btn" id="vz-search-btn" onclick="openSearchModal()" aria-label="Поиск клуба">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
                         <circle cx="11" cy="11" r="7"></circle>
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -823,18 +817,18 @@
             </div>
         </header>
 
-        <!-- Date switcher strip -->
+        <!-- Лента переключения дат -->
         <div class="vz-date-strip" id="vz-date-strip"></div>
 
-        <!-- League filter pills -->
+        <!-- Полоса быстрого выбора групп и кубка -->
         <div class="vz-league-bar" id="vz-league-bar"></div>
 
-        <!-- Main content container -->
+        <!-- Основная область контента -->
         <main id="vz-main"></main>
 
-        <!-- Bottom 5-tab navigation -->
+        <!-- Нижняя панель навигации из 5 вкладок -->
         <div class="vz-bottom-nav-wrap">
-            <nav class="vz-bottom-nav" id="vz-bottom-nav" aria-label="Primary Navigation">
+            <nav class="vz-bottom-nav" id="vz-bottom-nav" aria-label="Основная навигация">
                 <button type="button" class="vz-nav-btn is-active" id="vz-nav-matches" onclick="goTab('matches')">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 3L3 10.5V21h6v-6h6v6h6V10.5L12 3z"></path>
@@ -862,7 +856,7 @@
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M7 4h10v5a5 5 0 0 1-10 0V4zm-3 1h2v3a2 2 0 0 1-2-2V5zm14 0h2v1a2 2 0 0 1-2 2V5zm-8 10h4v3h3v2H7v-2h3v-3z"></path>
                     </svg>
-                    <span class="vz-nav-label" id="vz-lbl-tournaments">Чемпионаты</span>
+                    <span class="vz-nav-label" id="vz-lbl-tournaments">Турниры</span>
                 </button>
 
                 <button type="button" class="vz-nav-btn" id="vz-nav-more" onclick="goTab('more')">
@@ -878,26 +872,24 @@
         </div>
     </div>
 
-    <!-- Modal backdrop -->
+    <!-- Модальное окно -->
     <div class="vz-backdrop" id="vz-backdrop" onclick="onBackdropClick(event)">
         <div class="vz-modal" id="vz-modal"></div>
     </div>
 
-    <!-- Toast notification -->
+    <!-- Всплывающее уведомление -->
     <div class="vz-toast" id="vz-toast"></div>
 
     <script>
-        /* =====================================================================
-           1. COMPLETE BILINGUAL DICTIONARY (RU / TJ)
-           ===================================================================== */
-        const STORAGE_KEY = 'varzid_parkhar_farxor_hub_v5';
+        /* Строго разделённый словарь переводов: русский режим (Пархар) и таджикский режим (Фархор) */
+        const STORAGE_KEY = 'varzid_parkhar_farxor_final_v12';
 
         const I18N = {
             ru: {
                 htmlLang: 'ru',
                 brandTitle: 'Varzid',
-                pageTitle: 'Varzid — футбол фархор',
-                sub: 'футбол фархор',
+                pageTitle: 'Varzid — футбол пархар · любительский',
+                sub: 'футбол пархар · любительский',
                 toggleLabel: 'Ru',
                 districtTag: 'Пархар',
                 searchBtnLabel: 'Поиск клуба',
@@ -905,34 +897,57 @@
                 tabMatches: 'Матчи',
                 tabLive: 'Online',
                 tabFavorites: 'Закладки',
-                tabTournaments: 'Чемпионаты',
+                tabTournaments: 'Турниры',
                 tabMore: 'Ещё',
                 today: 'СЕГОДНЯ',
                 yesterday: 'ВЧЕРА',
                 tomorrow: 'ЗАВТРА',
                 weekdayShort: ['ВС', 'ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ'],
-                allLeagues: 'Все лиги',
-                grpHigher: 'Высшая лига · Пархар',
-                grpDistrict: 'Лиги района · Пархар',
-                grpRegional: 'Региональная лига · Пархар',
-                grpCompetitions: 'Кубки · Пархар',
-                grpOther: 'Другие матчи',
-                secHigher: 'Высшая лига',
-                secFirst: 'Первая лига',
-                secSecond: 'Вторая лига',
-                secEast: 'Регион восток',
-                secWest: 'Регион запад',
-                secNorth: 'Регион север',
-                secSouth: 'Регион юг',
-                secSupercup: 'Суперкубок',
-                secCup: 'Кубок',
+                allLeagues: 'Все группы',
+                grpHigher: 'Пархар · Финальный этап',
+                grpDistrict: 'Пархар · Центральные группы',
+                grpRegional: 'Пархар · Окружные группы',
+                grpCompetitions: 'Пархар · Кубки',
+                grpOther: 'Пархар · Открытые игры',
+                secHigher: 'Высшая группа',
+                secFirst: 'Группа А',
+                secSecond: 'Группа Б',
+                secReg1: 'Группа 1',
+                secReg2: 'Группа 2',
+                secReg3: 'Группа 3',
+                secReg4: 'Группа 4',
+                secReg5: 'Группа 5',
+                secReg6: 'Группа 6',
+                secReg7: 'Группа 7',
+                secReg8: 'Группа 8',
+                secCup: 'Кубки Пархар',
                 secFriendlies: 'Товарищеские матчи',
                 back: 'Назад',
                 close: 'Закрыть',
                 subTable: 'Таблица',
+                subBracket: 'Сетка',
                 subMatches: 'Матчи',
                 subScorers: 'Бомбардиры',
                 subAssists: 'Ассистенты',
+                cupFormatLbl: 'Формат кубка',
+                cupAutoLbl: 'Авто (64 → 32 → 16)',
+                cupAutoShort: 'Авто 64→32→16',
+                cup16Lbl: '16 команд (короткий)',
+                cup32Lbl: '32 команды',
+                cup64Lbl: '64 команды',
+                cup16Short: '16 команд',
+                cup32Short: '32 команды',
+                cup64Short: '64 команды',
+                cupStageLbl: 'Стадия плей-офф',
+                stageR64: '1/32 финала',
+                stageR32: '1/16 финала',
+                stageR16: '1/8 финала',
+                stageQF: '1/4 финала',
+                stageSF: 'Полуфинал',
+                stageFinal: 'Финал',
+                pairsWord: 'пар',
+                pairWord: 'пара',
+                tbdSlot: 'Ожидается пара',
                 colTeam: 'Команда',
                 colPlayed: 'И',
                 colWon: 'В',
@@ -942,9 +957,9 @@
                 colPts: 'О',
                 empty: 'Пока пусто',
                 loadDemoBtn: 'Загрузить демо-данные',
-                favClubs: 'Закладки клубов',
-                favMatches: 'Закладки матчей',
-                favBtn: 'В закладки',
+                favClubs: 'Избранные клубы',
+                favMatches: 'Избранные матчи',
+                favBtn: 'В избранное',
                 moreTitle: 'Ещё',
                 moreAdmin: 'Админ-панель',
                 moreRating: 'Рейтинг клубов',
@@ -952,26 +967,26 @@
                 moreStadiums: 'Стадионы',
                 moreTransfers: 'Трансферы',
                 moreSettings: 'Настройки',
-                selectLeagueLbl: 'Выбор лиги',
+                selectLeagueLbl: 'Выбор группы',
                 selectCupLbl: 'Выбор кубка',
-                selectFriendlyLbl: 'Выбор матча',
+                selectFriendlyLbl: 'Выбор встречи',
                 addClub: 'Добавить клуб',
                 clubNamePh: 'Название клуба',
                 clubWhatsappPh: 'WhatsApp (992...)',
                 deleteBtnTitle: 'Удалить',
                 editBtnTitle: 'Изменить',
                 drawTitle: 'Жеребьёвка',
-                drawLeagueBtn: 'Жеребьёвка лиги',
+                drawLeagueBtn: 'Жеребьёвка группы',
                 drawCupBtn: 'Жеребьёвка кубка',
                 drawTimeModeLbl: 'Режим времени',
                 drawSameTime: 'В одно время',
                 drawDifferentTimes: 'Разное время (+шаг мин)',
                 drawStepMinLbl: 'Шаг (мин)',
                 drawDayStepLbl: 'Шаг дней между матчами',
-                drawSameDayLbl: '0 дн. (в этот же день / завтра)',
+                drawSameDayLbl: '0 дн. (в этот же день)',
                 drawNextDayLbl: '+1 дн. (на следующий день)',
                 drawWeeklyLbl: '+7 дн. (раз в неделю)',
-                drawSeasonLengthLbl: 'Длительность лиги',
+                drawSeasonLengthLbl: 'Длительность цикла',
                 seasonManualStepLbl: 'Ручной шаг дней',
                 season3mLbl: '3 месяца (90 дн.)',
                 season6mLbl: '6 месяцев (180 дн.)',
@@ -986,7 +1001,7 @@
                 applyClubCountBtn: 'Применить число команд',
                 roundsWord: 'туров',
                 matchesWord: 'матчей',
-                manualMatchTitle: 'Новый матч',
+                manualMatchTitle: 'Новая встреча',
                 homePh: 'Хозяева',
                 awayPh: 'Гости',
                 timePh: 'Время (14:00)',
@@ -1018,14 +1033,16 @@
                 startClockLbl: 'Таймер',
                 timerStartedToast: 'Таймер запущен',
                 timerPausedToast: 'Таймер на паузе',
+                autoFinishedToast: 'Матч завершён (FT)',
+                stoppageCapPrefix: 'макс 90+',
                 ratingSubtitle: 'Общий рейтинг клубов',
                 ratingPtsLbl: 'очк.',
                 winShort: 'В',
                 drawShort: 'Н',
                 lossShort: 'П',
-                fansLeagueTitle: 'Голосование в лиге',
+                fansLeagueTitle: 'Голосование в группе',
                 fansLeagueSubtitle: 'Выбор клуба',
-                fansCupTitle: 'Голосование в Кубке',
+                fansCupTitle: 'Голосование в Кубках Пархар',
                 fansCupSubtitle: 'Выбор клуба',
                 fansFriendlyTitle: 'Голосование в товарищеских матчах',
                 fansFriendlySubtitle: 'Выбор клуба',
@@ -1045,7 +1062,7 @@
                 posUni: 'Универсал',
                 expStreet: 'Уличный',
                 expSchool: 'Школа футбола',
-                expPro: 'Опыт лиг',
+                expPro: 'Опыт групп',
                 freeAgentTitle: 'Свободный игрок',
                 agePh: 'Возраст',
                 phoneWhatsappPh: 'WhatsApp (992...)',
@@ -1066,43 +1083,66 @@
             tj: {
                 htmlLang: 'tg',
                 brandTitle: 'Varzid',
-                pageTitle: 'Varzid — футбол фархор',
-                sub: 'футбол фархор',
+                pageTitle: 'Varzid — футболи фархор · ҳаваскорӣ',
+                sub: 'футболи фархор · ҳаваскорӣ',
                 toggleLabel: 'Tj',
                 districtTag: 'Фархор',
                 searchBtnLabel: 'Ҷустуҷӯи даста',
                 primaryNavAria: 'Паймоиши асосӣ',
                 tabMatches: 'Бозиҳо',
-                tabLive: 'Зинда / Online',
-                tabFavorites: 'Хатчӯбҳо',
-                tabTournaments: 'Чемпионатҳо',
+                tabLive: 'Online',
+                tabFavorites: 'Захираҳо',
+                tabTournaments: 'Мусобиқаҳо',
                 tabMore: 'Бештар',
                 today: 'ИМРӮЗ',
                 yesterday: 'ДИРӮЗ',
                 tomorrow: 'ПАРДО',
                 weekdayShort: ['ЯШ', 'ДШ', 'СШ', 'ЧШ', 'ПШ', 'ҶМ', 'ШБ'],
-                allLeagues: 'Ҳамаи лигаҳо',
-                grpHigher: 'Лигаи олӣ · Фархор',
-                grpDistrict: 'Лигаҳои ноҳия · Фархор',
-                grpRegional: 'Лигаи минтақавӣ · Фархор',
-                grpCompetitions: 'Ҷомҳо · Фархор',
-                grpOther: 'Бозиҳои дигар',
-                secHigher: 'Лигаи олӣ',
-                secFirst: 'Лигаи якум',
-                secSecond: 'Лигаи дуюм',
-                secEast: 'Минтақаи шарқ',
-                secWest: 'Минтақаи ғарб',
-                secNorth: 'Минтақаи шимол',
-                secSouth: 'Минтақаи ҷануб',
-                secSupercup: 'Суперҷом',
-                secCup: 'Ҷом',
+                allLeagues: 'Ҳамаи гурӯҳҳо',
+                grpHigher: 'Фархор · Марҳилаи ниҳоӣ',
+                grpDistrict: 'Фархор · Марказ',
+                grpRegional: 'Фархор · Ҳавзаҳо',
+                grpCompetitions: 'Фархор · Ҷомҳо',
+                grpOther: 'Фархор · Бозиҳои кушод',
+                secHigher: 'Гурӯҳи олӣ',
+                secFirst: 'Гурӯҳи А',
+                secSecond: 'Гурӯҳи Б',
+                secReg1: 'Гурӯҳи 1',
+                secReg2: 'Гурӯҳи 2',
+                secReg3: 'Гурӯҳи 3',
+                secReg4: 'Гурӯҳи 4',
+                secReg5: 'Гурӯҳи 5',
+                secReg6: 'Гурӯҳи 6',
+                secReg7: 'Гурӯҳи 7',
+                secReg8: 'Гурӯҳи 8',
+                secCup: 'Ҷоми Фархор',
                 secFriendlies: 'Бозиҳои дӯстона',
                 back: 'Бозгашт',
                 close: 'Пӯшидан',
                 subTable: 'Ҷадвал',
+                subBracket: 'Ҷадвали плей-офф',
                 subMatches: 'Бозиҳо',
                 subScorers: 'Нишонзанҳо',
                 subAssists: 'Партофтҳо',
+                cupFormatLbl: 'Формати Ҷом',
+                cupAutoLbl: 'Худкор (64 → 32 → 16)',
+                cupAutoShort: 'Худкор 64→32→16',
+                cup16Lbl: '16 даста (кӯтоҳ)',
+                cup32Lbl: '32 даста',
+                cup64Lbl: '64 даста',
+                cup16Short: '16 даста',
+                cup32Short: '32 даста',
+                cup64Short: '64 даста',
+                cupStageLbl: 'Марҳилаи плей-офф',
+                stageR64: '1/32 ниҳоӣ',
+                stageR32: '1/16 ниҳоӣ',
+                stageR16: '1/8 ниҳоӣ',
+                stageQF: '1/4 ниҳоӣ',
+                stageSF: 'Нимниҳоӣ',
+                stageFinal: 'Финал',
+                pairsWord: 'ҷуфт',
+                pairWord: 'ҷуфт',
+                tbdSlot: 'Ҷуфт интизор аст',
                 colTeam: 'Даста',
                 colPlayed: 'Б',
                 colWon: 'Ғ',
@@ -1112,9 +1152,9 @@
                 colPts: 'Х',
                 empty: 'Ҳоло холӣ аст',
                 loadDemoBtn: 'Боркунии маълумоти намунавӣ',
-                favClubs: 'Хатчӯби дастаҳо',
-                favMatches: 'Хатчӯби бозиҳо',
-                favBtn: 'Ба хатчӯб',
+                favClubs: 'Дастаҳои нишонашуда',
+                favMatches: 'Бозиҳои нишонашуда',
+                favBtn: 'Ба нишонаҳо',
                 moreTitle: 'Бештар',
                 moreAdmin: 'Админ-панел',
                 moreRating: 'Рейтинги дастаҳо',
@@ -1122,26 +1162,26 @@
                 moreStadiums: 'Варзишгоҳҳо',
                 moreTransfers: 'Трансферҳо',
                 moreSettings: 'Танзимот',
-                selectLeagueLbl: 'Интихоби лига',
+                selectLeagueLbl: 'Интихоби гурӯҳ',
                 selectCupLbl: 'Интихоби Ҷом',
-                selectFriendlyLbl: 'Интихоби бозӣ',
+                selectFriendlyLbl: 'Интихоби вохӯрӣ',
                 addClub: 'Иловаи даста',
                 clubNamePh: 'Номи даста',
                 clubWhatsappPh: 'WhatsApp (992...)',
                 deleteBtnTitle: 'Нест кардан',
                 editBtnTitle: 'Таҳрир',
                 drawTitle: 'Қуръакашӣ',
-                drawLeagueBtn: 'Қуръакашии лига',
+                drawLeagueBtn: 'Қуръакашии гурӯҳ',
                 drawCupBtn: 'Қуръакашии Ҷом',
                 drawTimeModeLbl: 'Режими вақт',
                 drawSameTime: 'Дар як вақт',
                 drawDifferentTimes: 'Вақти гуногун (+қадам дақ.)',
                 drawStepMinLbl: 'Қадам (дақ.)',
                 drawDayStepLbl: 'Фосилаи рӯзҳо байни бозиҳо',
-                drawSameDayLbl: '0 рӯз (ҳамин рӯз / пагоҳ)',
-                drawNextDayLbl: '+1 рӯз (рӯзи дигар / пагоҳ)',
+                drawSameDayLbl: '0 рӯз (ҳамин рӯз)',
+                drawNextDayLbl: '+1 рӯз (рӯзи дигар)',
                 drawWeeklyLbl: '+7 рӯз (ҳар ҳафта)',
-                drawSeasonLengthLbl: 'Давомнокии лига',
+                drawSeasonLengthLbl: 'Давомнокии давра',
                 seasonManualStepLbl: 'Қадами дастӣ (рӯз)',
                 season3mLbl: '3 моҳ (90 рӯз)',
                 season6mLbl: '6 моҳ (180 рӯз)',
@@ -1156,7 +1196,7 @@
                 applyClubCountBtn: 'Танзими шумораи дастаҳо',
                 roundsWord: 'давр',
                 matchesWord: 'бозӣ',
-                manualMatchTitle: 'Бозии нав',
+                manualMatchTitle: 'Вохӯрии нав',
                 homePh: 'Мизбон',
                 awayPh: 'Меҳмон',
                 timePh: 'Вақт (14:00)',
@@ -1179,21 +1219,23 @@
                 statusEditLbl: 'Ҳолат',
                 saveScoreBtn: 'Сабт кардан',
                 statusUpLbl: 'Нақша (UP)',
-                statusOnlineLbl: 'Зинда / Online',
+                statusOnlineLbl: 'Онлайн',
                 statusFtLbl: 'Анҷомёфта (FT)',
                 statusUpShort: 'НАҚША',
-                statusOnlineShort: 'ЗИНДА',
+                statusOnlineShort: 'ОНЛАЙН',
                 statusFtShort: 'FT',
                 minutePh: 'Дақиқа',
                 startClockLbl: 'Таймер',
                 timerStartedToast: 'Таймер фаъол шуд',
                 timerPausedToast: 'Таймер таваққуф кард',
+                autoFinishedToast: 'Бозӣ анҷом ёфт (FT)',
+                stoppageCapPrefix: 'макс 90+',
                 ratingSubtitle: 'Рейтинги умумии дастаҳо',
                 ratingPtsLbl: 'хол',
                 winShort: 'Ғ',
                 drawShort: 'М',
                 lossShort: 'Ш',
-                fansLeagueTitle: 'Овоздиҳӣ дар лига',
+                fansLeagueTitle: 'Овоздиҳӣ дар гурӯҳ',
                 fansLeagueSubtitle: 'Интихоби даста',
                 fansCupTitle: 'Овоздиҳӣ дар Ҷом',
                 fansCupSubtitle: 'Интихоби даста',
@@ -1215,7 +1257,7 @@
                 posUni: 'Универсал',
                 expStreet: 'Кӯчагӣ',
                 expSchool: 'Мактаби футбол',
-                expPro: 'Таҷрибаи лигаҳо',
+                expPro: 'Таҷрибаи гурӯҳҳо',
                 freeAgentTitle: 'Бозингари озод',
                 agePh: 'Синну сол',
                 phoneWhatsappPh: 'WhatsApp (992...)',
@@ -1236,28 +1278,29 @@
         };
 
         const TOURNAMENTS = [
-            { id: 'higher_league', group: 'higher', kind: 'league', icon: 'crown' },
-            { id: 'first_league', group: 'district', kind: 'league', icon: 'num1' },
-            { id: 'second_league', group: 'district', kind: 'league', icon: 'num2' },
-            { id: 'reg_east', group: 'regional', kind: 'league', icon: 'slash_blue' },
-            { id: 'reg_west', group: 'regional', kind: 'league', icon: 'slash_orange' },
-            { id: 'reg_north', group: 'regional', kind: 'league', icon: 'slash_dark_green' },
-            { id: 'reg_south', group: 'regional', kind: 'league', icon: 'slash_bright_green' },
-            { id: 'supercup', group: 'competitions', kind: 'cup', icon: 'trophy' },
-            { id: 'cup', group: 'competitions', kind: 'cup', icon: 'trophy' },
-            { id: 'friendlies', group: 'other', kind: 'friendly', icon: 'ball' }
+            { id: 'higher_amateur', group: 'higher', kind: 'league', icon: 'crown' },
+            { id: 'shahrak_a', group: 'district', kind: 'league', icon: 'num1' },
+            { id: 'shahrak_b', group: 'district', kind: 'league', icon: 'num2' },
+            { id: 'jamoat_1', group: 'regional', kind: 'league', icon: 'slash_blue' },
+            { id: 'jamoat_2', group: 'regional', kind: 'league', icon: 'slash_orange' },
+            { id: 'jamoat_3', group: 'regional', kind: 'league', icon: 'slash_dark_green' },
+            { id: 'jamoat_4', group: 'regional', kind: 'league', icon: 'slash_bright_green' },
+            { id: 'jamoat_5', group: 'regional', kind: 'league', icon: 'slash_blue' },
+            { id: 'jamoat_6', group: 'regional', kind: 'league', icon: 'slash_orange' },
+            { id: 'jamoat_7', group: 'regional', kind: 'league', icon: 'slash_dark_green' },
+            { id: 'jamoat_8', group: 'regional', kind: 'league', icon: 'slash_bright_green' },
+            { id: 'cup_farxor', group: 'competitions', kind: 'cup', icon: 'trophy' },
+            { id: 'open_friendlies', group: 'other', kind: 'friendly', icon: 'ball' }
         ];
 
-        const FIRST_LEAGUE_TEST_CLUBS = [
+        const SHAHRAK_A_TEST_CLUBS = [
             'ФК Варзид',
             'ФК Овард',
             'ФК Замон',
             'ФК Шерозӣ'
         ];
 
-        /* =====================================================================
-           2. DATE, TIME & MATCH CLOCK LOGIC (LEAGUE +7..+12, CUP 120+4, <130)
-           ===================================================================== */
+        /* Логика дат, добавленного времени, экстра-тайма и перехода в FT */
         function todayIso() {
             const now = new Date();
             const y = now.getFullYear();
@@ -1325,11 +1368,6 @@
             return Boolean(pair && pair[0] === pair[1]);
         }
 
-        /**
-         * Returns a deterministic stoppage cap in the range 7..12 per match so that
-         * different league matches have distinct stoppage limits (e.g., 90+7', 90+9', 90+12')
-         * rather than every match sharing the exact same cap.
-         */
         function getLeagueStoppageCapForMatch(m) {
             const seedStr = `${m?.id || ''}|${m?.home || ''}|${m?.away || ''}`;
             let hash = 0;
@@ -1340,97 +1378,102 @@
             return allowedCaps[hash % allowedCaps.length];
         }
 
-        /**
-         * Formats live match clock while strictly enforcing:
-         * - First-half stoppage capped at 45+2' .. 45+4' (max 49').
-         * - League matches (kind === 'league') never enter extra time / 120+ and use
-         *   match-specific second-half stoppage caps in 7..12 (max 90+12').
-         * - Cup / Play-off matches (kind === 'cup') allow extra time on draws up to 120+4' (max 125').
-         * - Corrupted/large minutes (e.g. 1356') are clamped and never reach or exceed 130'.
-         */
+        function getMatchMaxMinute(m) {
+            const trn = getTournament(m?.tid);
+            const isCup = trn.kind === 'cup';
+            const isDraw = isMatchDraw(m);
+            const leagueCap = getLeagueStoppageCapForMatch(m);
+            return isCup && isDraw ? 124 : (90 + leagueCap);
+        }
+
         function formatSafeMatchClock(m, rawMinuteValue) {
             const trn = getTournament(m?.tid);
             const isCup = trn.kind === 'cup';
             const isDraw = isMatchDraw(m);
             const leagueCap = getLeagueStoppageCapForMatch(m);
+            const maxAllowed = getMatchMaxMinute(m);
 
             let num = Number(rawMinuteValue);
-            if (!Number.isFinite(num) || num < 0) {
-                num = 1;
-            }
-
-            // Hard upper guard: never allow 130' or overflow values like 1356'
-            if (num >= 130) {
-                num = isCup && isDraw ? 124 : (90 + leagueCap);
-            }
+            if (!Number.isFinite(num) || num < 0) num = 1;
+            if (num >= 130 || num > maxAllowed) num = maxAllowed;
 
             const wholeMin = Math.max(1, Math.round(num));
 
-            // First-half stoppage window (45+2' to 45+4', max 49')
             if (wholeMin > 45 && wholeMin <= 49) {
                 const added1 = Math.min(4, Math.max(2, wholeMin - 45));
                 return `45+${added1}'`;
             }
-
-            // First half normal play (1' .. 45')
-            if (wholeMin <= 45) {
-                return `${wholeMin}'`;
-            }
-
-            // League matches never enter 120+ extra time; capped at 90 + match-specific cap (7..12)
+            if (wholeMin <= 45) return `${wholeMin}'`;
             if (!isCup) {
-                if (wholeMin <= 90) {
-                    return `${wholeMin}'`;
-                }
+                if (wholeMin <= 90) return `${wholeMin}'`;
                 const added2 = Math.min(leagueCap, Math.max(1, wholeMin - 90));
                 return `90+${added2}'`;
             }
-
-            // Cup / Play-off matches: normal second half & stoppage up to 90+12'
-            if (wholeMin <= 90) {
-                return `${wholeMin}'`;
-            }
-
+            if (wholeMin <= 90) return `${wholeMin}'`;
             if (!isDraw) {
                 const added2Cup = Math.min(12, Math.max(1, wholeMin - 90));
                 return `90+${added2Cup}'`;
             }
-
             if (wholeMin <= 102) {
                 const added2Draw = Math.min(12, Math.max(1, wholeMin - 90));
                 return `90+${added2Draw}'`;
             }
-
-            // Cup / Play-off extra time on draw: up to 120', then 120+1' .. 120+4' (strictly < 130')
-            if (wholeMin <= 120) {
-                return `${wholeMin}'`;
-            }
-
+            if (wholeMin <= 120) return `${wholeMin}'`;
             const addedEt = Math.min(4, Math.max(1, wholeMin - 120));
             return `120+${addedEt}'`;
         }
 
-        function getOnlineMinuteDisplay(m) {
-            if (!m || m.status !== 'ONLINE') return '';
+        function getCurrentMinuteNumeric(m) {
+            if (!m || m.status !== 'ONLINE') return 0;
             const rawBase = Number(m.onlineBaseMinute ?? parseInt(m.minute, 10) ?? 1);
-            const safeBase = Number.isFinite(rawBase) && rawBase >= 0 && rawBase < 130 ? rawBase : 97;
+            const safeBase = Number.isFinite(rawBase) && rawBase >= 0 && rawBase < 130 ? rawBase : 1;
             if (m.onlineTimerRunning !== false && m.onlineStartedAt) {
-                const elapsedMins = Math.max(0, Math.min(30, Math.floor((Date.now() - Number(m.onlineStartedAt)) / 60000)));
-                return formatSafeMatchClock(m, safeBase + elapsedMins);
+                const elapsedMins = Math.max(0, Math.floor((Date.now() - Number(m.onlineStartedAt)) / 60000));
+                return safeBase + elapsedMins;
             }
-            return formatSafeMatchClock(m, safeBase);
+            return safeBase;
         }
 
-        /* =====================================================================
-           3. STATE, FIRST LEAGUE AUTO-SEED & PERSISTENT DELETION
-           ===================================================================== */
+        function getOnlineMinuteDisplay(m) {
+            if (!m || m.status !== 'ONLINE') return '';
+            return formatSafeMatchClock(m, getCurrentMinuteNumeric(m));
+        }
+
+        function settleExpiredLiveMatches(notifyIfChanged = false) {
+            let changed = false;
+            const now = Date.now();
+            state.matches.forEach(m => {
+                if (m.status !== 'ONLINE') return;
+                const rawBase = Number(m.onlineBaseMinute ?? parseInt(m.minute, 10) ?? 1);
+                const safeBase = Number.isFinite(rawBase) && rawBase >= 0 && rawBase < 130 ? rawBase : 1;
+                const elapsedMins = (m.onlineTimerRunning !== false && m.onlineStartedAt)
+                    ? Math.max(0, Math.floor((now - Number(m.onlineStartedAt)) / 60000))
+                    : 0;
+                const currentMin = safeBase + elapsedMins;
+                const maxAllowed = getMatchMaxMinute(m);
+                if (currentMin > maxAllowed || (m.autoFinishAt && now >= Number(m.autoFinishAt))) {
+                    m.status = 'FT';
+                    m.onlineTimerRunning = false;
+                    m.autoFinishAt = null;
+                    m.minute = 'FT';
+                    changed = true;
+                }
+            });
+            if (changed) {
+                saveState();
+                if (notifyIfChanged) toast(t('autoFinishedToast'));
+            }
+            return changed;
+        }
+
+        /* Состояние приложения и сохранение в localStorage */
         const state = {
             lang: 'ru',
             theme: 'light',
             tab: 'matches',
             view: 'tab',
             selectedFilterTid: 'all',
-            adminTid: 'first_league',
+            adminTid: 'shahrak_a',
             adminSection: null,
             adminDrawTimeMode: 'different_times',
             adminDrawStepMinutes: 90,
@@ -1439,10 +1482,13 @@
             adminSeasonCustomDays: 180,
             adminDrawLegs: 1,
             adminDrawClubCount: 6,
-            seededFirstLeague: false,
+            cupSize: 'auto',
+            cupStageFilter: 'all',
+            adminCupStage: 'r16',
+            seededShahrakA: false,
             deletedClubNames: {},
             selectedAdminClubId: '',
-            leagueId: 'higher_league',
+            leagueId: 'higher_amateur',
             subTab: 'table',
             moreSub: null,
             selectedDate: todayIso(),
@@ -1461,40 +1507,38 @@
         };
 
         function isClubDeletedByUser(tid, clubName) {
-            const key = `${tid || 'higher_league'}::${String(clubName || '').trim().toLowerCase()}`;
+            const key = `${tid || 'higher_amateur'}::${String(clubName || '').trim().toLowerCase()}`;
             return Boolean(state.deletedClubNames && state.deletedClubNames[key]);
         }
 
         function markClubDeletedByUser(tid, clubName) {
-            if (!state.deletedClubNames || typeof state.deletedClubNames !== 'object') {
-                state.deletedClubNames = {};
-            }
-            const key = `${tid || 'higher_league'}::${String(clubName || '').trim().toLowerCase()}`;
+            if (!state.deletedClubNames || typeof state.deletedClubNames !== 'object') state.deletedClubNames = {};
+            const key = `${tid || 'higher_amateur'}::${String(clubName || '').trim().toLowerCase()}`;
             state.deletedClubNames[key] = true;
         }
 
         function clearClubDeletedMark(tid, clubName) {
             if (!state.deletedClubNames || typeof state.deletedClubNames !== 'object') return;
-            const key = `${tid || 'higher_league'}::${String(clubName || '').trim().toLowerCase()}`;
+            const key = `${tid || 'higher_amateur'}::${String(clubName || '').trim().toLowerCase()}`;
             delete state.deletedClubNames[key];
         }
 
-        function ensureFirstLeagueTestClubs() {
-            if (state.seededFirstLeague) return;
-            FIRST_LEAGUE_TEST_CLUBS.forEach((clubName, idx) => {
-                if (isClubDeletedByUser('first_league', clubName)) return;
-                const exists = state.clubs.some(c => c.tid === 'first_league' && c.name.toLowerCase() === clubName.toLowerCase());
+        function ensureShahrakAClubs() {
+            if (state.seededShahrakA) return;
+            SHAHRAK_A_TEST_CLUBS.forEach((clubName, idx) => {
+                if (isClubDeletedByUser('shahrak_a', clubName)) return;
+                const exists = state.clubs.some(c => c.tid === 'shahrak_a' && c.name.toLowerCase() === clubName.toLowerCase());
                 if (!exists) {
                     state.clubs.push({
-                        id: 'club_fl_seed_' + (idx + 1),
+                        id: 'club_sa_seed_' + (idx + 1),
                         name: clubName,
-                        tid: 'first_league',
+                        tid: 'shahrak_a',
                         whatsapp: '',
                         roster: []
                     });
                 }
             });
-            state.seededFirstLeague = true;
+            state.seededShahrakA = true;
         }
 
         function t(key) {
@@ -1518,14 +1562,12 @@
             const cleanName = String(clubName || '').trim();
             if (!cleanName) return null;
             let club = state.clubs.find(c => c.name.toLowerCase() === cleanName.toLowerCase() && (!tid || c.tid === tid));
-            if (!club) {
-                club = state.clubs.find(c => c.name.toLowerCase() === cleanName.toLowerCase());
-            }
+            if (!club) club = state.clubs.find(c => c.name.toLowerCase() === cleanName.toLowerCase());
             if (!club) {
                 club = {
-                    id: 'club_' + cleanName.toLowerCase().replace(/[^a-z0-9а-яёҷғқҳӯ]+/gi, '_') + '_' + (tid || 'higher_league'),
+                    id: 'club_' + cleanName.toLowerCase().replace(/[^a-z0-9а-яёҷғқҳӯ]+/gi, '_') + '_' + (tid || 'higher_amateur'),
                     name: cleanName,
-                    tid: tid || 'higher_league',
+                    tid: tid || 'higher_amateur',
                     whatsapp: '',
                     roster: []
                 };
@@ -1574,7 +1616,10 @@
                     adminSeasonCustomDays: state.adminSeasonCustomDays,
                     adminDrawLegs: state.adminDrawLegs,
                     adminDrawClubCount: state.adminDrawClubCount,
-                    seededFirstLeague: state.seededFirstLeague,
+                    cupSize: state.cupSize,
+                    cupStageFilter: state.cupStageFilter,
+                    adminCupStage: state.adminCupStage,
+                    seededShahrakA: state.seededShahrakA,
                     deletedClubNames: state.deletedClubNames,
                     selectedDate: state.selectedDate,
                     admins: state.admins,
@@ -1601,8 +1646,14 @@
                     if (d && typeof d === 'object') {
                         if (d.lang === 'ru' || d.lang === 'tj') state.lang = d.lang;
                         if (d.theme === 'dark' || d.theme === 'light') state.theme = d.theme;
-                        if (typeof d.selectedFilterTid === 'string') state.selectedFilterTid = d.selectedFilterTid;
-                        if (typeof d.adminTid === 'string') state.adminTid = d.adminTid;
+                        if (typeof d.selectedFilterTid === 'string') {
+                            state.selectedFilterTid = TOURNAMENTS.some(x => x.id === d.selectedFilterTid) || d.selectedFilterTid === 'all'
+                                ? d.selectedFilterTid
+                                : 'all';
+                        }
+                        if (typeof d.adminTid === 'string') {
+                            state.adminTid = TOURNAMENTS.some(x => x.id === d.adminTid) ? d.adminTid : 'shahrak_a';
+                        }
                         if (typeof d.adminDrawTimeMode === 'string') state.adminDrawTimeMode = d.adminDrawTimeMode;
                         if (typeof d.adminDrawStepMinutes === 'number') state.adminDrawStepMinutes = d.adminDrawStepMinutes;
                         if (typeof d.adminDrawDayStep === 'number') state.adminDrawDayStep = d.adminDrawDayStep;
@@ -1610,16 +1661,23 @@
                         if (typeof d.adminSeasonCustomDays === 'number') state.adminSeasonCustomDays = d.adminSeasonCustomDays;
                         if (typeof d.adminDrawLegs === 'number') state.adminDrawLegs = d.adminDrawLegs;
                         if (typeof d.adminDrawClubCount === 'number') state.adminDrawClubCount = d.adminDrawClubCount;
-                        if (typeof d.seededFirstLeague === 'boolean') state.seededFirstLeague = d.seededFirstLeague;
+                        if (d.cupSize === 'auto' || [16, 32, 64].includes(Number(d.cupSize))) {
+                            state.cupSize = d.cupSize === 'auto' ? 'auto' : Number(d.cupSize);
+                        }
+                        if (typeof d.cupStageFilter === 'string') state.cupStageFilter = d.cupStageFilter;
+                        if (typeof d.adminCupStage === 'string') state.adminCupStage = d.adminCupStage;
+                        if (typeof d.seededShahrakA === 'boolean') state.seededShahrakA = d.seededShahrakA;
                         if (d.deletedClubNames && typeof d.deletedClubNames === 'object') state.deletedClubNames = d.deletedClubNames;
                         if (typeof d.selectedDate === 'string' && d.selectedDate.includes('-')) state.selectedDate = d.selectedDate;
                         if (d.admins && typeof d.admins === 'object') state.admins = d.admins;
                         if (Array.isArray(d.clubs)) state.clubs = d.clubs;
                         if (Array.isArray(d.matches)) {
-                            state.matches = d.matches.map(m => ({
-                                ...m,
-                                status: m.status === 'LIVE' ? 'ONLINE' : (m.status || 'UP')
-                            }));
+                            state.matches = d.matches
+                                .filter(m => m && m.tid !== 'cup_neighbors')
+                                .map(m => ({
+                                    ...m,
+                                    status: m.status === 'LIVE' ? 'ONLINE' : (m.status || 'UP')
+                                }));
                         }
                         if (Array.isArray(d.playerStats)) state.playerStats = d.playerStats;
                         if (d.champVotes && typeof d.champVotes === 'object') state.champVotes = d.champVotes;
@@ -1634,10 +1692,9 @@
             } catch (_) {
                 try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
             }
-            ensureFirstLeagueTestClubs();
-            if (!state.matches.length) {
-                seedInitialMatchesQuietly();
-            }
+            ensureShahrakAClubs();
+            if (!state.matches.length) seedInitialMatchesQuietly();
+            settleExpiredLiveMatches(false);
             saveState();
         }
 
@@ -1645,8 +1702,8 @@
             const today = state.selectedDate || todayIso();
             state.matches = [
                 {
-                    id: 'm_init_hl_1',
-                    tid: 'higher_league',
+                    id: 'm_init_ha_1',
+                    tid: 'higher_amateur',
                     home: 'ФК Пархар',
                     away: 'Сардор',
                     date: today,
@@ -1659,22 +1716,23 @@
                     minute: "90+7'"
                 },
                 {
-                    id: 'm_init_hl_2',
-                    tid: 'higher_league',
-                    home: 'Вахш-Фархор',
-                    away: 'Панҷ-Соҳил',
+                    id: 'm_init_sa_1',
+                    tid: 'shahrak_a',
+                    home: 'ФК Варзид',
+                    away: 'ФК Овард',
                     date: today,
                     time: '17:00',
                     score: '1 : 1',
                     status: 'ONLINE',
-                    onlineBaseMinute: 102,
+                    onlineBaseMinute: 100,
                     onlineStartedAt: Date.now(),
                     onlineTimerRunning: false,
-                    minute: "90+12'"
+                    minute: "90+10'"
                 },
                 {
                     id: 'm_init_cup_1',
-                    tid: 'cup',
+                    tid: 'cup_farxor',
+                    cupStage: 'final',
                     home: 'ФК Пархар',
                     away: 'Истиқлол-Фархор',
                     date: today,
@@ -1691,24 +1749,24 @@
 
         function loadSampleData() {
             const today = state.selectedDate || todayIso();
-            state.seededFirstLeague = true;
+            state.seededShahrakA = true;
             state.deletedClubNames = {};
             state.clubs = [
-                { id: 'c_fl_1', name: 'ФК Варзид', tid: 'first_league', whatsapp: '992900112201', roster: [] },
-                { id: 'c_fl_2', name: 'ФК Овард', tid: 'first_league', whatsapp: '992900112202', roster: [] },
-                { id: 'c_fl_3', name: 'ФК Замон', tid: 'first_league', whatsapp: '992900112203', roster: [] },
-                { id: 'c_fl_4', name: 'ФК Шерозӣ', tid: 'first_league', whatsapp: '992900112204', roster: [] },
-                { id: 'c_hl_1', name: 'ФК Пархар', tid: 'higher_league', whatsapp: '992900112233', roster: [{ num: '1', name: 'Шоҳин Каримов' }, { num: '9', name: 'Рустам Мирзоев' }] },
-                { id: 'c_hl_2', name: 'Сардор', tid: 'higher_league', whatsapp: '992900445566', roster: [{ num: '7', name: 'Комрон Назаров' }] },
-                { id: 'c_hl_3', name: 'Вахш-Фархор', tid: 'higher_league', whatsapp: '992900778899', roster: [{ num: '10', name: 'Беҳрӯз Шарифов' }] },
-                { id: 'c_hl_4', name: 'Панҷ-Соҳил', tid: 'higher_league', whatsapp: '992900334455', roster: [] },
-                { id: 'c_cup_1', name: 'ФК Пархар', tid: 'cup', whatsapp: '992900112233', roster: [] },
-                { id: 'c_cup_2', name: 'Истиқлол-Фархор', tid: 'cup', whatsapp: '992900667788', roster: [] }
+                { id: 'c_sa_1', name: 'ФК Варзид', tid: 'shahrak_a', whatsapp: '992900112201', roster: [] },
+                { id: 'c_sa_2', name: 'ФК Овард', tid: 'shahrak_a', whatsapp: '992900112202', roster: [] },
+                { id: 'c_sa_3', name: 'ФК Замон', tid: 'shahrak_a', whatsapp: '992900112203', roster: [] },
+                { id: 'c_sa_4', name: 'ФК Шерозӣ', tid: 'shahrak_a', whatsapp: '992900112204', roster: [] },
+                { id: 'c_ha_1', name: 'ФК Пархар', tid: 'higher_amateur', whatsapp: '992900112233', roster: [{ num: '1', name: 'Шоҳин Каримов' }, { num: '9', name: 'Рустам Мирзоев' }] },
+                { id: 'c_ha_2', name: 'Сардор', tid: 'higher_amateur', whatsapp: '992900445566', roster: [{ num: '7', name: 'Комрон Назаров' }] },
+                { id: 'c_ha_3', name: 'Вахш-Фархор', tid: 'higher_amateur', whatsapp: '992900778899', roster: [{ num: '10', name: 'Беҳрӯз Шарифов' }] },
+                { id: 'c_ha_4', name: 'Панҷ-Соҳил', tid: 'higher_amateur', whatsapp: '992900334455', roster: [] },
+                { id: 'c_cup_1', name: 'ФК Пархар', tid: 'cup_farxor', whatsapp: '992900112233', roster: [] },
+                { id: 'c_cup_2', name: 'Истиқлол-Фархор', tid: 'cup_farxor', whatsapp: '992900667788', roster: [] }
             ];
             state.matches = [
                 {
                     id: 'm_demo_1',
-                    tid: 'higher_league',
+                    tid: 'higher_amateur',
                     home: 'ФК Пархар',
                     away: 'Сардор',
                     date: today,
@@ -1722,9 +1780,9 @@
                 },
                 {
                     id: 'm_demo_2',
-                    tid: 'higher_league',
-                    home: 'Вахш-Фархор',
-                    away: 'Панҷ-Соҳил',
+                    tid: 'shahrak_a',
+                    home: 'ФК Варзид',
+                    away: 'ФК Овард',
                     date: today,
                     time: '17:00',
                     score: '1 : 1',
@@ -1736,7 +1794,8 @@
                 },
                 {
                     id: 'm_demo_3',
-                    tid: 'cup',
+                    tid: 'cup_farxor',
+                    cupStage: 'final',
                     home: 'ФК Пархар',
                     away: 'Истиқлол-Фархор',
                     date: today,
@@ -1750,9 +1809,9 @@
                 }
             ];
             state.playerStats = [
-                { id: 'ps_1', tid: 'higher_league', name: 'Рустам Мирзоев', goals: 4, assists: 2 },
-                { id: 'ps_2', tid: 'higher_league', name: 'Комрон Назаров', goals: 3, assists: 3 },
-                { id: 'ps_3', tid: 'higher_league', name: 'Беҳрӯз Шарифов', goals: 2, assists: 1 }
+                { id: 'ps_1', tid: 'higher_amateur', name: 'Рустам Мирзоев', goals: 4, assists: 2 },
+                { id: 'ps_2', tid: 'higher_amateur', name: 'Комрон Назаров', goals: 3, assists: 3 },
+                { id: 'ps_3', tid: 'shahrak_a', name: 'Беҳрӯз Шарифов', goals: 2, assists: 1 }
             ];
             state.stadiums = [
                 { id: 'st_1', name: 'Стадион Марказӣ', slots: '17:00, 18:30, 20:00', price: '120', whatsapp: '992900112233' }
@@ -1777,9 +1836,7 @@
             toast._t = setTimeout(() => el.classList.remove('is-open'), 1500);
         }
 
-        /* =====================================================================
-           4. STANDINGS & DYNAMIC CLUB RATING
-           ===================================================================== */
+        /* Расчёт турнирных таблиц и рейтинга клубов */
         function computeStandings(tid) {
             const clubs = state.clubs.filter(c => c.tid === tid);
             const map = {};
@@ -1829,7 +1886,7 @@
                 if (!rankMap[name]) {
                     rankMap[name] = {
                         name,
-                        tid: tid || 'higher_league',
+                        tid: tid || 'higher_amateur',
                         played: 0,
                         wins: 0,
                         draws: 0,
@@ -1910,25 +1967,26 @@
             );
         }
 
-        /* =====================================================================
-           5. TOURNAMENT HELPERS & ICONS
-           ===================================================================== */
+        /* Названия групп и иконки */
         function getTournament(id) {
             return TOURNAMENTS.find(x => x.id === id) || TOURNAMENTS[0];
         }
 
         function tournamentTitle(id) {
             const map = {
-                higher_league: t('secHigher'),
-                first_league: t('secFirst'),
-                second_league: t('secSecond'),
-                reg_east: t('secEast'),
-                reg_west: t('secWest'),
-                reg_north: t('secNorth'),
-                reg_south: t('secSouth'),
-                supercup: t('secSupercup'),
-                cup: t('secCup'),
-                friendlies: t('secFriendlies')
+                higher_amateur: t('secHigher'),
+                shahrak_a: t('secFirst'),
+                shahrak_b: t('secSecond'),
+                jamoat_1: t('secReg1'),
+                jamoat_2: t('secReg2'),
+                jamoat_3: t('secReg3'),
+                jamoat_4: t('secReg4'),
+                jamoat_5: t('secReg5'),
+                jamoat_6: t('secReg6'),
+                jamoat_7: t('secReg7'),
+                jamoat_8: t('secReg8'),
+                cup_farxor: t('secCup'),
+                open_friendlies: t('secFriendlies')
             };
             return map[id] || t('secHigher');
         }
@@ -1951,8 +2009,8 @@
                 </svg>`;
             }
             if (type === 'num1' || type === 'num2') {
-                const digit = type === 'num1' ? '1' : '2';
-                return `<span style="width:24px;height:24px;border-radius:7px;background:#e2e8f0;border:1px solid #cbd5e1;color:#15803d;font-weight:900;font-size:14px;display:inline-flex;align-items:center;justify-content:center;">${digit}</span>`;
+                const label = type === 'num1' ? 'А' : 'Б';
+                return `<span style="width:24px;height:24px;border-radius:7px;background:#e2e8f0;border:1px solid #cbd5e1;color:#15803d;font-weight:900;font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${label}</span>`;
             }
             if (type === 'slash_blue') {
                 return `<svg width="24" height="20" viewBox="0 0 28 22" fill="none"><path d="M5 19L11 3h5l-6 16H5zm9 0L20 3h5l-6 16h-5z" fill="#0ea5e9"/></svg>`;
@@ -1972,9 +2030,7 @@
             return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/><polygon points="12,7.5 15.5,10 14.2,14.2 9.8,14.2 8.5,10" fill="#1e293b"/></svg>`;
         }
 
-        /* =====================================================================
-           6. LANGUAGE & NAVIGATION & TOP FILTER BARS
-           ===================================================================== */
+        /* Переключение языка, навигация и верхние панели */
         function toggleLang() {
             state.lang = state.lang === 'ru' ? 'tj' : 'ru';
             saveState();
@@ -2000,7 +2056,8 @@
             state.tab = 'tournaments';
             state.view = 'tournament';
             state.leagueId = tid;
-            state.subTab = 'table';
+            const trn = getTournament(tid);
+            state.subTab = trn.kind === 'cup' ? 'bracket' : 'table';
             render();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -2023,79 +2080,148 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function stepDate(delta) {
-            state.selectedDate = addDaysIso(state.selectedDate, delta);
-            saveState();
-            render();
-        }
-
-        function getDateBannerLabel() {
-            const today = todayIso();
-            const yest = addDaysIso(today, -1);
-            const tom = addDaysIso(today, 1);
-            const short = formatShortDate(state.selectedDate);
-
-            if (state.selectedDate === today) return `${t('today')} · ${short}`;
-            if (state.selectedDate === yest) return `${t('yesterday')} · ${short}`;
-            if (state.selectedDate === tom) return `${t('tomorrow')} · ${short}`;
-
-            const parts = state.selectedDate.split('-').map(Number);
-            const dt = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
-            const weekArr = t('weekdayShort');
-            const dayName = Array.isArray(weekArr) ? weekArr[dt.getDay()] : '';
-            return `${dayName} · ${short}`;
-        }
-
-        function renderTopBars() {
-            const strip = document.getElementById('vz-date-strip');
-            const bar = document.getElementById('vz-league-bar');
-            const onMatches = state.view === 'tab' && state.tab === 'matches';
-
-            if (strip) {
-                strip.style.display = onMatches ? 'flex' : 'none';
-                if (onMatches) {
-                    strip.innerHTML = `
-                        <button type="button" class="vz-date-step" onclick="stepDate(-1)" aria-label="${esc(t('yesterday'))}">‹</button>
-                        <button type="button" class="vz-date-center" onclick="state.selectedDate=todayIso();saveState();render();">${esc(getDateBannerLabel())}</button>
-                        <button type="button" class="vz-date-step" onclick="stepDate(1)" aria-label="${esc(t('tomorrow'))}">›</button>
-                    `;
-                }
-            }
-
-            if (bar) {
-                bar.style.display = onMatches ? 'flex' : 'none';
-                if (onMatches) {
-                    const chips = [
-                        { id: 'all', label: t('allLeagues') },
-                        ...TOURNAMENTS.map(x => ({ id: x.id, label: tournamentTitle(x.id) }))
-                    ];
-                    bar.innerHTML = chips.map(ch => `
-                        <button type="button" class="vz-chip ${state.selectedFilterTid === ch.id ? 'is-active' : ''}" onclick="selectFilterLeague('${ch.id}')">
-                            ${esc(ch.label)}
-                        </button>
-                    `).join('');
-                }
-            }
-        }
-
-        /* =====================================================================
-           7. FAN VOTING & MATCH RENDERERS
-           ===================================================================== */
         function voteChampionship(tid, clubId) {
             if (!state.champVotes[tid]) state.champVotes[tid] = {};
-            const prev = state.userChampPick[tid];
-            if (prev === clubId) {
-                state.champVotes[tid][clubId] = Math.max(0, (state.champVotes[tid][clubId] || 0) - 1);
+            const prevId = state.userChampPick[tid];
+            if (prevId && state.champVotes[tid][prevId]) {
+                state.champVotes[tid][prevId] = Math.max(0, Number(state.champVotes[tid][prevId] || 0) - 1);
+            }
+            if (prevId === clubId) {
                 delete state.userChampPick[tid];
             } else {
-                if (prev && state.champVotes[tid][prev] !== undefined) {
-                    state.champVotes[tid][prev] = Math.max(0, (state.champVotes[tid][prev] || 0) - 1);
-                }
-                state.champVotes[tid][clubId] = (state.champVotes[tid][clubId] || 0) + 1;
+                state.champVotes[tid][clubId] = Number(state.champVotes[tid][clubId] || 0) + 1;
                 state.userChampPick[tid] = clubId;
             }
             saveState();
             render();
+            toast(t('savedToast'));
+        }
+
+        function getDayLabel(isoStr) {
+            const today = todayIso();
+            if (isoStr === today) return t('today');
+            if (isoStr === addDaysIso(today, -1)) return t('yesterday');
+            if (isoStr === addDaysIso(today, 1)) return t('tomorrow');
+            const parts = String(isoStr || today).split('-').map(Number);
+            const dt = new Date(parts[0] || 2026, (parts[1] || 1) - 1, parts[2] || 1);
+            const wd = (t('weekdayShort') || ['ВС', 'ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ'])[dt.getDay()] || '';
+            return `${wd} · ${formatShortDate(isoStr)}`;
+        }
+
+        function stepSelectedDate(deltaDays) {
+            state.selectedDate = addDaysIso(state.selectedDate || todayIso(), deltaDays);
+            saveState();
+            render();
+        }
+
+        function openDatePickerModal() {
+            const cur = state.selectedDate || todayIso();
+            const today = todayIso();
+            const quickDates = [
+                { iso: addDaysIso(today, -1), lbl: `${t('yesterday')} (${formatShortDate(addDaysIso(today, -1))})` },
+                { iso: today, lbl: `${t('today')} (${formatShortDate(today)})` },
+                { iso: addDaysIso(today, 1), lbl: `${t('tomorrow')} (${formatShortDate(addDaysIso(today, 1))})` },
+                { iso: addDaysIso(today, 7), lbl: `+7d (${formatShortDate(addDaysIso(today, 7))})` }
+            ];
+            openModal(`
+                <div style="font-weight:800;font-size:14px;margin-bottom:8px;">${esc(getDayLabel(cur))}</div>
+                <input id="vz-date-modal-input" type="date" class="vz-input" style="margin-bottom:10px;" value="${esc(cur)}" onchange="state.selectedDate=this.value||todayIso();saveState();closeModal();render();">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;">
+                    ${quickDates.map(q => `<button type="button" class="vz-btn-soft" onclick="state.selectedDate='${q.iso}';saveState();closeModal();render();">${esc(q.lbl)}</button>`).join('')}
+                </div>
+                <div style="text-align:right;">
+                    <button type="button" class="vz-btn-soft" onclick="closeModal()">${esc(t('close'))}</button>
+                </div>
+            `);
+        }
+
+        function renderTopBars() {
+            const dateStrip = document.getElementById('vz-date-strip');
+            if (dateStrip) {
+                const curIso = state.selectedDate || todayIso();
+                dateStrip.innerHTML = `
+                    <button type="button" class="vz-date-step" onclick="stepSelectedDate(-1)" aria-label="${esc(t('yesterday'))}">‹</button>
+                    <button type="button" class="vz-date-center" onclick="openDatePickerModal()">
+                        <span>${esc(getDayLabel(curIso))}</span>
+                        <span style="opacity:0.7;">(${esc(formatShortDate(curIso))})</span>
+                    </button>
+                    <button type="button" class="vz-date-step" onclick="stepSelectedDate(1)" aria-label="${esc(t('tomorrow'))}">›</button>
+                `;
+            }
+
+            const leagueBar = document.getElementById('vz-league-bar');
+            if (leagueBar) {
+                const chips = [
+                    `<button type="button" class="vz-chip ${state.selectedFilterTid === 'all' ? 'is-active' : ''}" onclick="selectFilterLeague('all')">${esc(t('allLeagues'))}</button>`,
+                    ...TOURNAMENTS.map(x => `
+                        <button type="button" class="vz-chip ${state.selectedFilterTid === x.id ? 'is-active' : ''}" onclick="selectFilterLeague('${x.id}')">${esc(tournamentTitle(x.id))}</button>
+                    `)
+                ];
+                leagueBar.innerHTML = chips.join('');
+            }
+        }
+
+        function resolveEffectiveCupSize(cupMatchesCount = 0) {
+            if ([16, 32, 64].includes(Number(state.cupSize))) return Number(state.cupSize);
+            const cupClubsCount = state.clubs.filter(c => c.tid === 'cup_farxor').length;
+            const totalParticipants = Math.max(cupClubsCount, cupMatchesCount * 2);
+            if (totalParticipants > 32) return 64;
+            if (totalParticipants > 16) return 32;
+            return 16;
+        }
+
+        function getCupStagesForSize(size) {
+            const s = [16, 32, 64].includes(Number(size)) ? Number(size) : 16;
+            const stages = [];
+            if (s === 64) stages.push({ key: 'r64', pairs: 32, titleKey: 'stageR64' });
+            if (s >= 32) stages.push({ key: 'r32', pairs: 16, titleKey: 'stageR32' });
+            stages.push({ key: 'r16', pairs: 8, titleKey: 'stageR16' });
+            stages.push({ key: 'qf', pairs: 4, titleKey: 'stageQF' });
+            stages.push({ key: 'sf', pairs: 2, titleKey: 'stageSF' });
+            stages.push({ key: 'final', pairs: 1, titleKey: 'stageFinal' });
+            return stages;
+        }
+
+        function getCupStageTitle(stageKey) {
+            const map = {
+                r64: 'stageR64',
+                r32: 'stageR32',
+                r16: 'stageR16',
+                qf: 'stageQF',
+                sf: 'stageSF',
+                final: 'stageFinal'
+            };
+            return t(map[stageKey] || 'stageR16');
+        }
+
+        function setCupSize(size) {
+            if (size === 'auto') {
+                state.cupSize = 'auto';
+            } else {
+                state.cupSize = [16, 32, 64].includes(Number(size)) ? Number(size) : 'auto';
+            }
+            const effectiveSize = resolveEffectiveCupSize();
+            const validStages = getCupStagesForSize(effectiveSize).map(x => x.key);
+            if (state.cupStageFilter !== 'all' && !validStages.includes(state.cupStageFilter)) {
+                state.cupStageFilter = 'all';
+            }
+            if (!validStages.includes(state.adminCupStage)) {
+                state.adminCupStage = validStages[0];
+            }
+            saveState();
+            render();
+        }
+
+        function finishMatchToFt(matchId) {
+            const m = state.matches.find(x => x.id === matchId);
+            if (!m) return;
+            m.status = 'FT';
+            m.onlineTimerRunning = false;
+            m.autoFinishAt = null;
+            m.minute = 'FT';
+            saveState();
+            render();
+            toast(t('autoFinishedToast'));
         }
 
         function renderMatchRow(m, showDateInSub = false) {
@@ -2104,7 +2230,7 @@
             const onlineMin = isOnline ? getOnlineMinuteDisplay(m) : '';
             const pair = parseScorePair(m.score);
             const subLine = showDateInSub ? `${formatShortDate(m.date)} · ${m.time || '14:00'}` : (m.time || '14:00');
-            const capHint = isOnline && trn.kind === 'league' ? `max 90+${getLeagueStoppageCapForMatch(m)}'` : '';
+            const capHint = isOnline && trn.kind === 'league' ? `${t('stoppageCapPrefix')}${getLeagueStoppageCapForMatch(m)}'` : '';
 
             let rightBlock = '';
             if (m.status === 'UP') {
@@ -2118,7 +2244,9 @@
                 const ag = pair ? String(pair[1]) : '0';
                 const statusTagText = m.status === 'FT' ? t('statusFtShort') : subLine;
                 const stateBadge = isOnline
-                    ? `<span class="vz-online-pill"><span class="vz-online-dot"></span>${esc(onlineMin)}</span>${capHint ? `<span class="vz-time-sub">${esc(capHint)}</span>` : ''}`
+                    ? `<span class="vz-online-pill"><span class="vz-online-dot"></span>${esc(onlineMin)}</span>
+                       <button type="button" class="vz-btn-soft" style="min-height:24px;padding:1px 7px;font-size:10px;font-weight:800;" onclick="event.stopPropagation();finishMatchToFt('${m.id}')">${esc(t('statusFtShort'))}</button>
+                       ${capHint ? `<span class="vz-time-sub">${esc(capHint)}</span>` : ''}`
                     : `<span class="vz-status-tag">${esc(statusTagText)}</span>`;
                 const scoreCls = isOnline ? 'vz-score-line is-online' : 'vz-score-line';
 
@@ -2197,9 +2325,7 @@
             }).join('');
         }
 
-        /* =====================================================================
-           8. PRIMARY TABS: MATCHES, ONLINE, BOOKMARKS, TOURNAMENTS
-           ===================================================================== */
+        /* Основные вкладки приложения */
         function renderMatchesTab() {
             const byDate = state.matches.filter(m => (m.date || todayIso()) === state.selectedDate);
             const filtered = state.selectedFilterTid === 'all'
@@ -2270,9 +2396,7 @@
         }
 
         function renderTournamentsTab() {
-            if (state.view === 'tournament') {
-                return renderTournamentDetail();
-            }
+            if (state.view === 'tournament') return renderTournamentDetail();
 
             const groups = [
                 { key: 'higher', title: t('grpHigher') },
@@ -2309,13 +2433,90 @@
             const tid = state.leagueId;
             const trn = getTournament(tid);
             const title = tournamentTitle(tid);
+            const isCup = trn.kind === 'cup';
+            if (isCup && state.subTab === 'table') state.subTab = 'bracket';
+            if (!isCup && state.subTab === 'bracket') state.subTab = 'table';
+
             const rows = computeStandings(tid);
             const leagueMatches = state.matches.filter(m => m.tid === tid);
             const scorers = state.playerStats.filter(p => p.tid === tid && Number(p.goals || 0) > 0).sort((a, b) => Number(b.goals || 0) - Number(a.goals || 0));
             const assists = state.playerStats.filter(p => p.tid === tid && Number(p.assists || 0) > 0).sort((a, b) => Number(b.assists || 0) - Number(a.assists || 0));
 
             let bodyHtml = '';
-            if (state.subTab === 'table') {
+            if (state.subTab === 'bracket' && isCup) {
+                const isAuto = state.cupSize === 'auto';
+                const effectiveSize = resolveEffectiveCupSize(leagueMatches.length);
+                const stages = getCupStagesForSize(effectiveSize);
+                const firstStageKey = stages[0] ? stages[0].key : 'r16';
+                const stageFilter = state.cupStageFilter || 'all';
+                const visibleStages = stageFilter === 'all' ? stages : stages.filter(st => st.key === stageFilter);
+
+                const formatButtonsHtml = `
+                    <button type="button" class="${isAuto ? 'vz-btn-green' : 'vz-btn-soft'}" style="grid-column:1 / -1;min-height:36px;padding:6px 8px;font-size:11.5px;" onclick="setCupSize('auto')">
+                        ${esc(t('cupAutoLbl'))}
+                    </button>
+                    ${[64, 32, 16].map(sz => `
+                        <button type="button" class="${!isAuto && effectiveSize === sz ? 'vz-btn-green' : 'vz-btn-soft'}" style="min-height:36px;padding:6px 8px;font-size:11.5px;" onclick="setCupSize(${sz})">
+                            ${esc(t(`cup${sz}Short`))}
+                        </button>
+                    `).join('')}
+                `;
+
+                const stageChipsHtml = `
+                    <div class="vz-subtabs" style="margin-bottom:10px;">
+                        <button type="button" class="vz-subtab ${stageFilter === 'all' ? 'is-active' : ''}" onclick="state.cupStageFilter='all';saveState();render();">${esc(t('allLeagues'))}</button>
+                        ${stages.map(st => `
+                            <button type="button" class="vz-subtab ${stageFilter === st.key ? 'is-active' : ''}" onclick="state.cupStageFilter='${st.key}';saveState();render();">
+                                ${esc(t(st.titleKey))}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+
+                const stagesCardsHtml = visibleStages.map(st => {
+                    const stageMatches = leagueMatches.filter(m => {
+                        const resolved = m.cupStage && stages.some(x => x.key === m.cupStage) ? m.cupStage : firstStageKey;
+                        return resolved === st.key;
+                    });
+                    const countLabel = st.pairs === 1 ? `1 ${t('pairWord')}` : `${st.pairs} ${t('pairsWord')}`;
+
+                    return `
+                        <section class="vz-hub-card">
+                            <div class="vz-hub-header">
+                                <div class="vz-hub-header-left">
+                                    ${renderIcon('trophy')}
+                                    <div style="min-width:0;">
+                                        <div class="vz-hub-title">${esc(t(st.titleKey))}</div>
+                                        <div class="vz-hub-sub">${esc(t(`cup${effectiveSize}Short`))} · ${esc(countLabel)}</div>
+                                    </div>
+                                </div>
+                                <span class="vz-hub-count">${stageMatches.length} / ${st.pairs}</span>
+                            </div>
+                            ${stageMatches.length
+                                ? `<div>${stageMatches.map(m => renderMatchRow(m, true)).join('')}</div>`
+                                : `<div style="padding:12px 14px;font-size:12px;color:var(--vz-ink-muted);display:flex;justify-content:space-between;align-items:center;">
+                                        <span>${esc(t('tbdSlot'))}</span>
+                                        <span class="vz-pill">${esc(countLabel)}</span>
+                                   </div>`
+                            }
+                        </section>
+                    `;
+                }).join('');
+
+                bodyHtml = `
+                    <div class="vz-sub-card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                            <span style="font-weight:800;font-size:13px;">${esc(t('cupFormatLbl'))}</span>
+                            <span class="vz-pill">${esc(isAuto ? `${t('cupAutoShort')} → ${t(`cup${effectiveSize}Short`)}` : t(`cup${effectiveSize}Short`))}</span>
+                        </div>
+                        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
+                            ${formatButtonsHtml}
+                        </div>
+                    </div>
+                    ${stageChipsHtml}
+                    ${stagesCardsHtml}
+                `;
+            } else if (state.subTab === 'table') {
                 bodyHtml = `
                     <div class="vz-table-wrap">
                         <div class="vz-t-head">
@@ -2379,11 +2580,14 @@
                 <div class="vz-back-row">
                     <button type="button" class="vz-back-btn" onclick="state.view='tab';render();">← ${esc(t('back'))}</button>
                     <div class="vz-back-title">${esc(title)}</div>
-                    <span style="width:24px;display:inline-flex;justify-content:center;">${renderIcon(trn.icon)}</span>
+                    <span style="width:24px;display:inline-flex;justify-content:center;flex-shrink:0;">${renderIcon(trn.icon)}</span>
                 </div>
 
                 <div class="vz-subtabs">
-                    <button type="button" class="vz-subtab ${state.subTab === 'table' ? 'is-active' : ''}" onclick="state.subTab='table';render();">${esc(t('subTable'))}</button>
+                    ${isCup
+                        ? `<button type="button" class="vz-subtab ${state.subTab === 'bracket' ? 'is-active' : ''}" onclick="state.subTab='bracket';render();">${esc(t('subBracket'))}</button>`
+                        : `<button type="button" class="vz-subtab ${state.subTab === 'table' ? 'is-active' : ''}" onclick="state.subTab='table';render();">${esc(t('subTable'))}</button>`
+                    }
                     <button type="button" class="vz-subtab ${state.subTab === 'matches' ? 'is-active' : ''}" onclick="state.subTab='matches';render();">${esc(t('subMatches'))}</button>
                     <button type="button" class="vz-subtab ${state.subTab === 'scorers' ? 'is-active' : ''}" onclick="state.subTab='scorers';render();">${esc(t('subScorers'))}</button>
                     <button type="button" class="vz-subtab ${state.subTab === 'assists' ? 'is-active' : ''}" onclick="state.subTab='assists';render();">${esc(t('subAssists'))}</button>
@@ -2393,13 +2597,9 @@
             `;
         }
 
-        /* =====================================================================
-           9. MORE TAB: MENU-DRIVEN ADMIN, RATING, FANS, STADIUMS, TRANSFERS & SETTINGS
-           ===================================================================== */
+        /* Раздел «Ещё» и управление матчами/командами/составами/событиями */
         function renderMoreTab() {
-            if (state.view === 'more_sub' && state.moreSub) {
-                return renderMoreSubView();
-            }
+            if (state.view === 'more_sub' && state.moreSub) return renderMoreSubView();
 
             const menuItems = [
                 { key: 'admin', label: t('moreAdmin'), icon: '⚙️' },
@@ -2419,7 +2619,7 @@
                         ${menuItems.map(m => `
                             <button type="button" class="vz-menu-row" onclick="openMoreSub('${m.key}')">
                                 <span class="vz-menu-left">
-                                    <span style="font-size:18px;">${m.icon}</span>
+                                    <span style="font-size:17px;flex-shrink:0;">${m.icon}</span>
                                     <span class="vz-menu-label">${esc(m.label)}</span>
                                 </span>
                                 <span class="vz-chevron">›</span>
@@ -2461,7 +2661,7 @@
                 <div class="vz-back-row">
                     <button type="button" class="vz-back-btn" onclick="${backAction}">← ${esc(t('back'))}</button>
                     <div class="vz-back-title">${esc(headerTitle)}</div>
-                    <span style="width:12px;"></span>
+                    <span style="width:12px;flex-shrink:0;"></span>
                 </div>
                 ${inner}
             `;
@@ -2494,39 +2694,20 @@
             const matchesPerRound = Math.floor(n / 2);
             const totalMatches = matchesPerRound * totalRounds;
 
-            const presetDaysMap = {
-                '3m': 90,
-                '6m': 180,
-                '9m': 270,
-                '12m': 365
-            };
-
+            const presetDaysMap = { '3m': 90, '6m': 180, '9m': 270, '12m': 365 };
             let targetDays = null;
-            if (presetDaysMap[durationMode]) {
-                targetDays = presetDaysMap[durationMode];
-            } else if (durationMode === 'custom_days') {
-                targetDays = Math.max(7, Math.min(365, Number(customDays) || 180));
-            }
+            if (presetDaysMap[durationMode]) targetDays = presetDaysMap[durationMode];
+            else if (durationMode === 'custom_days') targetDays = Math.max(7, Math.min(365, Number(customDays) || 180));
 
             let stepDays = 1;
-            if (targetDays && totalMatches > 1) {
-                stepDays = Math.max(1, Math.round(targetDays / totalMatches));
-            } else if (targetDays && totalMatches === 1) {
-                stepDays = Math.max(1, targetDays);
-            } else {
+            if (targetDays && totalMatches > 1) stepDays = Math.max(1, Math.round(targetDays / totalMatches));
+            else if (targetDays && totalMatches === 1) stepDays = Math.max(1, targetDays);
+            else {
                 const s = Number(manualStep);
                 stepDays = (s === 0 || s === 1 || s === 7) ? s : 1;
             }
 
-            return {
-                clubCount: n,
-                legs: safeLegs,
-                totalRounds,
-                totalMatches,
-                durationMode,
-                targetDays,
-                stepDays
-            };
+            return { clubCount: n, legs: safeLegs, totalRounds, totalMatches, durationMode, targetDays, stepDays };
         }
 
         function resolveScheduledMatchDate(baseDate, matchIndex, plan) {
@@ -2554,17 +2735,13 @@
             const result = [...existing];
             for (const cand of pool) {
                 if (result.length >= targetCount) break;
-                if (!result.some(x => x.toLowerCase() === cand.toLowerCase())) {
-                    result.push(cand);
-                }
+                if (!result.some(x => x.toLowerCase() === cand.toLowerCase())) result.push(cand);
             }
             let idx = 1;
             while (result.length < targetCount) {
                 const fallback = state.lang === 'tj' ? `Дастаи ${idx}` : `Клуб ${idx}`;
                 idx += 1;
-                if (!result.some(x => x.toLowerCase() === fallback.toLowerCase())) {
-                    result.push(fallback);
-                }
+                if (!result.some(x => x.toLowerCase() === fallback.toLowerCase())) result.push(fallback);
             }
             return result.slice(0, targetCount);
         }
@@ -2596,14 +2773,14 @@
                 });
             }
 
-            if (tid === 'first_league') state.seededFirstLeague = true;
+            if (tid === 'shahrak_a') state.seededShahrakA = true;
             saveState();
             render();
             toast(t('savedToast'));
         }
 
         function renderUnifiedAdminPanel() {
-            const tid = state.adminTid || 'first_league';
+            const tid = state.adminTid || 'shahrak_a';
             const trn = getTournament(tid);
             const compSelectorLabel = trn.kind === 'cup'
                 ? t('selectCupLbl')
@@ -2665,7 +2842,7 @@
                             ${adminMenuList.map(item => `
                                 <button type="button" class="vz-menu-row" onclick="openAdminSection('${item.key}')">
                                     <span class="vz-menu-left">
-                                        <span style="font-size:17px;">${item.icon}</span>
+                                        <span style="font-size:17px;flex-shrink:0;">${item.icon}</span>
                                         <span class="vz-menu-label">${esc(item.label)}</span>
                                     </span>
                                     <span style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
@@ -2704,6 +2881,54 @@
             }
 
             if (state.adminSection === 'draw') {
+                if (trn.kind === 'cup') {
+                    const isAuto = state.cupSize === 'auto';
+                    const effectiveSize = resolveEffectiveCupSize(compMatches.length);
+                    const cupStages = getCupStagesForSize(effectiveSize);
+                    const activeStage = cupStages.some(s => s.key === state.adminCupStage) ? state.adminCupStage : cupStages[0].key;
+                    const cupPairsCount = Math.floor(compClubs.length / 2);
+
+                    return `
+                        ${leagueSelectorCard}
+                        <div class="vz-sub-card">
+                            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;">
+                                <span style="font-weight:800;font-size:13px;">${esc(t('drawCupBtn'))}</span>
+                                <span class="vz-pill">${esc(t(`cup${effectiveSize}Short`))}</span>
+                            </div>
+
+                            <div style="margin-bottom:8px;">
+                                <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:4px;">${esc(t('cupFormatLbl'))}</div>
+                                <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
+                                    <button type="button" class="${isAuto ? 'vz-btn-green' : 'vz-btn-soft'}" style="grid-column:1 / -1;min-height:36px;padding:6px 8px;font-size:11.5px;" onclick="setCupSize('auto')">${esc(t('cupAutoLbl'))}</button>
+                                    ${[64, 32, 16].map(sz => `
+                                        <button type="button" class="${!isAuto && effectiveSize === sz ? 'vz-btn-green' : 'vz-btn-soft'}" style="min-height:36px;padding:6px 8px;font-size:11.5px;" onclick="setCupSize(${sz})">${esc(t(`cup${sz}Short`))}</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom:8px;">
+                                <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:4px;">${esc(t('cupStageLbl'))}</div>
+                                <select id="vz-cup-stage-select" class="vz-select" onchange="state.adminCupStage=this.value;saveState();render();">
+                                    ${cupStages.map(st => `<option value="${st.key}" ${activeStage === st.key ? 'selected' : ''}>${esc(t(st.titleKey))} (${st.pairs} ${esc(st.pairs === 1 ? t('pairWord') : t('pairsWord'))})</option>`).join('')}
+                                </select>
+                            </div>
+
+                            <div style="display:grid;grid-template-columns:1fr 86px;gap:6px;margin-bottom:8px;">
+                                <input id="vz-draw-date" type="date" class="vz-input" style="padding:7px 8px;font-size:11.5px;" value="${esc(tomorrowIso)}">
+                                <input id="vz-draw-time" class="vz-input" style="padding:7px 8px;font-size:11.5px;" value="14:00" placeholder="${esc(t('timePh'))}">
+                            </div>
+
+                            <div style="font-size:11px;color:var(--vz-ink-muted);margin-bottom:8px;">
+                                ${esc(tournamentTitle(tid))}: <strong>${compClubs.length}</strong> (${cupPairsCount} ${esc(cupPairsCount === 1 ? t('pairWord') : t('pairsWord'))})
+                            </div>
+
+                            <button type="button" class="vz-btn-green" style="width:100%;" onclick="adminRunDraw()">
+                                ${esc(t('drawCupBtn'))}
+                            </button>
+                        </div>
+                    `;
+                }
+
                 const timeModeRowHtml = isStepMode
                     ? `
                         <div style="display:grid;grid-template-columns:1.35fr 0.85fr;gap:8px;margin-bottom:8px;">
@@ -2811,11 +3036,24 @@
             }
 
             if (state.adminSection === 'new_match') {
+                const isCupTid = trn.kind === 'cup';
+                const effectiveSize = resolveEffectiveCupSize(compMatches.length);
+                const cupStages = getCupStagesForSize(effectiveSize);
+                const activeStage = cupStages.some(s => s.key === state.adminCupStage) ? state.adminCupStage : cupStages[0].key;
+
                 return `
                     ${leagueSelectorCard}
                     <div class="vz-sub-card">
                         <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('manualMatchTitle'))}</div>
                         <div style="display:grid;gap:8px;">
+                            ${isCupTid ? `
+                                <div>
+                                    <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:4px;">${esc(t('cupStageLbl'))}</div>
+                                    <select id="vz-m-cup-stage" class="vz-select" onchange="state.adminCupStage=this.value;saveState();">
+                                        ${cupStages.map(st => `<option value="${st.key}" ${activeStage === st.key ? 'selected' : ''}>${esc(t(st.titleKey))}</option>`).join('')}
+                                    </select>
+                                </div>
+                            ` : ''}
                             <input id="vz-m-home" class="vz-input" list="vz-club-datalist" placeholder="${esc(t('homePh'))}">
                             <input id="vz-m-away" class="vz-input" list="vz-club-datalist" placeholder="${esc(t('awayPh'))}">
                             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -2839,13 +3077,15 @@
                         ${compMatches.length ? compMatches.map(m => {
                             const isOnline = m.status === 'ONLINE';
                             const minBadge = isOnline ? ` · ${getOnlineMinuteDisplay(m)}` : '';
+                            const stageTag = trn.kind === 'cup' && m.cupStage ? ` · ${getCupStageTitle(m.cupStage)}` : '';
                             return `
                                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--vz-border);">
                                     <div style="min-width:0;flex:1;">
                                         <div style="font-weight:800;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(m.home)} — ${esc(m.away)}</div>
-                                        <div style="font-size:11px;color:var(--vz-ink-muted);">${esc(formatFullDate(m.date))} · ${esc(m.time || '14:00')} · <strong>${esc(m.score || '0 : 0')}</strong> (${esc(localizedStatusLabel(m.status))}${esc(minBadge)})</div>
+                                        <div style="font-size:11px;color:var(--vz-ink-muted);">${esc(formatFullDate(m.date))} · ${esc(m.time || '14:00')}${esc(stageTag)} · <strong>${esc(m.score || '0 : 0')}</strong> (${esc(localizedStatusLabel(m.status))}${esc(minBadge)})</div>
                                     </div>
                                     <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                                        ${isOnline ? `<button type="button" class="vz-btn-soft" style="min-height:36px;padding:5px 8px;font-weight:800;" onclick="finishMatchToFt('${m.id}')">${esc(t('statusFtShort'))}</button>` : ''}
                                         <button type="button" class="vz-btn-soft" style="min-height:36px;padding:5px 9px;" onclick="openMatchEditModal('${m.id}')" title="${esc(t('editBtnTitle'))}">✏️</button>
                                         <button type="button" class="vz-btn-soft" style="min-height:36px;padding:5px 9px;color:#dc2626;" onclick="adminDeleteMatch('${m.id}')" title="${esc(t('deleteBtnTitle'))}">×</button>
                                     </div>
@@ -2945,7 +3185,7 @@
             const nameEl = document.getElementById('vz-admin-name');
             const waEl = document.getElementById('vz-admin-wa');
             if (club) {
-                const tid = state.adminTid || 'first_league';
+                const tid = state.adminTid || 'shahrak_a';
                 const assigned = state.admins[tid];
                 if (nameEl) {
                     nameEl.value = (assigned && assigned.clubId === club.id && assigned.name)
@@ -2966,7 +3206,7 @@
             const name = ((nameEl && nameEl.value) || '').trim();
             const whatsapp = ((waEl && waEl.value) || '').trim();
             if (!name) return;
-            const tid = state.adminTid || 'first_league';
+            const tid = state.adminTid || 'shahrak_a';
             clearClubDeletedMark(tid, name);
             const existing = state.clubs.find(c => c.tid === tid && c.name.toLowerCase() === name.toLowerCase());
             if (existing) {
@@ -2983,7 +3223,7 @@
                 state.clubs.push(newClub);
                 state.selectedAdminClubId = newClub.id;
             }
-            if (tid === 'first_league') state.seededFirstLeague = true;
+            if (tid === 'shahrak_a') state.seededShahrakA = true;
             saveState();
             render();
             toast(t('savedToast'));
@@ -2998,10 +3238,8 @@
             const club = state.clubs.find(c => c.id === clubId) || null;
             if (!name && !club) return;
             const finalName = name || `${t('coachRoleDefault')} · ${club.name}`;
-            const tid = state.adminTid || 'first_league';
-            if (club && wa) {
-                club.whatsapp = wa;
-            }
+            const tid = state.adminTid || 'shahrak_a';
+            if (club && wa) club.whatsapp = wa;
             state.admins[tid] = {
                 name: finalName,
                 pin,
@@ -3019,7 +3257,7 @@
             const club = state.clubs.find(c => c.id === clubId);
             if (club) {
                 markClubDeletedByUser(club.tid, club.name);
-                if (club.tid === 'first_league') state.seededFirstLeague = true;
+                if (club.tid === 'shahrak_a') state.seededShahrakA = true;
             }
             state.clubs = state.clubs.filter(c => c.id !== clubId);
             state.favs = state.favs.filter(id => id !== clubId);
@@ -3029,7 +3267,7 @@
         }
 
         function adminRunDraw() {
-            const tid = state.adminTid || 'first_league';
+            const tid = state.adminTid || 'shahrak_a';
             const trn = getTournament(tid);
             const clubs = state.clubs.filter(c => c.tid === tid);
             if (clubs.length < 2) return;
@@ -3068,13 +3306,22 @@
             let matchOrder = 0;
 
             if (trn.kind === 'cup') {
-                for (let i = 0; i + 1 < pool.length; i += 2) {
+                const effectiveSize = resolveEffectiveCupSize(Math.floor(pool.length / 2));
+                const cupStages = getCupStagesForSize(effectiveSize);
+                const stageSelEl = document.getElementById('vz-cup-stage-select');
+                const selectedStage = stageSelEl ? stageSelEl.value : (cupStages.some(s => s.key === state.adminCupStage) ? state.adminCupStage : cupStages[0].key);
+                state.adminCupStage = selectedStage;
+                const stageObj = cupStages.find(s => s.key === selectedStage) || cupStages[0];
+                const maxPairs = stageObj ? stageObj.pairs : Math.floor(pool.length / 2);
+
+                for (let i = 0; i + 1 < pool.length && matchOrder < maxPairs; i += 2) {
                     const matchDate = resolveScheduledMatchDate(baseDate, matchOrder, plan);
                     const matchTime = resolveMatchTimeForDraw(baseTime, timeMode, matchOrder, stepMinutes);
                     matchOrder += 1;
                     state.matches.push({
                         id: 'm_' + tid + '_' + Date.now() + '_' + i,
                         tid,
+                        cupStage: selectedStage,
                         home: pool[i],
                         away: pool[i + 1],
                         date: matchDate,
@@ -3133,7 +3380,14 @@
             const timeVal = ((document.getElementById('vz-m-time') || {}).value || '').trim() || '15:00';
             if (!home || !away) return;
 
-            const tid = state.adminTid || 'friendlies';
+            const tid = state.adminTid || 'open_friendlies';
+            const trn = getTournament(tid);
+            const cupStageEl = document.getElementById('vz-m-cup-stage');
+            const cupStage = trn.kind === 'cup'
+                ? (cupStageEl ? cupStageEl.value : (state.adminCupStage || 'r16'))
+                : undefined;
+            if (cupStage) state.adminCupStage = cupStage;
+
             [home, away].forEach(name => {
                 if (!state.clubs.some(c => c.tid === tid && c.name.toLowerCase() === name.toLowerCase())) {
                     state.clubs.push({
@@ -3146,7 +3400,7 @@
                 }
             });
 
-            state.matches.unshift({
+            const newMatch = {
                 id: 'm_man_' + Date.now(),
                 tid,
                 home,
@@ -3155,7 +3409,9 @@
                 time: timeVal,
                 score: '0 : 0',
                 status: 'UP'
-            });
+            };
+            if (cupStage) newMatch.cupStage = cupStage;
+            state.matches.unshift(newMatch);
 
             saveState();
             render();
@@ -3237,19 +3493,14 @@
             const hgEl = document.getElementById('vz-modal-hg');
             const agEl = document.getElementById('vz-modal-ag');
             if (!hgEl || !agEl) return;
-            if (side === 'home') {
-                hgEl.textContent = String(Math.max(0, Number(hgEl.textContent || 0) + delta));
-            } else {
-                agEl.textContent = String(Math.max(0, Number(agEl.textContent || 0) + delta));
-            }
+            if (side === 'home') hgEl.textContent = String(Math.max(0, Number(hgEl.textContent || 0) + delta));
+            else agEl.textContent = String(Math.max(0, Number(agEl.textContent || 0) + delta));
         }
 
         function toggleMinuteRowInModal() {
             const stEl = document.getElementById('vz-edit-status');
             const wrap = document.getElementById('vz-edit-min-wrap');
-            if (stEl && wrap) {
-                wrap.style.display = stEl.value === 'ONLINE' ? 'block' : 'none';
-            }
+            if (stEl && wrap) wrap.style.display = stEl.value === 'ONLINE' ? 'block' : 'none';
         }
 
         function toggleModalOnlineClock() {
@@ -3279,13 +3530,17 @@
             if (nextStatus === 'ONLINE') {
                 const formatted = formatSafeMatchClock(m, rawMin);
                 const parsedNum = parseInt(formatted, 10) || 1;
+                const maxAllowed = getMatchMaxMinute(m);
+                const remainingMins = Math.max(1, maxAllowed - parsedNum + 1);
                 m.onlineBaseMinute = parsedNum;
                 m.onlineStartedAt = Date.now();
                 m.onlineTimerRunning = window._vzModalClockRunning !== false;
+                m.autoFinishAt = Date.now() + remainingMins * 60000;
                 m.minute = formatted;
             } else {
                 m.onlineTimerRunning = false;
-                m.minute = nextStatus === 'FT' ? '90\'' : '';
+                m.autoFinishAt = null;
+                m.minute = nextStatus === 'FT' ? 'FT' : '';
             }
 
             closeModal();
@@ -3300,19 +3555,13 @@
             const assists = Math.max(0, Number((document.getElementById('vz-stat-assists') || {}).value || 0));
             if (!name) return;
 
-            const tid = state.adminTid || 'first_league';
+            const tid = state.adminTid || 'shahrak_a';
             const existing = state.playerStats.find(p => p.tid === tid && p.name.toLowerCase() === name.toLowerCase());
             if (existing) {
                 existing.goals = Number(existing.goals || 0) + goals;
                 existing.assists = Number(existing.assists || 0) + assists;
             } else {
-                state.playerStats.push({
-                    id: 'ps_' + Date.now(),
-                    tid,
-                    name,
-                    goals,
-                    assists
-                });
+                state.playerStats.push({ id: 'ps_' + Date.now(), tid, name, goals, assists });
             }
             saveState();
             render();
@@ -3351,11 +3600,8 @@
                 <div class="vz-sub-card">
                     ${list.length ? list.map((item, idx) => {
                         let trendHtml = `<span style="color:var(--vz-ink-muted);font-size:11px;font-weight:800;">— 0</span>`;
-                        if (item.delta > 0) {
-                            trendHtml = `<span style="color:#16a34a;font-size:11px;font-weight:800;">▲ +${item.delta}</span>`;
-                        } else if (item.delta < 0) {
-                            trendHtml = `<span style="color:#dc2626;font-size:11px;font-weight:800;">▼ ${item.delta}</span>`;
-                        }
+                        if (item.delta > 0) trendHtml = `<span style="color:#16a34a;font-size:11px;font-weight:800;">▲ +${item.delta}</span>`;
+                        else if (item.delta < 0) trendHtml = `<span style="color:#dc2626;font-size:11px;font-weight:800;">▼ ${item.delta}</span>`;
                         return `
                             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--vz-border);font-size:12.5px;">
                                 <div style="min-width:0;flex:1;">
@@ -3374,7 +3620,7 @@
         }
 
         function renderFansVotingView() {
-            const tid = state.adminTid || 'higher_league';
+            const tid = state.adminTid || 'higher_amateur';
             const trn = getTournament(tid);
             const fanTitle = trn.kind === 'cup'
                 ? t('fansCupTitle')
@@ -3539,11 +3785,7 @@
             const club = ((document.getElementById('vz-cn-club') || {}).value || '').trim();
             const positions = ((document.getElementById('vz-cn-pos') || {}).value || '').trim();
             if (!club || !positions) return;
-            state.clubNeeds.unshift({
-                id: 'cn_' + Date.now(),
-                club,
-                positions
-            });
+            state.clubNeeds.unshift({ id: 'cn_' + Date.now(), club, positions });
             saveState();
             render();
             toast(t('savedToast'));
@@ -3579,19 +3821,17 @@
             state.favMatches = [];
             state.admins = {};
             state.deletedClubNames = {};
-            state.seededFirstLeague = false;
+            state.seededShahrakA = false;
             state.selectedDate = todayIso();
             state.selectedFilterTid = 'all';
-            ensureFirstLeagueTestClubs();
+            ensureShahrakAClubs();
             seedInitialMatchesQuietly();
             saveState();
             render();
             toast(t('resetToast'));
         }
 
-        /* =====================================================================
-           10. MODAL & CLUB SEARCH
-           ===================================================================== */
+        /* Модальное окно и поиск клуба */
         function openModal(html) {
             const modal = document.getElementById('vz-modal');
             const backdrop = document.getElementById('vz-backdrop');
@@ -3638,10 +3878,9 @@
             `).join('');
         }
 
-        /* =====================================================================
-           11. MASTER RENDER & LIVE MINUTE REFRESH
-           ===================================================================== */
+        /* Рендер интерфейса и фоновый контроль таймера матчей */
         function render() {
+            settleExpiredLiveMatches(false);
             document.documentElement.lang = t('htmlLang');
             document.title = t('pageTitle');
             document.body.classList.toggle('vz-dark', state.theme === 'dark');
@@ -3688,11 +3927,11 @@
         render();
 
         setInterval(() => {
-            if (state.matches.some(m => m.status === 'ONLINE' && m.onlineTimerRunning !== false)) {
-                const modalOpen = document.getElementById('vz-backdrop')?.classList.contains('is-open');
-                if (!modalOpen) render();
-            }
-        }, 30000);
+            const autoChanged = settleExpiredLiveMatches(true);
+            const hasActiveOnline = state.matches.some(m => m.status === 'ONLINE' && m.onlineTimerRunning !== false);
+            const modalOpen = document.getElementById('vz-backdrop')?.classList.contains('is-open');
+            if ((autoChanged || hasActiveOnline) && !modalOpen) render();
+        }, 15000);
     </script>
 </body>
 </html>
