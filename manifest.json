@@ -1,13 +1,13 @@
 {
   "name": "Varzid",
   "short_name": "Varzid",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#f2f5f3",
+  "theme_color": "#15803d",
   "icons": [
     {
-      "src": "/icon.png",
+      "src": "./icon.png",
       "sizes": "512x512",
       "type": "image/png"
     }
