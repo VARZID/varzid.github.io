@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Varzid — футбол пархар · любительский</title>
+    <title>Varzid — футбол фархор · ҳаваскорӣ</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -599,6 +598,10 @@
             border-bottom: 1px solid var(--vz-border);
         }
 
+        .vz-t-head.is-mahalla, .vz-t-row.is-mahalla {
+            grid-template-columns: 22px minmax(0, 1.9fr) 24px 24px 24px 24px 32px;
+        }
+
         .vz-t-head {
             font-size: 10px;
             font-weight: 800;
@@ -686,6 +689,23 @@
             font-weight: 800;
             background: rgba(21, 128, 61, 0.14);
             color: var(--vz-accent);
+        }
+
+        .vz-jamoat-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .vz-jamoat-chip {
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 10.5px;
+            font-weight: 700;
+            background: var(--vz-surface-muted);
+            border: 1px solid var(--vz-border);
+            color: var(--vz-ink-soft);
         }
 
         /* Нижняя панель навигации */
@@ -801,7 +821,7 @@
         <header class="vz-header">
             <button type="button" class="vz-brand-btn" onclick="goTab('matches')">
                 <div class="vz-brand-title" id="vz-brand-title">Varzid</div>
-                <div class="vz-brand-sub" id="vz-brand-sub">футбол пархар · любительский</div>
+                <div class="vz-brand-sub" id="vz-brand-sub">футбол фархор · ҳаваскорӣ</div>
             </button>
 
             <div class="vz-header-actions">
@@ -881,17 +901,61 @@
     <div class="vz-toast" id="vz-toast"></div>
 
     <script>
-        /* Строго разделённый словарь переводов: русский режим (Пархар) и таджикский режим (Фархор) */
-        const STORAGE_KEY = 'varzid_parkhar_farxor_final_v12';
+        const STORAGE_KEY = 'varzid_parkhar_farxor_final_v13';
+
+        const VARZID_STRUCTURE = {
+            district: 'farkhor',
+            branches: [
+                {
+                    id: 'farkhor_jamoats',
+                    name: 'Ҷамоатҳо',
+                    display: 'collapsible_group',
+                    format: 'flexible_knockout',
+                    jamoats_count: 9,
+                    target_qualifiers: 7,
+                    auto_bye: true,
+                    sub_jamoats: [
+                        'Дарқад', 'Гулшан', 'Ғалаба', 'Чорбоғ',
+                        'Деҳқонобод', 'Ватан', 'Истиқлол', 'Сарбанд', 'Зафар'
+                    ],
+                    to: 'higher_amateur'
+                },
+                {
+                    id: 'farkhor_center',
+                    name: 'Марказ',
+                    format: 'flexible_knockout',
+                    target_qualifiers: 5,
+                    auto_bye: true,
+                    to: 'higher_amateur'
+                }
+            ],
+            district_final: {
+                id: 'higher_amateur',
+                name: 'Пархар',
+                format: 'points_table',
+                teams_count: 12,
+                promote_top: 1,
+                to: 'khatlon_toj'
+            },
+            community_board: {
+                id: 'open_friendlies',
+                name: 'Сафи Маҳалла',
+                type: 'open_amateur_points',
+                unlimited_teams: true,
+                scoring: { win: 3, draw: 1, loss: 0 },
+                tiebreakers: ['points', 'head_to_head_match', 'wins', 'draws', 'fewest_losses'],
+                use_goals_for_ranking: false
+            }
+        };
 
         const I18N = {
             ru: {
                 htmlLang: 'ru',
                 brandTitle: 'Varzid',
-                pageTitle: 'Varzid — футбол пархар · любительский',
-                sub: 'футбол пархар · любительский',
+                pageTitle: 'Varzid — футбол фархор · любительский',
+                sub: 'футбол фархор · любительский',
                 toggleLabel: 'Ru',
-                districtTag: 'Пархар',
+                districtTag: 'Фархор',
                 searchBtnLabel: 'Поиск клуба',
                 primaryNavAria: 'Основная навигация',
                 tabMatches: 'Матчи',
@@ -903,25 +967,29 @@
                 yesterday: 'ВЧЕРА',
                 tomorrow: 'ЗАВТРА',
                 weekdayShort: ['ВС', 'ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ'],
-                allLeagues: 'Все группы',
-                grpHigher: 'Пархар · Финальный этап',
-                grpDistrict: 'Пархар · Центральные группы',
-                grpRegional: 'Пархар · Окружные группы',
-                grpCompetitions: 'Пархар · Кубки',
-                grpOther: 'Пархар · Открытые игры',
-                secHigher: 'Высшая группа',
-                secFirst: 'Группа А',
-                secSecond: 'Группа Б',
-                secReg1: 'Группа 1',
-                secReg2: 'Группа 2',
-                secReg3: 'Группа 3',
-                secReg4: 'Группа 4',
-                secReg5: 'Группа 5',
-                secReg6: 'Группа 6',
-                secReg7: 'Группа 7',
-                secReg8: 'Группа 8',
-                secCup: 'Кубки Пархар',
-                secFriendlies: 'Товарищеские матчи',
+                allLeagues: 'Все разделы',
+                grpHigher: 'Фархор · Финальная таблица (12)',
+                grpDistrict: 'Фархор · Отбор (7 + 5)',
+                grpRegional: 'Фархор · 9 Джамоатов (под 1 именем)',
+                grpCompetitions: 'Фархор · Кубки',
+                grpOther: 'Фархор · Сафи Маҳалла',
+                secHigher: 'Пархар (12)',
+                secFirst: 'Марказ (5 квот)',
+                secSecond: 'Резерв Марказ',
+                secReg1: 'Дарқад',
+                secReg2: 'Гулшан',
+                secReg3: 'Ғалаба',
+                secReg4: 'Чорбоғ',
+                secReg5: 'Деҳқонобод',
+                secReg6: 'Ватан',
+                secReg7: 'Истиқлол',
+                secReg8: 'Сарбанд',
+                secCup: 'Кубок Фархор',
+                secFriendlies: 'Сафи Маҳалла',
+                jamoatsGroupTitle: 'Джамоаты (9 · авто-вылет → 7)',
+                jamoatsGroupSub: 'flexible_knockout + auto_bye · 7 в Пархар',
+                mahallaRuleNote: '3/1/0 · Место по очкам и встречам (без голов)',
+                quotaHint: '7 Джамоаты + 5 Марказ = 12 · 1-е место → Тоҷи Хатлон',
                 back: 'Назад',
                 close: 'Закрыть',
                 subTable: 'Таблица',
@@ -967,16 +1035,16 @@
                 moreStadiums: 'Стадионы',
                 moreTransfers: 'Трансферы',
                 moreSettings: 'Настройки',
-                selectLeagueLbl: 'Выбор группы',
+                selectLeagueLbl: 'Выбор раздела',
                 selectCupLbl: 'Выбор кубка',
-                selectFriendlyLbl: 'Выбор встречи',
+                selectFriendlyLbl: 'Выбор Сафи Маҳалла',
                 addClub: 'Добавить клуб',
                 clubNamePh: 'Название клуба',
                 clubWhatsappPh: 'WhatsApp (992...)',
                 deleteBtnTitle: 'Удалить',
                 editBtnTitle: 'Изменить',
                 drawTitle: 'Жеребьёвка',
-                drawLeagueBtn: 'Жеребьёвка группы',
+                drawLeagueBtn: 'Жеребьёвка раздела',
                 drawCupBtn: 'Жеребьёвка кубка',
                 drawTimeModeLbl: 'Режим времени',
                 drawSameTime: 'В одно время',
@@ -1040,11 +1108,11 @@
                 winShort: 'В',
                 drawShort: 'Н',
                 lossShort: 'П',
-                fansLeagueTitle: 'Голосование в группе',
+                fansLeagueTitle: 'Голосование в разделе',
                 fansLeagueSubtitle: 'Выбор клуба',
-                fansCupTitle: 'Голосование в Кубках Пархар',
+                fansCupTitle: 'Голосование в Кубке Фархор',
                 fansCupSubtitle: 'Выбор клуба',
-                fansFriendlyTitle: 'Голосование в товарищеских матчах',
+                fansFriendlyTitle: 'Голосование в Сафи Маҳалла',
                 fansFriendlySubtitle: 'Выбор клуба',
                 votesWord: 'голосов',
                 stadiumNamePh: 'Название стадиона',
@@ -1062,7 +1130,7 @@
                 posUni: 'Универсал',
                 expStreet: 'Уличный',
                 expSchool: 'Школа футбола',
-                expPro: 'Опыт групп',
+                expPro: 'Опыт игр',
                 freeAgentTitle: 'Свободный игрок',
                 agePh: 'Возраст',
                 phoneWhatsappPh: 'WhatsApp (992...)',
@@ -1098,28 +1166,32 @@
                 yesterday: 'ДИРӮЗ',
                 tomorrow: 'ПАРДО',
                 weekdayShort: ['ЯШ', 'ДШ', 'СШ', 'ЧШ', 'ПШ', 'ҶМ', 'ШБ'],
-                allLeagues: 'Ҳамаи гурӯҳҳо',
-                grpHigher: 'Фархор · Марҳилаи ниҳоӣ',
-                grpDistrict: 'Фархор · Марказ',
-                grpRegional: 'Фархор · Ҳавзаҳо',
-                grpCompetitions: 'Фархор · Ҷомҳо',
-                grpOther: 'Фархор · Бозиҳои кушод',
-                secHigher: 'Гурӯҳи олӣ',
-                secFirst: 'Гурӯҳи А',
-                secSecond: 'Гурӯҳи Б',
-                secReg1: 'Гурӯҳи 1',
-                secReg2: 'Гурӯҳи 2',
-                secReg3: 'Гурӯҳи 3',
-                secReg4: 'Гурӯҳи 4',
-                secReg5: 'Гурӯҳи 5',
-                secReg6: 'Гурӯҳи 6',
-                secReg7: 'Гурӯҳи 7',
-                secReg8: 'Гурӯҳи 8',
+                allLeagues: 'Ҳамаи бахшҳо',
+                grpHigher: 'Фархор · Таблицаи Пархар (12)',
+                grpDistrict: 'Фархор · Марказ (5 роҳхат)',
+                grpRegional: 'Фархор · 9 Ҷамоат (зери 1 ном)',
+                grpCompetitions: 'Фархор · Ҷом',
+                grpOther: 'Фархор · Сафи Маҳалла',
+                secHigher: 'Пархар (12)',
+                secFirst: 'Марказ (5 роҳхат)',
+                secSecond: 'Захираи Марказ',
+                secReg1: 'Дарқад',
+                secReg2: 'Гулшан',
+                secReg3: 'Ғалаба',
+                secReg4: 'Чорбоғ',
+                secReg5: 'Деҳқонобод',
+                secReg6: 'Ватан',
+                secReg7: 'Истиқлол',
+                secReg8: 'Сарбанд',
                 secCup: 'Ҷоми Фархор',
-                secFriendlies: 'Бозиҳои дӯстона',
+                secFriendlies: 'Сафи Маҳалла',
+                jamoatsGroupTitle: 'Ҷамоатҳо (9 · вылет → 7)',
+                jamoatsGroupSub: 'flexible_knockout + auto_bye · 7 ба Пархар',
+                mahallaRuleNote: '3/1/0 · Мақом аз рӯи хол ва встреча (бе гол)',
+                quotaHint: '7 Ҷамоат + 5 Марказ = 12 · Ҷойи 1 → Тоҷи Хатлон',
                 back: 'Бозгашт',
                 close: 'Пӯшидан',
-                subTable: 'Ҷадвал',
+                subTable: 'Таблица',
                 subBracket: 'Ҷадвали плей-офф',
                 subMatches: 'Бозиҳо',
                 subScorers: 'Нишонзанҳо',
@@ -1145,10 +1217,10 @@
                 tbdSlot: 'Ҷуфт интизор аст',
                 colTeam: 'Даста',
                 colPlayed: 'Б',
-                colWon: 'Ғ',
-                colDraw: 'М',
+                colWon: 'П',
+                colDraw: 'Н',
                 colLoss: 'Ш',
-                colDiff: '±',
+                colDiff: 'В',
                 colPts: 'Х',
                 empty: 'Ҳоло холӣ аст',
                 loadDemoBtn: 'Боркунии маълумоти намунавӣ',
@@ -1162,16 +1234,16 @@
                 moreStadiums: 'Варзишгоҳҳо',
                 moreTransfers: 'Трансферҳо',
                 moreSettings: 'Танзимот',
-                selectLeagueLbl: 'Интихоби гурӯҳ',
+                selectLeagueLbl: 'Интихоби бахш',
                 selectCupLbl: 'Интихоби Ҷом',
-                selectFriendlyLbl: 'Интихоби вохӯрӣ',
+                selectFriendlyLbl: 'Интихоби Сафи Маҳалла',
                 addClub: 'Иловаи даста',
                 clubNamePh: 'Номи даста',
                 clubWhatsappPh: 'WhatsApp (992...)',
                 deleteBtnTitle: 'Нест кардан',
                 editBtnTitle: 'Таҳрир',
                 drawTitle: 'Қуръакашӣ',
-                drawLeagueBtn: 'Қуръакашии гурӯҳ',
+                drawLeagueBtn: 'Қуръакашии бахш',
                 drawCupBtn: 'Қуръакашии Ҷом',
                 drawTimeModeLbl: 'Режими вақт',
                 drawSameTime: 'Дар як вақт',
@@ -1232,14 +1304,14 @@
                 stoppageCapPrefix: 'макс 90+',
                 ratingSubtitle: 'Рейтинги умумии дастаҳо',
                 ratingPtsLbl: 'хол',
-                winShort: 'Ғ',
-                drawShort: 'М',
-                lossShort: 'Ш',
-                fansLeagueTitle: 'Овоздиҳӣ дар гурӯҳ',
+                winShort: 'П',
+                drawShort: 'Н',
+                lossShort: 'Б',
+                fansLeagueTitle: 'Овоздиҳӣ дар бахш',
                 fansLeagueSubtitle: 'Интихоби даста',
                 fansCupTitle: 'Овоздиҳӣ дар Ҷом',
                 fansCupSubtitle: 'Интихоби даста',
-                fansFriendlyTitle: 'Овоздиҳӣ дар бозиҳои дӯстона',
+                fansFriendlyTitle: 'Овоздиҳӣ дар Сафи Маҳалла',
                 fansFriendlySubtitle: 'Интихоби даста',
                 votesWord: 'овоз',
                 stadiumNamePh: 'Номи варзишгоҳ',
@@ -1257,7 +1329,7 @@
                 posUni: 'Универсал',
                 expStreet: 'Кӯчагӣ',
                 expSchool: 'Мактаби футбол',
-                expPro: 'Таҷрибаи гурӯҳҳо',
+                expPro: 'Таҷрибаи бозиҳо',
                 freeAgentTitle: 'Бозингари озод',
                 agePh: 'Синну сол',
                 phoneWhatsappPh: 'WhatsApp (992...)',
@@ -1667,2272 +1739,4 @@
                         if (typeof d.cupStageFilter === 'string') state.cupStageFilter = d.cupStageFilter;
                         if (typeof d.adminCupStage === 'string') state.adminCupStage = d.adminCupStage;
                         if (typeof d.seededShahrakA === 'boolean') state.seededShahrakA = d.seededShahrakA;
-                        if (d.deletedClubNames && typeof d.deletedClubNames === 'object') state.deletedClubNames = d.deletedClubNames;
-                        if (typeof d.selectedDate === 'string' && d.selectedDate.includes('-')) state.selectedDate = d.selectedDate;
-                        if (d.admins && typeof d.admins === 'object') state.admins = d.admins;
-                        if (Array.isArray(d.clubs)) state.clubs = d.clubs;
-                        if (Array.isArray(d.matches)) {
-                            state.matches = d.matches
-                                .filter(m => m && m.tid !== 'cup_neighbors')
-                                .map(m => ({
-                                    ...m,
-                                    status: m.status === 'LIVE' ? 'ONLINE' : (m.status || 'UP')
-                                }));
-                        }
-                        if (Array.isArray(d.playerStats)) state.playerStats = d.playerStats;
-                        if (d.champVotes && typeof d.champVotes === 'object') state.champVotes = d.champVotes;
-                        if (d.userChampPick && typeof d.userChampPick === 'object') state.userChampPick = d.userChampPick;
-                        if (Array.isArray(d.stadiums)) state.stadiums = d.stadiums;
-                        if (Array.isArray(d.freeAgents)) state.freeAgents = d.freeAgents;
-                        if (Array.isArray(d.clubNeeds)) state.clubNeeds = d.clubNeeds;
-                        if (Array.isArray(d.favs)) state.favs = d.favs;
-                        if (Array.isArray(d.favMatches)) state.favMatches = d.favMatches;
-                    }
-                }
-            } catch (_) {
-                try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
-            }
-            ensureShahrakAClubs();
-            if (!state.matches.length) seedInitialMatchesQuietly();
-            settleExpiredLiveMatches(false);
-            saveState();
-        }
-
-        function seedInitialMatchesQuietly() {
-            const today = state.selectedDate || todayIso();
-            state.matches = [
-                {
-                    id: 'm_init_ha_1',
-                    tid: 'higher_amateur',
-                    home: 'ФК Пархар',
-                    away: 'Сардор',
-                    date: today,
-                    time: '15:00',
-                    score: '2 : 1',
-                    status: 'ONLINE',
-                    onlineBaseMinute: 97,
-                    onlineStartedAt: Date.now(),
-                    onlineTimerRunning: false,
-                    minute: "90+7'"
-                },
-                {
-                    id: 'm_init_sa_1',
-                    tid: 'shahrak_a',
-                    home: 'ФК Варзид',
-                    away: 'ФК Овард',
-                    date: today,
-                    time: '17:00',
-                    score: '1 : 1',
-                    status: 'ONLINE',
-                    onlineBaseMinute: 100,
-                    onlineStartedAt: Date.now(),
-                    onlineTimerRunning: false,
-                    minute: "90+10'"
-                },
-                {
-                    id: 'm_init_cup_1',
-                    tid: 'cup_farxor',
-                    cupStage: 'final',
-                    home: 'ФК Пархар',
-                    away: 'Истиқлол-Фархор',
-                    date: today,
-                    time: '19:00',
-                    score: '1 : 1',
-                    status: 'ONLINE',
-                    onlineBaseMinute: 124,
-                    onlineStartedAt: Date.now(),
-                    onlineTimerRunning: false,
-                    minute: "120+4'"
-                }
-            ];
-        }
-
-        function loadSampleData() {
-            const today = state.selectedDate || todayIso();
-            state.seededShahrakA = true;
-            state.deletedClubNames = {};
-            state.clubs = [
-                { id: 'c_sa_1', name: 'ФК Варзид', tid: 'shahrak_a', whatsapp: '992900112201', roster: [] },
-                { id: 'c_sa_2', name: 'ФК Овард', tid: 'shahrak_a', whatsapp: '992900112202', roster: [] },
-                { id: 'c_sa_3', name: 'ФК Замон', tid: 'shahrak_a', whatsapp: '992900112203', roster: [] },
-                { id: 'c_sa_4', name: 'ФК Шерозӣ', tid: 'shahrak_a', whatsapp: '992900112204', roster: [] },
-                { id: 'c_ha_1', name: 'ФК Пархар', tid: 'higher_amateur', whatsapp: '992900112233', roster: [{ num: '1', name: 'Шоҳин Каримов' }, { num: '9', name: 'Рустам Мирзоев' }] },
-                { id: 'c_ha_2', name: 'Сардор', tid: 'higher_amateur', whatsapp: '992900445566', roster: [{ num: '7', name: 'Комрон Назаров' }] },
-                { id: 'c_ha_3', name: 'Вахш-Фархор', tid: 'higher_amateur', whatsapp: '992900778899', roster: [{ num: '10', name: 'Беҳрӯз Шарифов' }] },
-                { id: 'c_ha_4', name: 'Панҷ-Соҳил', tid: 'higher_amateur', whatsapp: '992900334455', roster: [] },
-                { id: 'c_cup_1', name: 'ФК Пархар', tid: 'cup_farxor', whatsapp: '992900112233', roster: [] },
-                { id: 'c_cup_2', name: 'Истиқлол-Фархор', tid: 'cup_farxor', whatsapp: '992900667788', roster: [] }
-            ];
-            state.matches = [
-                {
-                    id: 'm_demo_1',
-                    tid: 'higher_amateur',
-                    home: 'ФК Пархар',
-                    away: 'Сардор',
-                    date: today,
-                    time: '15:00',
-                    score: '2 : 1',
-                    status: 'ONLINE',
-                    onlineBaseMinute: 97,
-                    onlineStartedAt: Date.now(),
-                    onlineTimerRunning: false,
-                    minute: "90+7'"
-                },
-                {
-                    id: 'm_demo_2',
-                    tid: 'shahrak_a',
-                    home: 'ФК Варзид',
-                    away: 'ФК Овард',
-                    date: today,
-                    time: '17:00',
-                    score: '1 : 1',
-                    status: 'ONLINE',
-                    onlineBaseMinute: 100,
-                    onlineStartedAt: Date.now(),
-                    onlineTimerRunning: false,
-                    minute: "90+10'"
-                },
-                {
-                    id: 'm_demo_3',
-                    tid: 'cup_farxor',
-                    cupStage: 'final',
-                    home: 'ФК Пархар',
-                    away: 'Истиқлол-Фархор',
-                    date: today,
-                    time: '19:00',
-                    score: '1 : 1',
-                    status: 'ONLINE',
-                    onlineBaseMinute: 124,
-                    onlineStartedAt: Date.now(),
-                    onlineTimerRunning: false,
-                    minute: "120+4'"
-                }
-            ];
-            state.playerStats = [
-                { id: 'ps_1', tid: 'higher_amateur', name: 'Рустам Мирзоев', goals: 4, assists: 2 },
-                { id: 'ps_2', tid: 'higher_amateur', name: 'Комрон Назаров', goals: 3, assists: 3 },
-                { id: 'ps_3', tid: 'shahrak_a', name: 'Беҳрӯз Шарифов', goals: 2, assists: 1 }
-            ];
-            state.stadiums = [
-                { id: 'st_1', name: 'Стадион Марказӣ', slots: '17:00, 18:30, 20:00', price: '120', whatsapp: '992900112233' }
-            ];
-            state.freeAgents = [
-                { id: 'fa_1', name: 'Фирдавс Раҳимов', age: '21', pos: t('posFwd'), exp: t('expPro'), whatsapp: '992900551122' }
-            ];
-            state.clubNeeds = [
-                { id: 'cn_1', club: 'Сардор', positions: `${t('posDef')}, ${t('posMid')}` }
-            ];
-            saveState();
-            render();
-            toast(t('demoToast'));
-        }
-
-        function toast(msg) {
-            const el = document.getElementById('vz-toast');
-            if (!el) return;
-            el.textContent = msg;
-            el.classList.add('is-open');
-            clearTimeout(toast._t);
-            toast._t = setTimeout(() => el.classList.remove('is-open'), 1500);
-        }
-
-        /* Расчёт турнирных таблиц и рейтинга клубов */
-        function computeStandings(tid) {
-            const clubs = state.clubs.filter(c => c.tid === tid);
-            const map = {};
-            clubs.forEach(c => {
-                map[c.name] = {
-                    id: c.id,
-                    name: c.name,
-                    p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0
-                };
-            });
-
-            state.matches
-                .filter(m => m.tid === tid && m.status === 'FT')
-                .forEach(m => {
-                    const pair = parseScorePair(m.score);
-                    if (!pair) return;
-                    const [hg, ag] = pair;
-                    if (!map[m.home]) map[m.home] = { id: '', name: m.home, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 };
-                    if (!map[m.away]) map[m.away] = { id: '', name: m.away, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 };
-
-                    const h = map[m.home];
-                    const a = map[m.away];
-                    h.p += 1; a.p += 1;
-                    h.gf += hg; h.ga += ag;
-                    a.gf += ag; a.ga += hg;
-
-                    if (hg > ag) {
-                        h.w += 1; h.pts += 3;
-                        a.l += 1;
-                    } else if (hg < ag) {
-                        a.w += 1; a.pts += 3;
-                        h.l += 1;
-                    } else {
-                        h.d += 1; h.pts += 1;
-                        a.d += 1; a.pts += 1;
-                    }
-                });
-
-            return Object.values(map).sort((a, b) =>
-                (b.pts - a.pts) || ((b.gf - b.ga) - (a.gf - a.ga)) || (b.gf - a.gf)
-            );
-        }
-
-        function computeClubRating() {
-            const rankMap = {};
-            const ensureEntry = (name, tid) => {
-                if (!rankMap[name]) {
-                    rankMap[name] = {
-                        name,
-                        tid: tid || 'higher_amateur',
-                        played: 0,
-                        wins: 0,
-                        draws: 0,
-                        losses: 0,
-                        rating: 0,
-                        prevRating: 0,
-                        delta: 0
-                    };
-                }
-                return rankMap[name];
-            };
-
-            state.clubs.forEach(c => ensureEntry(c.name, c.tid));
-
-            const completedMatches = state.matches.filter(m => m.status === 'FT');
-            completedMatches.forEach((m, idx) => {
-                const pair = parseScorePair(m.score);
-                if (!pair) return;
-                const [hg, ag] = pair;
-                const trn = getTournament(m.tid);
-                const baseWin = trn.kind === 'cup' ? 36 : (trn.kind === 'friendly' ? 18 : 30);
-                const baseDraw = trn.kind === 'cup' ? 12 : (trn.kind === 'friendly' ? 6 : 10);
-                const baseLoss = trn.kind === 'cup' ? 18 : (trn.kind === 'friendly' ? 10 : 15);
-
-                const h = ensureEntry(m.home, m.tid);
-                const a = ensureEntry(m.away, m.tid);
-
-                const isLastMatchForHome = !completedMatches.slice(idx + 1).some(x => x.home === m.home || x.away === m.home);
-                const isLastMatchForAway = !completedMatches.slice(idx + 1).some(x => x.home === m.away || x.away === m.away);
-
-                const hBefore = h.rating;
-                const aBefore = a.rating;
-
-                const diffRating = hBefore - aBefore;
-                const homeAdvantage = Math.max(0.75, Math.min(1.35, 1 - diffRating / 250));
-                const awayAdvantage = Math.max(0.75, Math.min(1.35, 1 + diffRating / 250));
-
-                const goalDiff = Math.abs(hg - ag);
-                const gdMult = goalDiff <= 1 ? 1 : (goalDiff === 2 ? 1.25 : (1.25 + (goalDiff - 2) * 0.2));
-
-                let homeChange = 0;
-                let awayChange = 0;
-
-                if (hg > ag) {
-                    homeChange = Math.max(1, Math.round(baseWin * gdMult * homeAdvantage));
-                    awayChange = -Math.max(1, Math.round(baseLoss * gdMult * homeAdvantage));
-                    h.wins += 1;
-                    a.losses += 1;
-                } else if (hg < ag) {
-                    awayChange = Math.max(1, Math.round(baseWin * gdMult * awayAdvantage));
-                    homeChange = -Math.max(1, Math.round(baseLoss * gdMult * awayAdvantage));
-                    a.wins += 1;
-                    h.losses += 1;
-                } else {
-                    homeChange = Math.max(1, Math.round(baseDraw * awayAdvantage));
-                    awayChange = Math.max(1, Math.round(baseDraw * homeAdvantage));
-                    h.draws += 1;
-                    a.draws += 1;
-                }
-
-                h.rating = Math.max(0, hBefore + homeChange);
-                a.rating = Math.max(0, aBefore + awayChange);
-                h.played += 1;
-                a.played += 1;
-
-                if (isLastMatchForHome) {
-                    h.prevRating = hBefore;
-                    h.delta = h.rating - hBefore;
-                }
-                if (isLastMatchForAway) {
-                    a.prevRating = aBefore;
-                    a.delta = a.rating - aBefore;
-                }
-            });
-
-            return Object.values(rankMap).sort((a, b) =>
-                (b.rating - a.rating) || (b.wins - a.wins) || (a.losses - b.losses)
-            );
-        }
-
-        /* Названия групп и иконки */
-        function getTournament(id) {
-            return TOURNAMENTS.find(x => x.id === id) || TOURNAMENTS[0];
-        }
-
-        function tournamentTitle(id) {
-            const map = {
-                higher_amateur: t('secHigher'),
-                shahrak_a: t('secFirst'),
-                shahrak_b: t('secSecond'),
-                jamoat_1: t('secReg1'),
-                jamoat_2: t('secReg2'),
-                jamoat_3: t('secReg3'),
-                jamoat_4: t('secReg4'),
-                jamoat_5: t('secReg5'),
-                jamoat_6: t('secReg6'),
-                jamoat_7: t('secReg7'),
-                jamoat_8: t('secReg8'),
-                cup_farxor: t('secCup'),
-                open_friendlies: t('secFriendlies')
-            };
-            return map[id] || t('secHigher');
-        }
-
-        function renderIcon(type) {
-            if (type === 'crown') {
-                return `<svg width="26" height="22" viewBox="0 0 28 24" fill="none" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="vzCrownGrad" x1="14" y1="3" x2="14" y2="21.5" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#fde047"/>
-                            <stop offset="52%" stop-color="#eab308"/>
-                            <stop offset="100%" stop-color="#ca8a04"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M3.5 18.2L5.2 7.4L10.7 12.2L14 5.4L17.3 12.2L22.8 7.4L24.5 18.2H3.5Z"
-                          fill="url(#vzCrownGrad)" stroke="#854d0e" stroke-width="1.35" stroke-linejoin="round"/>
-                    <rect x="3.5" y="18.6" width="21" height="2.6" rx="1.3"
-                          fill="#ca8a04" stroke="#854d0e" stroke-width="1.1"/>
-                    <circle cx="14" cy="4.3" r="1.4" fill="#fef9c3" stroke="#854d0e" stroke-width="0.75"/>
-                </svg>`;
-            }
-            if (type === 'num1' || type === 'num2') {
-                const label = type === 'num1' ? 'А' : 'Б';
-                return `<span style="width:24px;height:24px;border-radius:7px;background:#e2e8f0;border:1px solid #cbd5e1;color:#15803d;font-weight:900;font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${label}</span>`;
-            }
-            if (type === 'slash_blue') {
-                return `<svg width="24" height="20" viewBox="0 0 28 22" fill="none"><path d="M5 19L11 3h5l-6 16H5zm9 0L20 3h5l-6 16h-5z" fill="#0ea5e9"/></svg>`;
-            }
-            if (type === 'slash_orange') {
-                return `<svg width="24" height="20" viewBox="0 0 28 22" fill="none"><path d="M5 19L11 3h5l-6 16H5zm9 0L20 3h5l-6 16h-5z" fill="#f97316"/></svg>`;
-            }
-            if (type === 'slash_dark_green') {
-                return `<svg width="24" height="20" viewBox="0 0 28 22" fill="none"><path d="M5 19L11 3h5l-6 16H5zm9 0L20 3h5l-6 16h-5z" fill="#15803d"/></svg>`;
-            }
-            if (type === 'slash_bright_green') {
-                return `<svg width="24" height="20" viewBox="0 0 28 22" fill="none"><path d="M5 19L11 3h5l-6 16H5zm9 0L20 3h5l-6 16h-5z" fill="#22c55e"/></svg>`;
-            }
-            if (type === 'trophy') {
-                return `<svg width="24" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/><path d="M4 5h3v3a2 2 0 0 1-3-2V5zm16 0h-3v3a2 2 0 0 0 3-2V5z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3"/><path d="M10 14h4v3h3v2H7v-2h3v-3z" fill="#94a3b8"/></svg>`;
-            }
-            return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/><polygon points="12,7.5 15.5,10 14.2,14.2 9.8,14.2 8.5,10" fill="#1e293b"/></svg>`;
-        }
-
-        /* Переключение языка, навигация и верхние панели */
-        function toggleLang() {
-            state.lang = state.lang === 'ru' ? 'tj' : 'ru';
-            saveState();
-            render();
-        }
-
-        function goTab(tabName) {
-            state.tab = tabName;
-            state.view = 'tab';
-            state.moreSub = null;
-            state.adminSection = null;
-            render();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function selectFilterLeague(tid) {
-            state.selectedFilterTid = tid;
-            saveState();
-            render();
-        }
-
-        function openTournament(tid) {
-            state.tab = 'tournaments';
-            state.view = 'tournament';
-            state.leagueId = tid;
-            const trn = getTournament(tid);
-            state.subTab = trn.kind === 'cup' ? 'bracket' : 'table';
-            render();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function openMoreSub(subKey) {
-            state.tab = 'more';
-            state.view = 'more_sub';
-            state.moreSub = subKey;
-            state.adminSection = null;
-            render();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function openAdminSection(secKey) {
-            state.tab = 'more';
-            state.view = 'more_sub';
-            state.moreSub = 'admin';
-            state.adminSection = secKey;
-            render();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function voteChampionship(tid, clubId) {
-            if (!state.champVotes[tid]) state.champVotes[tid] = {};
-            const prevId = state.userChampPick[tid];
-            if (prevId && state.champVotes[tid][prevId]) {
-                state.champVotes[tid][prevId] = Math.max(0, Number(state.champVotes[tid][prevId] || 0) - 1);
-            }
-            if (prevId === clubId) {
-                delete state.userChampPick[tid];
-            } else {
-                state.champVotes[tid][clubId] = Number(state.champVotes[tid][clubId] || 0) + 1;
-                state.userChampPick[tid] = clubId;
-            }
-            saveState();
-            render();
-            toast(t('savedToast'));
-        }
-
-        function getDayLabel(isoStr) {
-            const today = todayIso();
-            if (isoStr === today) return t('today');
-            if (isoStr === addDaysIso(today, -1)) return t('yesterday');
-            if (isoStr === addDaysIso(today, 1)) return t('tomorrow');
-            const parts = String(isoStr || today).split('-').map(Number);
-            const dt = new Date(parts[0] || 2026, (parts[1] || 1) - 1, parts[2] || 1);
-            const wd = (t('weekdayShort') || ['ВС', 'ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ'])[dt.getDay()] || '';
-            return `${wd} · ${formatShortDate(isoStr)}`;
-        }
-
-        function stepSelectedDate(deltaDays) {
-            state.selectedDate = addDaysIso(state.selectedDate || todayIso(), deltaDays);
-            saveState();
-            render();
-        }
-
-        function openDatePickerModal() {
-            const cur = state.selectedDate || todayIso();
-            const today = todayIso();
-            const quickDates = [
-                { iso: addDaysIso(today, -1), lbl: `${t('yesterday')} (${formatShortDate(addDaysIso(today, -1))})` },
-                { iso: today, lbl: `${t('today')} (${formatShortDate(today)})` },
-                { iso: addDaysIso(today, 1), lbl: `${t('tomorrow')} (${formatShortDate(addDaysIso(today, 1))})` },
-                { iso: addDaysIso(today, 7), lbl: `+7d (${formatShortDate(addDaysIso(today, 7))})` }
-            ];
-            openModal(`
-                <div style="font-weight:800;font-size:14px;margin-bottom:8px;">${esc(getDayLabel(cur))}</div>
-                <input id="vz-date-modal-input" type="date" class="vz-input" style="margin-bottom:10px;" value="${esc(cur)}" onchange="state.selectedDate=this.value||todayIso();saveState();closeModal();render();">
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;">
-                    ${quickDates.map(q => `<button type="button" class="vz-btn-soft" onclick="state.selectedDate='${q.iso}';saveState();closeModal();render();">${esc(q.lbl)}</button>`).join('')}
-                </div>
-                <div style="text-align:right;">
-                    <button type="button" class="vz-btn-soft" onclick="closeModal()">${esc(t('close'))}</button>
-                </div>
-            `);
-        }
-
-        function renderTopBars() {
-            const dateStrip = document.getElementById('vz-date-strip');
-            if (dateStrip) {
-                const curIso = state.selectedDate || todayIso();
-                dateStrip.innerHTML = `
-                    <button type="button" class="vz-date-step" onclick="stepSelectedDate(-1)" aria-label="${esc(t('yesterday'))}">‹</button>
-                    <button type="button" class="vz-date-center" onclick="openDatePickerModal()">
-                        <span>${esc(getDayLabel(curIso))}</span>
-                        <span style="opacity:0.7;">(${esc(formatShortDate(curIso))})</span>
-                    </button>
-                    <button type="button" class="vz-date-step" onclick="stepSelectedDate(1)" aria-label="${esc(t('tomorrow'))}">›</button>
-                `;
-            }
-
-            const leagueBar = document.getElementById('vz-league-bar');
-            if (leagueBar) {
-                const chips = [
-                    `<button type="button" class="vz-chip ${state.selectedFilterTid === 'all' ? 'is-active' : ''}" onclick="selectFilterLeague('all')">${esc(t('allLeagues'))}</button>`,
-                    ...TOURNAMENTS.map(x => `
-                        <button type="button" class="vz-chip ${state.selectedFilterTid === x.id ? 'is-active' : ''}" onclick="selectFilterLeague('${x.id}')">${esc(tournamentTitle(x.id))}</button>
-                    `)
-                ];
-                leagueBar.innerHTML = chips.join('');
-            }
-        }
-
-        function resolveEffectiveCupSize(cupMatchesCount = 0) {
-            if ([16, 32, 64].includes(Number(state.cupSize))) return Number(state.cupSize);
-            const cupClubsCount = state.clubs.filter(c => c.tid === 'cup_farxor').length;
-            const totalParticipants = Math.max(cupClubsCount, cupMatchesCount * 2);
-            if (totalParticipants > 32) return 64;
-            if (totalParticipants > 16) return 32;
-            return 16;
-        }
-
-        function getCupStagesForSize(size) {
-            const s = [16, 32, 64].includes(Number(size)) ? Number(size) : 16;
-            const stages = [];
-            if (s === 64) stages.push({ key: 'r64', pairs: 32, titleKey: 'stageR64' });
-            if (s >= 32) stages.push({ key: 'r32', pairs: 16, titleKey: 'stageR32' });
-            stages.push({ key: 'r16', pairs: 8, titleKey: 'stageR16' });
-            stages.push({ key: 'qf', pairs: 4, titleKey: 'stageQF' });
-            stages.push({ key: 'sf', pairs: 2, titleKey: 'stageSF' });
-            stages.push({ key: 'final', pairs: 1, titleKey: 'stageFinal' });
-            return stages;
-        }
-
-        function getCupStageTitle(stageKey) {
-            const map = {
-                r64: 'stageR64',
-                r32: 'stageR32',
-                r16: 'stageR16',
-                qf: 'stageQF',
-                sf: 'stageSF',
-                final: 'stageFinal'
-            };
-            return t(map[stageKey] || 'stageR16');
-        }
-
-        function setCupSize(size) {
-            if (size === 'auto') {
-                state.cupSize = 'auto';
-            } else {
-                state.cupSize = [16, 32, 64].includes(Number(size)) ? Number(size) : 'auto';
-            }
-            const effectiveSize = resolveEffectiveCupSize();
-            const validStages = getCupStagesForSize(effectiveSize).map(x => x.key);
-            if (state.cupStageFilter !== 'all' && !validStages.includes(state.cupStageFilter)) {
-                state.cupStageFilter = 'all';
-            }
-            if (!validStages.includes(state.adminCupStage)) {
-                state.adminCupStage = validStages[0];
-            }
-            saveState();
-            render();
-        }
-
-        function finishMatchToFt(matchId) {
-            const m = state.matches.find(x => x.id === matchId);
-            if (!m) return;
-            m.status = 'FT';
-            m.onlineTimerRunning = false;
-            m.autoFinishAt = null;
-            m.minute = 'FT';
-            saveState();
-            render();
-            toast(t('autoFinishedToast'));
-        }
-
-        function renderMatchRow(m, showDateInSub = false) {
-            const trn = getTournament(m.tid);
-            const isOnline = m.status === 'ONLINE';
-            const onlineMin = isOnline ? getOnlineMinuteDisplay(m) : '';
-            const pair = parseScorePair(m.score);
-            const subLine = showDateInSub ? `${formatShortDate(m.date)} · ${m.time || '14:00'}` : (m.time || '14:00');
-            const capHint = isOnline && trn.kind === 'league' ? `${t('stoppageCapPrefix')}${getLeagueStoppageCapForMatch(m)}'` : '';
-
-            let rightBlock = '';
-            if (m.status === 'UP') {
-                rightBlock = `
-                    <div class="vz-match-meta-right">
-                        <span class="vz-time-sub">${esc(subLine)}</span>
-                    </div>
-                `;
-            } else {
-                const hg = pair ? String(pair[0]) : '0';
-                const ag = pair ? String(pair[1]) : '0';
-                const statusTagText = m.status === 'FT' ? t('statusFtShort') : subLine;
-                const stateBadge = isOnline
-                    ? `<span class="vz-online-pill"><span class="vz-online-dot"></span>${esc(onlineMin)}</span>
-                       <button type="button" class="vz-btn-soft" style="min-height:24px;padding:1px 7px;font-size:10px;font-weight:800;" onclick="event.stopPropagation();finishMatchToFt('${m.id}')">${esc(t('statusFtShort'))}</button>
-                       ${capHint ? `<span class="vz-time-sub">${esc(capHint)}</span>` : ''}`
-                    : `<span class="vz-status-tag">${esc(statusTagText)}</span>`;
-                const scoreCls = isOnline ? 'vz-score-line is-online' : 'vz-score-line';
-
-                rightBlock = `
-                    <div class="vz-match-meta-right">
-                        <div class="vz-live-state-col">${stateBadge}</div>
-                        <div class="vz-scores-col">
-                            <span class="${scoreCls}">${esc(hg)}</span>
-                            <span class="${scoreCls}">${esc(ag)}</span>
-                        </div>
-                    </div>
-                `;
-            }
-
-            return `
-                <div class="vz-match-row" onclick="toggleFavMatch('${m.id}')">
-                    <div class="vz-match-top">
-                        <div class="vz-match-teams">
-                            <div class="vz-team-line">
-                                ${renderBookmarkButton(m.home, m.tid)}
-                                <span class="vz-team-name">${esc(m.home)}</span>
-                            </div>
-                            <div class="vz-team-line">
-                                ${renderBookmarkButton(m.away, m.tid)}
-                                <span class="vz-team-name">${esc(m.away)}</span>
-                            </div>
-                        </div>
-                        ${rightBlock}
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderGroupedHub(matchList, onlineOnlyMode = false, showDateInSub = false) {
-            if (!matchList || !matchList.length) {
-                return `
-                    <div class="vz-hub-card">
-                        <div style="padding:16px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-                            <span style="font-size:13px;color:var(--vz-ink-muted);">${esc(t('empty'))}</span>
-                            <button type="button" class="vz-btn-soft" style="padding:8px 12px;font-size:12px;" onclick="loadSampleData()">${esc(t('loadDemoBtn'))}</button>
-                        </div>
-                    </div>
-                `;
-            }
-
-            const activeTids = TOURNAMENTS
-                .map(x => x.id)
-                .filter(tid => matchList.some(m => m.tid === tid));
-
-            return activeTids.map(tid => {
-                const trn = getTournament(tid);
-                const grpMatches = matchList.filter(m => m.tid === tid);
-                const liveCount = grpMatches.filter(m => m.status === 'ONLINE').length;
-
-                const rightCounter = onlineOnlyMode || liveCount > 0
-                    ? `<span class="vz-hub-live-badge-count">${onlineOnlyMode ? grpMatches.length : liveCount}</span>`
-                    : `<span class="vz-hub-count">${grpMatches.length}</span>`;
-
-                return `
-                    <section class="vz-hub-card">
-                        <div class="vz-hub-header">
-                            <div class="vz-hub-header-left" style="cursor:pointer;" onclick="openTournament('${tid}')">
-                                ${renderIcon(trn.icon)}
-                                <div style="min-width:0;">
-                                    <div class="vz-hub-title">${esc(tournamentTitle(tid))}</div>
-                                    <div class="vz-hub-sub">${esc(t('districtTag'))}</div>
-                                </div>
-                            </div>
-                            ${rightCounter}
-                        </div>
-                        <div>
-                            ${grpMatches.map(m => renderMatchRow(m, showDateInSub)).join('')}
-                        </div>
-                    </section>
-                `;
-            }).join('');
-        }
-
-        /* Основные вкладки приложения */
-        function renderMatchesTab() {
-            const byDate = state.matches.filter(m => (m.date || todayIso()) === state.selectedDate);
-            const filtered = state.selectedFilterTid === 'all'
-                ? byDate
-                : byDate.filter(m => m.tid === state.selectedFilterTid);
-
-            return renderGroupedHub(filtered, false, false);
-        }
-
-        function renderOnlineTab() {
-            const onlineMatches = state.matches.filter(m => m.status === 'ONLINE');
-            return `
-                <div class="vz-hub-card">
-                    <div class="vz-hub-header">
-                        <div class="vz-hub-header-left">
-                            <span class="vz-online-dot"></span>
-                            <span class="vz-hub-title">${esc(t('tabLive'))}</span>
-                        </div>
-                        <span class="vz-hub-live-badge-count">${onlineMatches.length}</span>
-                    </div>
-                </div>
-                ${renderGroupedHub(onlineMatches, true, true)}
-            `;
-        }
-
-        function toggleFavClub(clubId) {
-            const i = state.favs.indexOf(clubId);
-            if (i >= 0) state.favs.splice(i, 1);
-            else state.favs.push(clubId);
-            saveState();
-            render();
-            toast(t('savedToast'));
-        }
-
-        function toggleFavMatch(matchId) {
-            const i = state.favMatches.indexOf(matchId);
-            if (i >= 0) state.favMatches.splice(i, 1);
-            else state.favMatches.push(matchId);
-            saveState();
-            render();
-            toast(t('savedToast'));
-        }
-
-        function renderFavoritesTab() {
-            const savedClubs = state.clubs.filter(c => state.favs.includes(c.id));
-            const favMatches = state.matches.filter(m => state.favMatches.includes(m.id));
-            return `
-                <div class="vz-hub-card">
-                    <div class="vz-hub-header">
-                        <span class="vz-hub-title">${esc(t('favClubs'))}</span>
-                        <span class="vz-hub-count">${savedClubs.length}</span>
-                    </div>
-                    ${savedClubs.length ? savedClubs.map(c => `
-                        <div class="vz-menu-row" style="cursor:default;">
-                            <span class="vz-menu-label">${esc(c.name)} (${esc(tournamentTitle(c.tid))})</span>
-                            ${renderBookmarkButton(c.name, c.tid)}
-                        </div>
-                    `).join('') : `<div style="padding:12px 14px;font-size:13px;color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`}
-                </div>
-                <div class="vz-hub-card">
-                    <div class="vz-hub-header">
-                        <span class="vz-hub-title">${esc(t('favMatches'))}</span>
-                        <span class="vz-hub-count">${favMatches.length}</span>
-                    </div>
-                </div>
-                ${renderGroupedHub(favMatches, false, true)}
-            `;
-        }
-
-        function renderTournamentsTab() {
-            if (state.view === 'tournament') return renderTournamentDetail();
-
-            const groups = [
-                { key: 'higher', title: t('grpHigher') },
-                { key: 'district', title: t('grpDistrict') },
-                { key: 'regional', title: t('grpRegional') },
-                { key: 'competitions', title: t('grpCompetitions') },
-                { key: 'other', title: t('grpOther') }
-            ];
-
-            return groups.map(g => {
-                const items = TOURNAMENTS.filter(x => x.group === g.key);
-                return `
-                    <section class="vz-hub-card">
-                        <div class="vz-hub-header">
-                            <span class="vz-hub-title">${esc(g.title)}</span>
-                        </div>
-                        <div>
-                            ${items.map(item => `
-                                <button type="button" class="vz-menu-row" onclick="openTournament('${item.id}')">
-                                    <span class="vz-menu-left">
-                                        ${renderIcon(item.icon)}
-                                        <span class="vz-menu-label">${esc(tournamentTitle(item.id))}</span>
-                                    </span>
-                                    <span class="vz-chevron">›</span>
-                                </button>
-                            `).join('')}
-                        </div>
-                    </section>
-                `;
-            }).join('');
-        }
-
-        function renderTournamentDetail() {
-            const tid = state.leagueId;
-            const trn = getTournament(tid);
-            const title = tournamentTitle(tid);
-            const isCup = trn.kind === 'cup';
-            if (isCup && state.subTab === 'table') state.subTab = 'bracket';
-            if (!isCup && state.subTab === 'bracket') state.subTab = 'table';
-
-            const rows = computeStandings(tid);
-            const leagueMatches = state.matches.filter(m => m.tid === tid);
-            const scorers = state.playerStats.filter(p => p.tid === tid && Number(p.goals || 0) > 0).sort((a, b) => Number(b.goals || 0) - Number(a.goals || 0));
-            const assists = state.playerStats.filter(p => p.tid === tid && Number(p.assists || 0) > 0).sort((a, b) => Number(b.assists || 0) - Number(a.assists || 0));
-
-            let bodyHtml = '';
-            if (state.subTab === 'bracket' && isCup) {
-                const isAuto = state.cupSize === 'auto';
-                const effectiveSize = resolveEffectiveCupSize(leagueMatches.length);
-                const stages = getCupStagesForSize(effectiveSize);
-                const firstStageKey = stages[0] ? stages[0].key : 'r16';
-                const stageFilter = state.cupStageFilter || 'all';
-                const visibleStages = stageFilter === 'all' ? stages : stages.filter(st => st.key === stageFilter);
-
-                const formatButtonsHtml = `
-                    <button type="button" class="${isAuto ? 'vz-btn-green' : 'vz-btn-soft'}" style="grid-column:1 / -1;min-height:36px;padding:6px 8px;font-size:11.5px;" onclick="setCupSize('auto')">
-                        ${esc(t('cupAutoLbl'))}
-                    </button>
-                    ${[64, 32, 16].map(sz => `
-                        <button type="button" class="${!isAuto && effectiveSize === sz ? 'vz-btn-green' : 'vz-btn-soft'}" style="min-height:36px;padding:6px 8px;font-size:11.5px;" onclick="setCupSize(${sz})">
-                            ${esc(t(`cup${sz}Short`))}
-                        </button>
-                    `).join('')}
-                `;
-
-                const stageChipsHtml = `
-                    <div class="vz-subtabs" style="margin-bottom:10px;">
-                        <button type="button" class="vz-subtab ${stageFilter === 'all' ? 'is-active' : ''}" onclick="state.cupStageFilter='all';saveState();render();">${esc(t('allLeagues'))}</button>
-                        ${stages.map(st => `
-                            <button type="button" class="vz-subtab ${stageFilter === st.key ? 'is-active' : ''}" onclick="state.cupStageFilter='${st.key}';saveState();render();">
-                                ${esc(t(st.titleKey))}
-                            </button>
-                        `).join('')}
-                    </div>
-                `;
-
-                const stagesCardsHtml = visibleStages.map(st => {
-                    const stageMatches = leagueMatches.filter(m => {
-                        const resolved = m.cupStage && stages.some(x => x.key === m.cupStage) ? m.cupStage : firstStageKey;
-                        return resolved === st.key;
-                    });
-                    const countLabel = st.pairs === 1 ? `1 ${t('pairWord')}` : `${st.pairs} ${t('pairsWord')}`;
-
-                    return `
-                        <section class="vz-hub-card">
-                            <div class="vz-hub-header">
-                                <div class="vz-hub-header-left">
-                                    ${renderIcon('trophy')}
-                                    <div style="min-width:0;">
-                                        <div class="vz-hub-title">${esc(t(st.titleKey))}</div>
-                                        <div class="vz-hub-sub">${esc(t(`cup${effectiveSize}Short`))} · ${esc(countLabel)}</div>
-                                    </div>
-                                </div>
-                                <span class="vz-hub-count">${stageMatches.length} / ${st.pairs}</span>
-                            </div>
-                            ${stageMatches.length
-                                ? `<div>${stageMatches.map(m => renderMatchRow(m, true)).join('')}</div>`
-                                : `<div style="padding:12px 14px;font-size:12px;color:var(--vz-ink-muted);display:flex;justify-content:space-between;align-items:center;">
-                                        <span>${esc(t('tbdSlot'))}</span>
-                                        <span class="vz-pill">${esc(countLabel)}</span>
-                                   </div>`
-                            }
-                        </section>
-                    `;
-                }).join('');
-
-                bodyHtml = `
-                    <div class="vz-sub-card">
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-                            <span style="font-weight:800;font-size:13px;">${esc(t('cupFormatLbl'))}</span>
-                            <span class="vz-pill">${esc(isAuto ? `${t('cupAutoShort')} → ${t(`cup${effectiveSize}Short`)}` : t(`cup${effectiveSize}Short`))}</span>
-                        </div>
-                        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
-                            ${formatButtonsHtml}
-                        </div>
-                    </div>
-                    ${stageChipsHtml}
-                    ${stagesCardsHtml}
-                `;
-            } else if (state.subTab === 'table') {
-                bodyHtml = `
-                    <div class="vz-table-wrap">
-                        <div class="vz-t-head">
-                            <div>#</div>
-                            <div>${esc(t('colTeam'))}</div>
-                            <div style="text-align:center;">${esc(t('colPlayed'))}</div>
-                            <div style="text-align:center;">${esc(t('colWon'))}</div>
-                            <div style="text-align:center;">${esc(t('colDraw'))}</div>
-                            <div style="text-align:center;">${esc(t('colLoss'))}</div>
-                            <div style="text-align:center;">${esc(t('colDiff'))}</div>
-                            <div style="text-align:center;">${esc(t('colPts'))}</div>
-                        </div>
-                        ${rows.length ? rows.map((r, idx) => {
-                            const diff = r.gf - r.ga;
-                            const zCls = trn.kind === 'league' ? (idx < 2 ? 'z-top' : (idx >= rows.length - 2 && rows.length > 3 ? 'z-rel' : '')) : '';
-                            return `
-                                <div class="vz-t-row ${zCls}" onclick="${r.id ? `toggleFavClub('${r.id}')` : ''}">
-                                    <div style="font-weight:800;">${idx + 1}</div>
-                                    <div style="display:flex;align-items:center;gap:4px;min-width:0;">
-                                        ${renderBookmarkButton(r.name, tid)}
-                                        <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(r.name)}</span>
-                                    </div>
-                                    <div style="text-align:center;">${r.p}</div>
-                                    <div style="text-align:center;">${r.w}</div>
-                                    <div style="text-align:center;">${r.d}</div>
-                                    <div style="text-align:center;">${r.l}</div>
-                                    <div style="text-align:center;">${diff > 0 ? '+' + diff : diff}</div>
-                                    <div style="text-align:center;font-weight:800;color:var(--vz-accent);">${r.pts}</div>
-                                </div>
-                            `;
-                        }).join('') : `<div style="padding:14px;font-size:12px;color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`}
-                    </div>
-                `;
-            } else if (state.subTab === 'matches') {
-                bodyHtml = renderGroupedHub(leagueMatches, false, true);
-            } else if (state.subTab === 'scorers') {
-                bodyHtml = `
-                    <div class="vz-sub-card">
-                        ${scorers.length ? scorers.map((p, i) => `
-                            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--vz-border);font-size:12.5px;">
-                                <span><strong>${i + 1}.</strong> ${esc(p.name)}</span>
-                                <strong style="color:var(--vz-accent);">${Number(p.goals || 0)}</strong>
-                            </div>
-                        `).join('') : `<div style="font-size:12px;color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`}
-                    </div>
-                `;
-            } else {
-                bodyHtml = `
-                    <div class="vz-sub-card">
-                        ${assists.length ? assists.map((p, i) => `
-                            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--vz-border);font-size:12.5px;">
-                                <span><strong>${i + 1}.</strong> ${esc(p.name)}</span>
-                                <strong style="color:var(--vz-accent);">${Number(p.assists || 0)}</strong>
-                            </div>
-                        `).join('') : `<div style="font-size:12px;color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`}
-                    </div>
-                `;
-            }
-
-            return `
-                <div class="vz-back-row">
-                    <button type="button" class="vz-back-btn" onclick="state.view='tab';render();">← ${esc(t('back'))}</button>
-                    <div class="vz-back-title">${esc(title)}</div>
-                    <span style="width:24px;display:inline-flex;justify-content:center;flex-shrink:0;">${renderIcon(trn.icon)}</span>
-                </div>
-
-                <div class="vz-subtabs">
-                    ${isCup
-                        ? `<button type="button" class="vz-subtab ${state.subTab === 'bracket' ? 'is-active' : ''}" onclick="state.subTab='bracket';render();">${esc(t('subBracket'))}</button>`
-                        : `<button type="button" class="vz-subtab ${state.subTab === 'table' ? 'is-active' : ''}" onclick="state.subTab='table';render();">${esc(t('subTable'))}</button>`
-                    }
-                    <button type="button" class="vz-subtab ${state.subTab === 'matches' ? 'is-active' : ''}" onclick="state.subTab='matches';render();">${esc(t('subMatches'))}</button>
-                    <button type="button" class="vz-subtab ${state.subTab === 'scorers' ? 'is-active' : ''}" onclick="state.subTab='scorers';render();">${esc(t('subScorers'))}</button>
-                    <button type="button" class="vz-subtab ${state.subTab === 'assists' ? 'is-active' : ''}" onclick="state.subTab='assists';render();">${esc(t('subAssists'))}</button>
-                </div>
-
-                ${bodyHtml}
-            `;
-        }
-
-        /* Раздел «Ещё» и управление матчами/командами/составами/событиями */
-        function renderMoreTab() {
-            if (state.view === 'more_sub' && state.moreSub) return renderMoreSubView();
-
-            const menuItems = [
-                { key: 'admin', label: t('moreAdmin'), icon: '⚙️' },
-                { key: 'rating', label: t('moreRating'), icon: '🏅' },
-                { key: 'fans', label: t('moreFans'), icon: '📣' },
-                { key: 'stadiums', label: t('moreStadiums'), icon: '🏟️' },
-                { key: 'transfers', label: t('moreTransfers'), icon: '🔄' },
-                { key: 'settings', label: t('moreSettings'), icon: '🎛️' }
-            ];
-
-            return `
-                <section class="vz-hub-card">
-                    <div class="vz-hub-header">
-                        <span class="vz-hub-title">${esc(t('moreTitle'))}</span>
-                    </div>
-                    <div>
-                        ${menuItems.map(m => `
-                            <button type="button" class="vz-menu-row" onclick="openMoreSub('${m.key}')">
-                                <span class="vz-menu-left">
-                                    <span style="font-size:17px;flex-shrink:0;">${m.icon}</span>
-                                    <span class="vz-menu-label">${esc(m.label)}</span>
-                                </span>
-                                <span class="vz-chevron">›</span>
-                            </button>
-                        `).join('')}
-                    </div>
-                </section>
-            `;
-        }
-
-        function renderMoreSubView() {
-            const titles = {
-                admin: t('moreAdmin'),
-                rating: t('moreRating'),
-                fans: t('moreFans'),
-                stadiums: t('moreStadiums'),
-                transfers: t('moreTransfers'),
-                settings: t('moreSettings')
-            };
-
-            const backAction = state.moreSub === 'admin' && state.adminSection
-                ? `state.adminSection=null;render();`
-                : `goTab('more')`;
-
-            let headerTitle = titles[state.moreSub] || t('moreTitle');
-            if (state.moreSub === 'admin' && state.adminSection) {
-                headerTitle = `${t('moreAdmin')} · ${getAdminSectionTitle(state.adminSection)}`;
-            }
-
-            let inner = '';
-            if (state.moreSub === 'admin') inner = renderUnifiedAdminPanel();
-            else if (state.moreSub === 'rating') inner = renderClubRatingView();
-            else if (state.moreSub === 'fans') inner = renderFansVotingView();
-            else if (state.moreSub === 'stadiums') inner = renderStadiumsView();
-            else if (state.moreSub === 'transfers') inner = renderTransfersView();
-            else inner = renderSettingsView();
-
-            return `
-                <div class="vz-back-row">
-                    <button type="button" class="vz-back-btn" onclick="${backAction}">← ${esc(t('back'))}</button>
-                    <div class="vz-back-title">${esc(headerTitle)}</div>
-                    <span style="width:12px;flex-shrink:0;"></span>
-                </div>
-                ${inner}
-            `;
-        }
-
-        function getAdminSectionTitle(secKey) {
-            const map = {
-                clubs: t('addClub'),
-                draw: t('drawTitle'),
-                new_match: t('manualMatchTitle'),
-                matches_list: t('subMatches'),
-                stats: t('statsTitle'),
-                roster: t('coachRosterTitle'),
-                roles: t('rolesTitle')
-            };
-            return map[secKey] || t('moreAdmin');
-        }
-
-        function localizedStatusLabel(st) {
-            if (st === 'ONLINE') return t('statusOnlineShort');
-            if (st === 'FT') return t('statusFtShort');
-            return t('statusUpShort');
-        }
-
-        function computeSeasonSchedulePlan(clubCount, legs, durationMode, customDays, manualStep) {
-            const n = Math.max(2, Number(clubCount) || 2);
-            const safeLegs = Number(legs) === 2 ? 2 : 1;
-            const singleRounds = n % 2 === 0 ? n - 1 : n;
-            const totalRounds = singleRounds * safeLegs;
-            const matchesPerRound = Math.floor(n / 2);
-            const totalMatches = matchesPerRound * totalRounds;
-
-            const presetDaysMap = { '3m': 90, '6m': 180, '9m': 270, '12m': 365 };
-            let targetDays = null;
-            if (presetDaysMap[durationMode]) targetDays = presetDaysMap[durationMode];
-            else if (durationMode === 'custom_days') targetDays = Math.max(7, Math.min(365, Number(customDays) || 180));
-
-            let stepDays = 1;
-            if (targetDays && totalMatches > 1) stepDays = Math.max(1, Math.round(targetDays / totalMatches));
-            else if (targetDays && totalMatches === 1) stepDays = Math.max(1, targetDays);
-            else {
-                const s = Number(manualStep);
-                stepDays = (s === 0 || s === 1 || s === 7) ? s : 1;
-            }
-
-            return { clubCount: n, legs: safeLegs, totalRounds, totalMatches, durationMode, targetDays, stepDays };
-        }
-
-        function resolveScheduledMatchDate(baseDate, matchIndex, plan) {
-            const safeStartDate = String(baseDate || state.selectedDate || todayIso()).trim() || todayIso();
-            const idx = Math.max(0, Number(matchIndex) || 0);
-            if (!plan) return safeStartDate;
-            if (plan.durationMode === 'manual') {
-                if (plan.stepDays === 1) return addDaysIso(safeStartDate, idx);
-                if (plan.stepDays === 7) return addDaysIso(safeStartDate, idx * 7);
-                return safeStartDate;
-            }
-            return addDaysIso(safeStartDate, idx * Math.max(1, Number(plan.stepDays) || 1));
-        }
-
-        function getPresetClubNames(tid, count) {
-            const targetCount = Math.max(2, Math.min(24, Number(count) || 8));
-            const existing = state.clubs.filter(c => c.tid === tid).map(c => c.name);
-            const pool = [
-                'ФК Варзид', 'ФК Овард', 'ФК Замон', 'ФК Шерозӣ',
-                'ФК Пархар', 'Сардор', 'Вахш-Фархор', 'Панҷ-Соҳил',
-                'Истиқлол-Фархор', 'Гулшан', 'Чорбоғ', 'Дӯстӣ',
-                'Равшан-Фархор', 'Сайҳун', 'Кӯҳсор', 'Лоҳур',
-                'Сафо', 'Баҳор', 'Пахтакор', 'Зарбдор'
-            ];
-            const result = [...existing];
-            for (const cand of pool) {
-                if (result.length >= targetCount) break;
-                if (!result.some(x => x.toLowerCase() === cand.toLowerCase())) result.push(cand);
-            }
-            let idx = 1;
-            while (result.length < targetCount) {
-                const fallback = state.lang === 'tj' ? `Дастаи ${idx}` : `Клуб ${idx}`;
-                idx += 1;
-                if (!result.some(x => x.toLowerCase() === fallback.toLowerCase())) result.push(fallback);
-            }
-            return result.slice(0, targetCount);
-        }
-
-        function applyClubCountPreset(tid, rawCount) {
-            const count = Math.max(6, Math.min(16, Number(rawCount) || 6));
-            state.adminDrawClubCount = count;
-            const currentClubs = state.clubs.filter(c => c.tid === tid);
-
-            if (currentClubs.length > count) {
-                const toRemove = currentClubs.slice(count);
-                const removeIds = toRemove.map(c => c.id);
-                toRemove.forEach(c => markClubDeletedByUser(tid, c.name));
-                state.clubs = state.clubs.filter(c => !removeIds.includes(c.id));
-                state.favs = state.favs.filter(id => !removeIds.includes(id));
-            } else if (currentClubs.length < count) {
-                const desiredNames = getPresetClubNames(tid, count);
-                desiredNames.forEach(name => {
-                    if (!state.clubs.some(c => c.tid === tid && c.name.toLowerCase() === name.toLowerCase())) {
-                        clearClubDeletedMark(tid, name);
-                        state.clubs.push({
-                            id: 'club_' + tid + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                            name,
-                            tid,
-                            whatsapp: '',
-                            roster: []
-                        });
-                    }
-                });
-            }
-
-            if (tid === 'shahrak_a') state.seededShahrakA = true;
-            saveState();
-            render();
-            toast(t('savedToast'));
-        }
-
-        function renderUnifiedAdminPanel() {
-            const tid = state.adminTid || 'shahrak_a';
-            const trn = getTournament(tid);
-            const compSelectorLabel = trn.kind === 'cup'
-                ? t('selectCupLbl')
-                : (trn.kind === 'friendly' ? t('selectFriendlyLbl') : t('selectLeagueLbl'));
-            const compClubs = state.clubs.filter(c => c.tid === tid);
-            const compMatches = state.matches.filter(m => m.tid === tid);
-            const selectedCoachClub = state.clubs.find(c => c.id === state.selectedCoachClubId) || state.clubs[0] || null;
-            const adminClubPool = compClubs.length ? compClubs : state.clubs;
-            const selectedAdminClub = adminClubPool.find(c => c.id === state.selectedAdminClubId) || adminClubPool[0] || null;
-            const assignedAdmin = state.admins[tid] || null;
-            const prefillAdminName = selectedAdminClub
-                ? ((assignedAdmin && assignedAdmin.clubId === selectedAdminClub.id && assignedAdmin.name) ? assignedAdmin.name : `${t('coachRoleDefault')} · ${selectedAdminClub.name}`)
-                : (assignedAdmin ? assignedAdmin.name : '');
-            const prefillAdminWhatsapp = selectedAdminClub
-                ? ((assignedAdmin && assignedAdmin.clubId === selectedAdminClub.id && assignedAdmin.whatsapp) ? assignedAdmin.whatsapp : (selectedAdminClub.whatsapp || ''))
-                : (assignedAdmin ? (assignedAdmin.whatsapp || '') : '');
-            const waCleanPhone = cleanPhone(prefillAdminWhatsapp);
-            const waDirectHref = waCleanPhone
-                ? `https://wa.me/${waCleanPhone}?text=${encodeURIComponent(`${tournamentTitle(tid)} — ${selectedAdminClub ? selectedAdminClub.name : prefillAdminName}`)}`
-                : '';
-
-            const selectedCount = Math.max(6, Math.min(16, Number(state.adminDrawClubCount) || (compClubs.length >= 6 && compClubs.length <= 16 ? compClubs.length : 6)));
-            const mode = state.adminDrawTimeMode || 'different_times';
-            const isStepMode = mode === 'different_times';
-            const durationMode = state.adminSeasonDurationMode || '6m';
-            const legs = Number(state.adminDrawLegs) === 2 ? 2 : 1;
-            const customDays = Number(state.adminSeasonCustomDays) || 180;
-            const tomorrowIso = addDaysIso(state.selectedDate || todayIso(), 1);
-            const activeClubCount = compClubs.length >= 2 ? compClubs.length : selectedCount;
-            const plan = computeSeasonSchedulePlan(activeClubCount, legs, durationMode, customDays, state.adminDrawDayStep);
-
-            const leagueSelectorCard = `
-                <div class="vz-sub-card">
-                    <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(compSelectorLabel)}</div>
-                    <select id="vz-admin-comp-select" class="vz-select" onchange="state.adminTid=this.value;saveState();render();">
-                        ${TOURNAMENTS.map(x => `<option value="${x.id}" ${x.id === tid ? 'selected' : ''}>${esc(tournamentTitle(x.id))}</option>`).join('')}
-                    </select>
-                </div>
-            `;
-
-            if (!state.adminSection) {
-                const adminMenuList = [
-                    { key: 'clubs', icon: '🛡️', label: t('addClub'), badge: String(compClubs.length) },
-                    { key: 'draw', icon: '🎲', label: t('drawTitle'), badge: `${plan.totalMatches} ${t('matchesWord')}` },
-                    { key: 'new_match', icon: '➕', label: t('manualMatchTitle'), badge: '' },
-                    { key: 'matches_list', icon: '⚽', label: t('subMatches'), badge: String(compMatches.length) },
-                    { key: 'stats', icon: '🎯', label: t('statsTitle'), badge: String(state.playerStats.filter(p => p.tid === tid).length) },
-                    { key: 'roster', icon: '📋', label: t('coachRosterTitle'), badge: String(state.clubs.length) },
-                    { key: 'roles', icon: '👔', label: t('rolesTitle'), badge: assignedAdmin ? '✓' : '' }
-                ];
-
-                return `
-                    ${leagueSelectorCard}
-                    <section class="vz-hub-card">
-                        <div class="vz-hub-header">
-                            <span class="vz-hub-title">${esc(t('moreAdmin'))} · ${esc(tournamentTitle(tid))}</span>
-                        </div>
-                        <div>
-                            ${adminMenuList.map(item => `
-                                <button type="button" class="vz-menu-row" onclick="openAdminSection('${item.key}')">
-                                    <span class="vz-menu-left">
-                                        <span style="font-size:17px;flex-shrink:0;">${item.icon}</span>
-                                        <span class="vz-menu-label">${esc(item.label)}</span>
-                                    </span>
-                                    <span style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-                                        ${item.badge ? `<span class="vz-menu-badge">${esc(item.badge)}</span>` : ''}
-                                        <span class="vz-chevron">›</span>
-                                    </span>
-                                </button>
-                            `).join('')}
-                        </div>
-                    </section>
-                `;
-            }
-
-            if (state.adminSection === 'clubs') {
-                return `
-                    ${leagueSelectorCard}
-                    <div class="vz-sub-card">
-                        <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('addClub'))} (${esc(tournamentTitle(tid))})</div>
-                        <div style="display:grid;gap:8px;">
-                            <input id="vz-club-name" class="vz-input" placeholder="${esc(t('clubNamePh'))}">
-                            <input id="vz-club-wa" class="vz-input" placeholder="${esc(t('clubWhatsappPh'))}">
-                            <button type="button" class="vz-btn-green" onclick="adminAddClub()">${esc(t('addClub'))}</button>
-                        </div>
-                        ${compClubs.length ? `
-                            <div style="margin-top:10px;border-top:1px solid var(--vz-border);padding-top:8px;">
-                                ${compClubs.map(c => `
-                                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--vz-border);font-size:12.5px;">
-                                        <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(c.name)}</span>
-                                        <button type="button" class="vz-btn-soft" style="min-height:34px;padding:4px 10px;color:#dc2626;" onclick="adminDeleteClub('${c.id}')" title="${esc(t('deleteBtnTitle'))}">×</button>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        ` : ''}
-                    </div>
-                `;
-            }
-
-            if (state.adminSection === 'draw') {
-                if (trn.kind === 'cup') {
-                    const isAuto = state.cupSize === 'auto';
-                    const effectiveSize = resolveEffectiveCupSize(compMatches.length);
-                    const cupStages = getCupStagesForSize(effectiveSize);
-                    const activeStage = cupStages.some(s => s.key === state.adminCupStage) ? state.adminCupStage : cupStages[0].key;
-                    const cupPairsCount = Math.floor(compClubs.length / 2);
-
-                    return `
-                        ${leagueSelectorCard}
-                        <div class="vz-sub-card">
-                            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;">
-                                <span style="font-weight:800;font-size:13px;">${esc(t('drawCupBtn'))}</span>
-                                <span class="vz-pill">${esc(t(`cup${effectiveSize}Short`))}</span>
-                            </div>
-
-                            <div style="margin-bottom:8px;">
-                                <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:4px;">${esc(t('cupFormatLbl'))}</div>
-                                <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
-                                    <button type="button" class="${isAuto ? 'vz-btn-green' : 'vz-btn-soft'}" style="grid-column:1 / -1;min-height:36px;padding:6px 8px;font-size:11.5px;" onclick="setCupSize('auto')">${esc(t('cupAutoLbl'))}</button>
-                                    ${[64, 32, 16].map(sz => `
-                                        <button type="button" class="${!isAuto && effectiveSize === sz ? 'vz-btn-green' : 'vz-btn-soft'}" style="min-height:36px;padding:6px 8px;font-size:11.5px;" onclick="setCupSize(${sz})">${esc(t(`cup${sz}Short`))}</button>
-                                    `).join('')}
-                                </div>
-                            </div>
-
-                            <div style="margin-bottom:8px;">
-                                <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:4px;">${esc(t('cupStageLbl'))}</div>
-                                <select id="vz-cup-stage-select" class="vz-select" onchange="state.adminCupStage=this.value;saveState();render();">
-                                    ${cupStages.map(st => `<option value="${st.key}" ${activeStage === st.key ? 'selected' : ''}>${esc(t(st.titleKey))} (${st.pairs} ${esc(st.pairs === 1 ? t('pairWord') : t('pairsWord'))})</option>`).join('')}
-                                </select>
-                            </div>
-
-                            <div style="display:grid;grid-template-columns:1fr 86px;gap:6px;margin-bottom:8px;">
-                                <input id="vz-draw-date" type="date" class="vz-input" style="padding:7px 8px;font-size:11.5px;" value="${esc(tomorrowIso)}">
-                                <input id="vz-draw-time" class="vz-input" style="padding:7px 8px;font-size:11.5px;" value="14:00" placeholder="${esc(t('timePh'))}">
-                            </div>
-
-                            <div style="font-size:11px;color:var(--vz-ink-muted);margin-bottom:8px;">
-                                ${esc(tournamentTitle(tid))}: <strong>${compClubs.length}</strong> (${cupPairsCount} ${esc(cupPairsCount === 1 ? t('pairWord') : t('pairsWord'))})
-                            </div>
-
-                            <button type="button" class="vz-btn-green" style="width:100%;" onclick="adminRunDraw()">
-                                ${esc(t('drawCupBtn'))}
-                            </button>
-                        </div>
-                    `;
-                }
-
-                const timeModeRowHtml = isStepMode
-                    ? `
-                        <div style="display:grid;grid-template-columns:1.35fr 0.85fr;gap:8px;margin-bottom:8px;">
-                            <div>
-                                <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:4px;">${esc(t('drawTimeModeLbl'))}</div>
-                                <select id="vz-draw-time-mode" class="vz-select" onchange="state.adminDrawTimeMode=this.value;saveState();render();">
-                                    <option value="same_time" ${mode === 'same_time' ? 'selected' : ''}>${esc(t('drawSameTime'))}</option>
-                                    <option value="different_times" selected>${esc(t('drawDifferentTimes'))}</option>
-                                </select>
-                            </div>
-                            <div>
-                                <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:4px;">${esc(t('drawStepMinLbl'))}</div>
-                                <input id="vz-draw-step-min" type="number" min="1" max="720" class="vz-input" value="${esc(state.adminDrawStepMinutes || 90)}" onchange="state.adminDrawStepMinutes=Math.max(1,Math.min(720,Number(this.value)||90));saveState();">
-                            </div>
-                        </div>
-                    `
-                    : `
-                        <div style="margin-bottom:8px;">
-                            <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:4px;">${esc(t('drawTimeModeLbl'))}</div>
-                            <select id="vz-draw-time-mode" class="vz-select" onchange="state.adminDrawTimeMode=this.value;saveState();render();">
-                                <option value="same_time" selected>${esc(t('drawSameTime'))}</option>
-                                <option value="different_times">${esc(t('drawDifferentTimes'))}</option>
-                            </select>
-                        </div>
-                    `;
-
-                const presetButtonsHtml = [6, 8, 10, 12, 14, 16].map(num => `
-                    <button type="button" class="${selectedCount === num ? 'vz-btn-green' : 'vz-btn-soft'}" style="min-height:36px;padding:5px 8px;font-size:11.5px;" onclick="applyClubCountPreset('${tid}', ${num})">${num}</button>
-                `).join('');
-
-                return `
-                    ${leagueSelectorCard}
-                    <div class="vz-sub-card">
-                        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;">
-                            <span style="font-weight:800;font-size:13px;">${esc(t('drawTitle'))} · ${esc(tournamentTitle(tid))}</span>
-                            <span style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);">${plan.totalRounds} ${esc(t('roundsWord'))} · ${plan.totalMatches} ${esc(t('matchesWord'))}</span>
-                        </div>
-
-                        <div style="padding:8px;border-radius:12px;background:var(--vz-surface-muted);border:1px solid var(--vz-border);margin-bottom:8px;">
-                            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
-                                <span style="font-size:11px;font-weight:700;color:var(--vz-ink-soft);">${esc(t('clubCountPresetLbl'))}</span>
-                                <span class="vz-pill">${compClubs.length} / ${selectedCount}</span>
-                            </div>
-                            <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-bottom:6px;">
-                                ${presetButtonsHtml}
-                            </div>
-                            <div style="display:grid;grid-template-columns:76px 1fr;gap:6px;">
-                                <select id="vz-draw-club-count" class="vz-select" style="padding:6px 8px;" onchange="state.adminDrawClubCount=Number(this.value);saveState();">
-                                    ${Array.from({ length: 11 }, (_, i) => i + 6).map(n => `<option value="${n}" ${selectedCount === n ? 'selected' : ''}>${n}</option>`).join('')}
-                                </select>
-                                <button type="button" class="vz-btn-soft" style="padding:6px 8px;font-size:11.5px;" onclick="applyClubCountPreset('${tid}', Number((document.getElementById('vz-draw-club-count')||{}).value)||${selectedCount})">${esc(t('applyClubCountBtn'))}</button>
-                            </div>
-                        </div>
-
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
-                            <div>
-                                <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:3px;">${esc(t('drawSeasonLengthLbl'))}</div>
-                                <select id="vz-draw-season-mode" class="vz-select" style="padding:7px 8px;font-size:11.5px;" onchange="state.adminSeasonDurationMode=this.value;saveState();render();">
-                                    <option value="3m" ${durationMode === '3m' ? 'selected' : ''}>${esc(t('season3mLbl'))}</option>
-                                    <option value="6m" ${durationMode === '6m' ? 'selected' : ''}>${esc(t('season6mLbl'))}</option>
-                                    <option value="9m" ${durationMode === '9m' ? 'selected' : ''}>${esc(t('season9mLbl'))}</option>
-                                    <option value="12m" ${durationMode === '12m' ? 'selected' : ''}>${esc(t('season12mLbl'))}</option>
-                                    <option value="custom_days" ${durationMode === 'custom_days' ? 'selected' : ''}>${esc(t('seasonCustomDaysLbl'))}</option>
-                                    <option value="manual" ${durationMode === 'manual' ? 'selected' : ''}>${esc(t('seasonManualStepLbl'))}</option>
-                                </select>
-                            </div>
-                            <div>
-                                <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:3px;">${esc(t('roundRobinModeLbl'))}</div>
-                                <select id="vz-draw-legs" class="vz-select" style="padding:7px 8px;font-size:11.5px;" onchange="state.adminDrawLegs=Number(this.value);saveState();render();">
-                                    <option value="1" ${legs === 1 ? 'selected' : ''}>${esc(t('singleRoundRobinLbl'))}</option>
-                                    <option value="2" ${legs === 2 ? 'selected' : ''}>${esc(t('doubleRoundRobinLbl'))}</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        ${durationMode === 'custom_days' ? `
-                            <div style="margin-bottom:8px;">
-                                <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:3px;">${esc(t('seasonCustomDaysLbl'))}</div>
-                                <input id="vz-draw-custom-days" type="number" min="7" max="365" class="vz-input" style="padding:7px 8px;" value="${esc(customDays)}" placeholder="${esc(t('seasonCustomDaysPh'))}" onchange="state.adminSeasonCustomDays=Math.max(7,Math.min(365,Number(this.value)||180));saveState();render();">
-                            </div>
-                        ` : ''}
-
-                        ${durationMode === 'manual' ? `
-                            <div style="margin-bottom:8px;">
-                                <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:3px;">${esc(t('drawDayStepLbl'))}</div>
-                                <select id="vz-draw-day-step" class="vz-select" style="padding:7px 8px;font-size:11.5px;" onchange="state.adminDrawDayStep=Number(this.value);saveState();render();">
-                                    <option value="1" ${Number(state.adminDrawDayStep) === 1 ? 'selected' : ''}>${esc(t('drawNextDayLbl'))}</option>
-                                    <option value="0" ${Number(state.adminDrawDayStep) === 0 ? 'selected' : ''}>${esc(t('drawSameDayLbl'))}</option>
-                                    <option value="7" ${Number(state.adminDrawDayStep) === 7 ? 'selected' : ''}>${esc(t('drawWeeklyLbl'))}</option>
-                                </select>
-                            </div>
-                        ` : ''}
-
-                        <div style="display:grid;grid-template-columns:1fr 86px;gap:6px;margin-bottom:8px;">
-                            <input id="vz-draw-date" type="date" class="vz-input" style="padding:7px 8px;font-size:11.5px;" value="${esc(tomorrowIso)}">
-                            <input id="vz-draw-time" class="vz-input" style="padding:7px 8px;font-size:11.5px;" value="14:00" placeholder="${esc(t('timePh'))}">
-                        </div>
-                        ${timeModeRowHtml}
-
-                        <button type="button" class="vz-btn-green" style="width:100%;" onclick="adminRunDraw()">
-                            ${esc(trn.kind === 'cup' ? t('drawCupBtn') : t('drawLeagueBtn'))}
-                        </button>
-                    </div>
-                `;
-            }
-
-            if (state.adminSection === 'new_match') {
-                const isCupTid = trn.kind === 'cup';
-                const effectiveSize = resolveEffectiveCupSize(compMatches.length);
-                const cupStages = getCupStagesForSize(effectiveSize);
-                const activeStage = cupStages.some(s => s.key === state.adminCupStage) ? state.adminCupStage : cupStages[0].key;
-
-                return `
-                    ${leagueSelectorCard}
-                    <div class="vz-sub-card">
-                        <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('manualMatchTitle'))}</div>
-                        <div style="display:grid;gap:8px;">
-                            ${isCupTid ? `
-                                <div>
-                                    <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:4px;">${esc(t('cupStageLbl'))}</div>
-                                    <select id="vz-m-cup-stage" class="vz-select" onchange="state.adminCupStage=this.value;saveState();">
-                                        ${cupStages.map(st => `<option value="${st.key}" ${activeStage === st.key ? 'selected' : ''}>${esc(t(st.titleKey))}</option>`).join('')}
-                                    </select>
-                                </div>
-                            ` : ''}
-                            <input id="vz-m-home" class="vz-input" list="vz-club-datalist" placeholder="${esc(t('homePh'))}">
-                            <input id="vz-m-away" class="vz-input" list="vz-club-datalist" placeholder="${esc(t('awayPh'))}">
-                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                                <input id="vz-m-date" type="date" class="vz-input" value="${esc(tomorrowIso)}">
-                                <input id="vz-m-time" class="vz-input" value="15:00" placeholder="${esc(t('timePh'))}">
-                            </div>
-                            <button type="button" class="vz-btn-green" onclick="adminAddManualMatch()">${esc(t('addMatchBtn'))}</button>
-                        </div>
-                        <datalist id="vz-club-datalist">
-                            ${state.clubs.map(c => `<option value="${esc(c.name)}"></option>`).join('')}
-                        </datalist>
-                    </div>
-                `;
-            }
-
-            if (state.adminSection === 'matches_list') {
-                return `
-                    ${leagueSelectorCard}
-                    <div class="vz-sub-card">
-                        <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('subMatches'))} (${compMatches.length})</div>
-                        ${compMatches.length ? compMatches.map(m => {
-                            const isOnline = m.status === 'ONLINE';
-                            const minBadge = isOnline ? ` · ${getOnlineMinuteDisplay(m)}` : '';
-                            const stageTag = trn.kind === 'cup' && m.cupStage ? ` · ${getCupStageTitle(m.cupStage)}` : '';
-                            return `
-                                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--vz-border);">
-                                    <div style="min-width:0;flex:1;">
-                                        <div style="font-weight:800;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(m.home)} — ${esc(m.away)}</div>
-                                        <div style="font-size:11px;color:var(--vz-ink-muted);">${esc(formatFullDate(m.date))} · ${esc(m.time || '14:00')}${esc(stageTag)} · <strong>${esc(m.score || '0 : 0')}</strong> (${esc(localizedStatusLabel(m.status))}${esc(minBadge)})</div>
-                                    </div>
-                                    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-                                        ${isOnline ? `<button type="button" class="vz-btn-soft" style="min-height:36px;padding:5px 8px;font-weight:800;" onclick="finishMatchToFt('${m.id}')">${esc(t('statusFtShort'))}</button>` : ''}
-                                        <button type="button" class="vz-btn-soft" style="min-height:36px;padding:5px 9px;" onclick="openMatchEditModal('${m.id}')" title="${esc(t('editBtnTitle'))}">✏️</button>
-                                        <button type="button" class="vz-btn-soft" style="min-height:36px;padding:5px 9px;color:#dc2626;" onclick="adminDeleteMatch('${m.id}')" title="${esc(t('deleteBtnTitle'))}">×</button>
-                                    </div>
-                                </div>
-                            `;
-                        }).join('') : `<div style="font-size:12px;color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`}
-                    </div>
-                `;
-            }
-
-            if (state.adminSection === 'stats') {
-                const list = state.playerStats.filter(p => p.tid === tid);
-                return `
-                    ${leagueSelectorCard}
-                    <div class="vz-sub-card">
-                        <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('statsTitle'))}</div>
-                        <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;margin-bottom:8px;">
-                            <input id="vz-stat-name" class="vz-input" placeholder="${esc(t('playerNamePh'))}">
-                            <input id="vz-stat-goals" type="number" min="0" class="vz-input" placeholder="${esc(t('goalsPh'))}">
-                            <input id="vz-stat-assists" type="number" min="0" class="vz-input" placeholder="${esc(t('assistsPh'))}">
-                        </div>
-                        <button type="button" class="vz-btn-green" style="width:100%;" onclick="adminAddPlayerStat()">${esc(t('addStatBtn'))}</button>
-                        ${list.length ? `
-                            <div style="margin-top:10px;border-top:1px solid var(--vz-border);padding-top:6px;">
-                                ${list.map(p => `
-                                    <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--vz-border);font-size:12px;">
-                                        <span style="font-weight:700;">${esc(p.name)}</span>
-                                        <span style="color:var(--vz-accent);font-weight:800;">${Number(p.goals || 0)} ${esc(t('goalsPh'))} · ${Number(p.assists || 0)} ${esc(t('assistsPh'))}</span>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        ` : ''}
-                    </div>
-                `;
-            }
-
-            if (state.adminSection === 'roster') {
-                return `
-                    ${leagueSelectorCard}
-                    <div class="vz-sub-card">
-                        <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('coachRosterTitle'))}</div>
-                        ${state.clubs.length ? `
-                            <select class="vz-select" style="margin-bottom:8px;" onchange="state.selectedCoachClubId=this.value;render();">
-                                ${state.clubs.map(c => `<option value="${c.id}" ${selectedCoachClub && selectedCoachClub.id === c.id ? 'selected' : ''}>${esc(c.name)} (${esc(tournamentTitle(c.tid))})</option>`).join('')}
-                            </select>
-                            ${selectedCoachClub ? `
-                                <div style="display:grid;grid-template-columns:60px 1fr auto;gap:6px;margin-bottom:8px;">
-                                    <input id="vz-roster-num" class="vz-input" placeholder="${esc(t('playerNumPh'))}">
-                                    <input id="vz-roster-name" class="vz-input" placeholder="${esc(t('playerNamePh'))}">
-                                    <button type="button" class="vz-btn-green" onclick="coachAddPlayer('${selectedCoachClub.id}')">${esc(t('addRosterBtn'))}</button>
-                                </div>
-                                <div>
-                                    ${(selectedCoachClub.roster || []).map((pl, idx) => `
-                                        <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--vz-border);font-size:12px;">
-                                            <span><strong>#${esc(pl.num || '-')}</strong> ${esc(pl.name)}</span>
-                                            <button type="button" style="border:none;background:none;color:#dc2626;font-weight:800;cursor:pointer;min-height:32px;padding:0 6px;" onclick="coachRemovePlayer('${selectedCoachClub.id}',${idx})" title="${esc(t('deleteBtnTitle'))}">×</button>
-                                        </div>
-                                    `).join('')}
-                                </div>
-                            ` : ''}
-                        ` : `<div style="font-size:12px;color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`}
-                    </div>
-                `;
-            }
-
-            return `
-                ${leagueSelectorCard}
-                <div class="vz-sub-card">
-                    <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('rolesTitle'))}</div>
-                    ${adminClubPool.length ? `
-                        <div style="margin-bottom:8px;">
-                            <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:4px;">${esc(t('selectClubForAdminLbl'))}</div>
-                            <select id="vz-admin-club-select" class="vz-select" onchange="onSelectAdminClub(this.value)">
-                                ${adminClubPool.map(c => `<option value="${c.id}" ${selectedAdminClub && selectedAdminClub.id === c.id ? 'selected' : ''}>${esc(c.name)} (${esc(tournamentTitle(c.tid))})${c.whatsapp ? ` · ${esc(c.whatsapp)}` : ''}</option>`).join('')}
-                            </select>
-                        </div>
-                    ` : ''}
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
-                        <input id="vz-admin-name" class="vz-input" value="${esc(prefillAdminName)}" placeholder="${esc(t('adminNamePh'))}">
-                        <input id="vz-admin-pin" class="vz-input" value="${esc(assignedAdmin && assignedAdmin.pin ? assignedAdmin.pin : '')}" placeholder="${esc(t('adminPinPh'))}">
-                    </div>
-                    <div style="margin-bottom:8px;">
-                        <input id="vz-admin-wa" class="vz-input" value="${esc(prefillAdminWhatsapp)}" placeholder="${esc(t('coachWhatsappPh'))}">
-                    </div>
-                    <div style="display:grid;grid-template-columns:${waDirectHref ? '1fr auto' : '1fr'};gap:6px;">
-                        <button type="button" class="vz-btn-soft" style="width:100%;" onclick="adminAssignLeagueAdmin()">${esc(t('assignAdminBtn'))}</button>
-                        ${waDirectHref ? `<a class="vz-btn-green" target="_blank" rel="noopener noreferrer" href="${waDirectHref}">${esc(t('whatsappBtn'))}</a>` : ''}
-                    </div>
-                    ${assignedAdmin ? `<div style="margin-top:8px;font-size:12px;color:var(--vz-accent);font-weight:700;">${esc(tournamentTitle(tid))}: ${esc(assignedAdmin.name)}${assignedAdmin.whatsapp ? ` · ${esc(assignedAdmin.whatsapp)}` : ''}</div>` : ''}
-                </div>
-            `;
-        }
-
-        function onSelectAdminClub(clubId) {
-            state.selectedAdminClubId = clubId;
-            const club = state.clubs.find(c => c.id === clubId);
-            const nameEl = document.getElementById('vz-admin-name');
-            const waEl = document.getElementById('vz-admin-wa');
-            if (club) {
-                const tid = state.adminTid || 'shahrak_a';
-                const assigned = state.admins[tid];
-                if (nameEl) {
-                    nameEl.value = (assigned && assigned.clubId === club.id && assigned.name)
-                        ? assigned.name
-                        : `${t('coachRoleDefault')} · ${club.name}`;
-                }
-                if (waEl) {
-                    waEl.value = club.whatsapp || (assigned && assigned.clubId === club.id ? assigned.whatsapp : '') || '';
-                }
-            }
-            saveState();
-            render();
-        }
-
-        function adminAddClub() {
-            const nameEl = document.getElementById('vz-club-name');
-            const waEl = document.getElementById('vz-club-wa');
-            const name = ((nameEl && nameEl.value) || '').trim();
-            const whatsapp = ((waEl && waEl.value) || '').trim();
-            if (!name) return;
-            const tid = state.adminTid || 'shahrak_a';
-            clearClubDeletedMark(tid, name);
-            const existing = state.clubs.find(c => c.tid === tid && c.name.toLowerCase() === name.toLowerCase());
-            if (existing) {
-                if (whatsapp) existing.whatsapp = whatsapp;
-                state.selectedAdminClubId = existing.id;
-            } else {
-                const newClub = {
-                    id: 'club_' + tid + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                    name,
-                    tid,
-                    whatsapp,
-                    roster: []
-                };
-                state.clubs.push(newClub);
-                state.selectedAdminClubId = newClub.id;
-            }
-            if (tid === 'shahrak_a') state.seededShahrakA = true;
-            saveState();
-            render();
-            toast(t('savedToast'));
-        }
-
-        function adminAssignLeagueAdmin() {
-            const name = ((document.getElementById('vz-admin-name') || {}).value || '').trim();
-            const pin = ((document.getElementById('vz-admin-pin') || {}).value || '').trim();
-            const wa = ((document.getElementById('vz-admin-wa') || {}).value || '').trim();
-            const clubSelEl = document.getElementById('vz-admin-club-select');
-            const clubId = clubSelEl ? clubSelEl.value : (state.selectedAdminClubId || '');
-            const club = state.clubs.find(c => c.id === clubId) || null;
-            if (!name && !club) return;
-            const finalName = name || `${t('coachRoleDefault')} · ${club.name}`;
-            const tid = state.adminTid || 'shahrak_a';
-            if (club && wa) club.whatsapp = wa;
-            state.admins[tid] = {
-                name: finalName,
-                pin,
-                whatsapp: wa || (club ? club.whatsapp : '') || '',
-                clubId: club ? club.id : '',
-                clubName: club ? club.name : ''
-            };
-            if (club) state.selectedAdminClubId = club.id;
-            saveState();
-            render();
-            toast(t('savedToast'));
-        }
-
-        function adminDeleteClub(clubId) {
-            const club = state.clubs.find(c => c.id === clubId);
-            if (club) {
-                markClubDeletedByUser(club.tid, club.name);
-                if (club.tid === 'shahrak_a') state.seededShahrakA = true;
-            }
-            state.clubs = state.clubs.filter(c => c.id !== clubId);
-            state.favs = state.favs.filter(id => id !== clubId);
-            saveState();
-            render();
-            toast(t('savedToast'));
-        }
-
-        function adminRunDraw() {
-            const tid = state.adminTid || 'shahrak_a';
-            const trn = getTournament(tid);
-            const clubs = state.clubs.filter(c => c.tid === tid);
-            if (clubs.length < 2) return;
-
-            const baseDate = (document.getElementById('vz-draw-date') || {}).value || addDaysIso(state.selectedDate || todayIso(), 1);
-            const baseTime = (document.getElementById('vz-draw-time') || {}).value || '14:00';
-            const modeEl = document.getElementById('vz-draw-time-mode');
-            const stepEl = document.getElementById('vz-draw-step-min');
-            const dayStepEl = document.getElementById('vz-draw-day-step');
-            const seasonModeEl = document.getElementById('vz-draw-season-mode');
-            const customDaysEl = document.getElementById('vz-draw-custom-days');
-            const legsEl = document.getElementById('vz-draw-legs');
-
-            const timeMode = modeEl ? modeEl.value : (state.adminDrawTimeMode || 'different_times');
-            const stepMinutes = stepEl ? Math.max(1, Math.min(720, Number(stepEl.value) || 90)) : (state.adminDrawStepMinutes || 90);
-            const dayStep = dayStepEl ? Number(dayStepEl.value) : (state.adminDrawDayStep ?? 1);
-            const seasonMode = seasonModeEl ? seasonModeEl.value : (state.adminSeasonDurationMode || '6m');
-            const customDays = customDaysEl ? Math.max(7, Math.min(365, Number(customDaysEl.value) || 180)) : (state.adminSeasonCustomDays || 180);
-            const legs = legsEl ? (Number(legsEl.value) === 2 ? 2 : 1) : (Number(state.adminDrawLegs) === 2 ? 2 : 1);
-
-            state.adminDrawTimeMode = timeMode;
-            state.adminDrawStepMinutes = stepMinutes;
-            state.adminDrawDayStep = dayStep;
-            state.adminSeasonDurationMode = seasonMode;
-            state.adminSeasonCustomDays = customDays;
-            state.adminDrawLegs = legs;
-
-            const pool = clubs.map(c => c.name);
-            for (let i = pool.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [pool[i], pool[j]] = [pool[j], pool[i]];
-            }
-
-            const plan = computeSeasonSchedulePlan(pool.length, legs, seasonMode, customDays, dayStep);
-            state.matches = state.matches.filter(m => m.tid !== tid);
-            let matchOrder = 0;
-
-            if (trn.kind === 'cup') {
-                const effectiveSize = resolveEffectiveCupSize(Math.floor(pool.length / 2));
-                const cupStages = getCupStagesForSize(effectiveSize);
-                const stageSelEl = document.getElementById('vz-cup-stage-select');
-                const selectedStage = stageSelEl ? stageSelEl.value : (cupStages.some(s => s.key === state.adminCupStage) ? state.adminCupStage : cupStages[0].key);
-                state.adminCupStage = selectedStage;
-                const stageObj = cupStages.find(s => s.key === selectedStage) || cupStages[0];
-                const maxPairs = stageObj ? stageObj.pairs : Math.floor(pool.length / 2);
-
-                for (let i = 0; i + 1 < pool.length && matchOrder < maxPairs; i += 2) {
-                    const matchDate = resolveScheduledMatchDate(baseDate, matchOrder, plan);
-                    const matchTime = resolveMatchTimeForDraw(baseTime, timeMode, matchOrder, stepMinutes);
-                    matchOrder += 1;
-                    state.matches.push({
-                        id: 'm_' + tid + '_' + Date.now() + '_' + i,
-                        tid,
-                        cupStage: selectedStage,
-                        home: pool[i],
-                        away: pool[i + 1],
-                        date: matchDate,
-                        time: matchTime,
-                        score: '0 : 0',
-                        status: 'UP'
-                    });
-                }
-            } else {
-                const singleRounds = pool.length % 2 === 0 ? pool.length - 1 : pool.length;
-                for (let leg = 0; leg < legs; leg++) {
-                    const teams = [...pool];
-                    if (teams.length % 2 === 1) teams.push('BYE');
-                    const half = teams.length / 2;
-
-                    for (let r = 0; r < singleRounds; r++) {
-                        for (let i = 0; i < half; i++) {
-                            const t1 = teams[i];
-                            const t2 = teams[teams.length - 1 - i];
-                            if (t1 !== 'BYE' && t2 !== 'BYE') {
-                                const flip = (r + leg) % 2 === 1;
-                                const home = flip ? t2 : t1;
-                                const away = flip ? t1 : t2;
-                                const matchDate = resolveScheduledMatchDate(baseDate, matchOrder, plan);
-                                const matchTime = resolveMatchTimeForDraw(baseTime, timeMode, matchOrder, stepMinutes);
-                                matchOrder += 1;
-                                state.matches.push({
-                                    id: 'm_' + tid + '_' + leg + '_' + r + '_' + i + '_' + Math.random().toString(36).slice(2, 5),
-                                    tid,
-                                    home,
-                                    away,
-                                    date: matchDate,
-                                    time: matchTime,
-                                    score: '0 : 0',
-                                    status: 'UP'
-                                });
-                            }
-                        }
-                        const fixed = teams[0];
-                        const rest = teams.slice(1);
-                        rest.unshift(rest.pop());
-                        teams.splice(0, teams.length, fixed, ...rest);
-                    }
-                }
-            }
-
-            saveState();
-            render();
-            toast(t('drawnToast'));
-        }
-
-        function adminAddManualMatch() {
-            const home = ((document.getElementById('vz-m-home') || {}).value || '').trim();
-            const away = ((document.getElementById('vz-m-away') || {}).value || '').trim();
-            const dateVal = ((document.getElementById('vz-m-date') || {}).value || '').trim() || addDaysIso(state.selectedDate || todayIso(), 1);
-            const timeVal = ((document.getElementById('vz-m-time') || {}).value || '').trim() || '15:00';
-            if (!home || !away) return;
-
-            const tid = state.adminTid || 'open_friendlies';
-            const trn = getTournament(tid);
-            const cupStageEl = document.getElementById('vz-m-cup-stage');
-            const cupStage = trn.kind === 'cup'
-                ? (cupStageEl ? cupStageEl.value : (state.adminCupStage || 'r16'))
-                : undefined;
-            if (cupStage) state.adminCupStage = cupStage;
-
-            [home, away].forEach(name => {
-                if (!state.clubs.some(c => c.tid === tid && c.name.toLowerCase() === name.toLowerCase())) {
-                    state.clubs.push({
-                        id: 'club_' + name.toLowerCase().replace(/[^a-z0-9а-яёҷғқҳӯ]+/gi, '_') + '_' + tid,
-                        name,
-                        tid,
-                        whatsapp: '',
-                        roster: []
-                    });
-                }
-            });
-
-            const newMatch = {
-                id: 'm_man_' + Date.now(),
-                tid,
-                home,
-                away,
-                date: dateVal,
-                time: timeVal,
-                score: '0 : 0',
-                status: 'UP'
-            };
-            if (cupStage) newMatch.cupStage = cupStage;
-            state.matches.unshift(newMatch);
-
-            saveState();
-            render();
-            toast(t('savedToast'));
-        }
-
-        function adminDeleteMatch(matchId) {
-            state.matches = state.matches.filter(m => m.id !== matchId);
-            state.favMatches = state.favMatches.filter(id => id !== matchId);
-            saveState();
-            render();
-            toast(t('savedToast'));
-        }
-
-        function openMatchEditModal(matchId) {
-            const m = state.matches.find(x => x.id === matchId);
-            if (!m) return;
-            const pair = parseScorePair(m.score) || [0, 0];
-            const currentMin = m.status === 'ONLINE'
-                ? parseInt(getOnlineMinuteDisplay(m), 10) || 1
-                : (parseInt(m.minute, 10) || 1);
-
-            openModal(`
-                <div style="font-weight:800;font-size:14px;margin-bottom:6px;">${esc(m.home)} — ${esc(m.away)}</div>
-                <div style="font-size:11px;color:var(--vz-ink-muted);margin-bottom:10px;">${esc(tournamentTitle(m.tid))}</div>
-
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-                    <div>
-                        <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">${esc(t('timePh'))}</label>
-                        <input id="vz-edit-time" class="vz-input" value="${esc(m.time || '14:00')}">
-                    </div>
-                    <div>
-                        <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">${esc(t('statusEditLbl'))}</label>
-                        <select id="vz-edit-status" class="vz-select" onchange="toggleMinuteRowInModal()">
-                            <option value="UP" ${m.status === 'UP' ? 'selected' : ''}>${esc(t('statusUpLbl'))}</option>
-                            <option value="ONLINE" ${m.status === 'ONLINE' ? 'selected' : ''}>${esc(t('statusOnlineLbl'))}</option>
-                            <option value="FT" ${m.status === 'FT' ? 'selected' : ''}>${esc(t('statusFtLbl'))}</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-bottom:10px;">
-                    <div style="text-align:center;">
-                        <div style="font-size:11px;font-weight:700;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(m.home)}</div>
-                        <div style="display:flex;align-items:center;justify-content:center;gap:6px;">
-                            <button type="button" class="vz-btn-soft" style="min-height:36px;padding:4px 10px;font-weight:800;" onclick="stepModalGoal('home', -1)">-</button>
-                            <span id="vz-modal-hg" style="font-size:16px;font-weight:800;min-width:18px;">${pair[0]}</span>
-                            <button type="button" class="vz-btn-green" style="min-height:36px;padding:4px 10px;font-weight:800;" onclick="stepModalGoal('home', 1)">+</button>
-                        </div>
-                    </div>
-                    <span style="font-weight:800;">:</span>
-                    <div style="text-align:center;">
-                        <div style="font-size:11px;font-weight:700;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(m.away)}</div>
-                        <div style="display:flex;align-items:center;justify-content:center;gap:6px;">
-                            <button type="button" class="vz-btn-soft" style="min-height:36px;padding:4px 10px;font-weight:800;" onclick="stepModalGoal('away', -1)">-</button>
-                            <span id="vz-modal-ag" style="font-size:16px;font-weight:800;min-width:18px;">${pair[1]}</span>
-                            <button type="button" class="vz-btn-green" style="min-height:36px;padding:4px 10px;font-weight:800;" onclick="stepModalGoal('away', 1)">+</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="vz-edit-min-wrap" style="display:${m.status === 'ONLINE' ? 'block' : 'none'};margin-bottom:10px;">
-                    <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">${esc(t('minutePh'))}</label>
-                    <div style="display:flex;gap:8px;align-items:center;">
-                        <input id="vz-edit-min" type="number" min="1" max="129" class="vz-input" value="${currentMin}">
-                        <button type="button" class="vz-btn-soft" style="white-space:nowrap;" onclick="toggleModalOnlineClock()">⏱ ${esc(t('startClockLbl'))}</button>
-                    </div>
-                </div>
-
-                <div style="display:flex;gap:8px;justify-content:flex-end;">
-                    <button type="button" class="vz-btn-soft" onclick="closeModal()">${esc(t('close'))}</button>
-                    <button type="button" class="vz-btn-green" onclick="saveMatchEditModal('${m.id}')">${esc(t('saveScoreBtn'))}</button>
-                </div>
-            `);
-            window._vzModalClockRunning = m.onlineTimerRunning !== false;
-        }
-
-        function stepModalGoal(side, delta) {
-            const hgEl = document.getElementById('vz-modal-hg');
-            const agEl = document.getElementById('vz-modal-ag');
-            if (!hgEl || !agEl) return;
-            if (side === 'home') hgEl.textContent = String(Math.max(0, Number(hgEl.textContent || 0) + delta));
-            else agEl.textContent = String(Math.max(0, Number(agEl.textContent || 0) + delta));
-        }
-
-        function toggleMinuteRowInModal() {
-            const stEl = document.getElementById('vz-edit-status');
-            const wrap = document.getElementById('vz-edit-min-wrap');
-            if (stEl && wrap) wrap.style.display = stEl.value === 'ONLINE' ? 'block' : 'none';
-        }
-
-        function toggleModalOnlineClock() {
-            window._vzModalClockRunning = !window._vzModalClockRunning;
-            toast(window._vzModalClockRunning ? t('timerStartedToast') : t('timerPausedToast'));
-        }
-
-        function saveMatchEditModal(matchId) {
-            const m = state.matches.find(x => x.id === matchId);
-            if (!m) return;
-            const hgEl = document.getElementById('vz-modal-hg');
-            const agEl = document.getElementById('vz-modal-ag');
-            const stEl = document.getElementById('vz-edit-status');
-            const minEl = document.getElementById('vz-edit-min');
-            const timeEl = document.getElementById('vz-edit-time');
-
-            const hg = Math.max(0, Number(hgEl ? hgEl.textContent : 0) || 0);
-            const ag = Math.max(0, Number(agEl ? agEl.textContent : 0) || 0);
-            const nextStatus = stEl ? stEl.value : 'UP';
-            const rawMin = Number(minEl ? minEl.value : 1);
-            const nextTime = timeEl && timeEl.value.trim() ? timeEl.value.trim() : (m.time || '14:00');
-
-            m.time = nextTime;
-            m.score = `${hg} : ${ag}`;
-            m.status = nextStatus;
-
-            if (nextStatus === 'ONLINE') {
-                const formatted = formatSafeMatchClock(m, rawMin);
-                const parsedNum = parseInt(formatted, 10) || 1;
-                const maxAllowed = getMatchMaxMinute(m);
-                const remainingMins = Math.max(1, maxAllowed - parsedNum + 1);
-                m.onlineBaseMinute = parsedNum;
-                m.onlineStartedAt = Date.now();
-                m.onlineTimerRunning = window._vzModalClockRunning !== false;
-                m.autoFinishAt = Date.now() + remainingMins * 60000;
-                m.minute = formatted;
-            } else {
-                m.onlineTimerRunning = false;
-                m.autoFinishAt = null;
-                m.minute = nextStatus === 'FT' ? 'FT' : '';
-            }
-
-            closeModal();
-            saveState();
-            render();
-            toast(t('savedToast'));
-        }
-
-        function adminAddPlayerStat() {
-            const name = ((document.getElementById('vz-stat-name') || {}).value || '').trim();
-            const goals = Math.max(0, Number((document.getElementById('vz-stat-goals') || {}).value || 0));
-            const assists = Math.max(0, Number((document.getElementById('vz-stat-assists') || {}).value || 0));
-            if (!name) return;
-
-            const tid = state.adminTid || 'shahrak_a';
-            const existing = state.playerStats.find(p => p.tid === tid && p.name.toLowerCase() === name.toLowerCase());
-            if (existing) {
-                existing.goals = Number(existing.goals || 0) + goals;
-                existing.assists = Number(existing.assists || 0) + assists;
-            } else {
-                state.playerStats.push({ id: 'ps_' + Date.now(), tid, name, goals, assists });
-            }
-            saveState();
-            render();
-            toast(t('savedToast'));
-        }
-
-        function coachAddPlayer(clubId) {
-            const club = state.clubs.find(c => c.id === clubId);
-            if (!club) return;
-            const num = ((document.getElementById('vz-roster-num') || {}).value || '').trim();
-            const name = ((document.getElementById('vz-roster-name') || {}).value || '').trim();
-            if (!name) return;
-            if (!Array.isArray(club.roster)) club.roster = [];
-            club.roster.push({ num, name });
-            saveState();
-            render();
-            toast(t('savedToast'));
-        }
-
-        function coachRemovePlayer(clubId, idx) {
-            const club = state.clubs.find(c => c.id === clubId);
-            if (!club || !Array.isArray(club.roster)) return;
-            club.roster.splice(idx, 1);
-            saveState();
-            render();
-            toast(t('savedToast'));
-        }
-
-        function renderClubRatingView() {
-            const list = computeClubRating();
-            return `
-                <div class="vz-sub-card">
-                    <div style="font-weight:800;font-size:14px;">${esc(t('moreRating'))}</div>
-                    <div style="font-size:11.5px;color:var(--vz-ink-muted);margin-top:3px;">${esc(t('ratingSubtitle'))}</div>
-                </div>
-                <div class="vz-sub-card">
-                    ${list.length ? list.map((item, idx) => {
-                        let trendHtml = `<span style="color:var(--vz-ink-muted);font-size:11px;font-weight:800;">— 0</span>`;
-                        if (item.delta > 0) trendHtml = `<span style="color:#16a34a;font-size:11px;font-weight:800;">▲ +${item.delta}</span>`;
-                        else if (item.delta < 0) trendHtml = `<span style="color:#dc2626;font-size:11px;font-weight:800;">▼ ${item.delta}</span>`;
-                        return `
-                            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--vz-border);font-size:12.5px;">
-                                <div style="min-width:0;flex:1;">
-                                    <strong>${idx + 1}.</strong> ${esc(item.name)}
-                                    <div style="font-size:10.5px;color:var(--vz-ink-muted);">${esc(tournamentTitle(item.tid))} · ${item.wins}${esc(t('winShort'))} / ${item.draws}${esc(t('drawShort'))} / ${item.losses}${esc(t('lossShort'))}</div>
-                                </div>
-                                <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-                                    ${trendHtml}
-                                    <strong style="color:var(--vz-accent);">${item.rating} ${esc(t('ratingPtsLbl'))}</strong>
-                                </div>
-                            </div>
-                        `;
-                    }).join('') : `<div style="font-size:12px;color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`}
-                </div>
-            `;
-        }
-
-        function renderFansVotingView() {
-            const tid = state.adminTid || 'higher_amateur';
-            const trn = getTournament(tid);
-            const fanTitle = trn.kind === 'cup'
-                ? t('fansCupTitle')
-                : (trn.kind === 'friendly' ? t('fansFriendlyTitle') : t('fansLeagueTitle'));
-            const fanSelectLabel = trn.kind === 'cup'
-                ? t('fansCupSubtitle')
-                : (trn.kind === 'friendly' ? t('fansFriendlySubtitle') : t('fansLeagueSubtitle'));
-            const clubs = state.clubs.filter(c => c.tid === tid);
-            const votesMap = state.champVotes[tid] || {};
-            const pickedId = state.userChampPick[tid];
-
-            return `
-                <div class="vz-sub-card">
-                    <div style="font-weight:800;font-size:14px;margin-bottom:6px;">${esc(fanTitle)}</div>
-                    <div style="font-size:11px;font-weight:700;color:var(--vz-ink-muted);margin-bottom:5px;">${esc(fanSelectLabel)}</div>
-                    <select class="vz-select" onchange="state.adminTid=this.value;saveState();render();">
-                        ${TOURNAMENTS.map(x => `<option value="${x.id}" ${x.id === tid ? 'selected' : ''}>${esc(tournamentTitle(x.id))}</option>`).join('')}
-                    </select>
-                </div>
-                <div class="vz-sub-card">
-                    ${clubs.length ? clubs.map(c => {
-                        const vCount = votesMap[c.id] || 0;
-                        const isPick = pickedId === c.id;
-                        return `
-                            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--vz-border);">
-                                <span style="font-weight:700;font-size:13px;">${esc(c.name)}</span>
-                                <button type="button" class="${isPick ? 'vz-btn-green' : 'vz-btn-soft'}" onclick="voteChampionship('${tid}','${c.id}')">
-                                    ${vCount} ${esc(t('votesWord'))}
-                                </button>
-                            </div>
-                        `;
-                    }).join('') : `<div style="font-size:12px;color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`}
-                </div>
-            `;
-        }
-
-        function renderStadiumsView() {
-            return `
-                <div class="vz-sub-card">
-                    <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('moreStadiums'))}</div>
-                    <div style="display:grid;gap:8px;">
-                        <input id="vz-st-name" class="vz-input" placeholder="${esc(t('stadiumNamePh'))}">
-                        <input id="vz-st-slots" class="vz-input" placeholder="${esc(t('slotsPh'))}">
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                            <input id="vz-st-price" class="vz-input" placeholder="${esc(t('pricePh'))}">
-                            <input id="vz-st-wa" class="vz-input" placeholder="${esc(t('ownerWhatsappPh'))}">
-                        </div>
-                        <button type="button" class="vz-btn-green" onclick="addStadiumItem()">${esc(t('addStadiumBtn'))}</button>
-                    </div>
-                </div>
-                ${state.stadiums.length ? state.stadiums.map(st => {
-                    const phone = cleanPhone(st.whatsapp);
-                    const waUrl = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(st.name)}` : '';
-                    return `
-                        <div class="vz-sub-card">
-                            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                                <div>
-                                    <div style="font-weight:800;font-size:14px;">${esc(st.name)}</div>
-                                    <div style="font-size:11.5px;color:var(--vz-ink-muted);">${esc(st.price || '0')} ${esc(t('somoniHr'))}</div>
-                                </div>
-                                ${waUrl ? `<a class="vz-btn-green" target="_blank" rel="noopener noreferrer" href="${waUrl}">${esc(t('whatsappBtn'))}</a>` : ''}
-                            </div>
-                            ${st.slots ? `<div style="margin-top:8px;font-size:11.5px;"><strong>${esc(t('freeSlotsLbl'))}:</strong> ${esc(st.slots)}</div>` : ''}
-                        </div>
-                    `;
-                }).join('') : `<div class="vz-sub-card" style="font-size:12px;color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`}
-            `;
-        }
-
-        function addStadiumItem() {
-            const name = ((document.getElementById('vz-st-name') || {}).value || '').trim();
-            if (!name) return;
-            state.stadiums.unshift({
-                id: 'st_' + Date.now(),
-                name,
-                slots: ((document.getElementById('vz-st-slots') || {}).value || '').trim(),
-                price: ((document.getElementById('vz-st-price') || {}).value || '').trim(),
-                whatsapp: ((document.getElementById('vz-st-wa') || {}).value || '').trim()
-            });
-            saveState();
-            render();
-            toast(t('savedToast'));
-        }
-
-        function renderTransfersView() {
-            return `
-                <div class="vz-sub-card">
-                    <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('freeAgentTitle'))}</div>
-                    <div style="display:grid;gap:8px;">
-                        <input id="vz-fa-name" class="vz-input" placeholder="${esc(t('playerNamePh'))}">
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                            <input id="vz-fa-age" class="vz-input" placeholder="${esc(t('agePh'))}">
-                            <select id="vz-fa-pos" class="vz-select">
-                                <option value="${esc(t('posGk'))}">${esc(t('posGk'))}</option>
-                                <option value="${esc(t('posDef'))}">${esc(t('posDef'))}</option>
-                                <option value="${esc(t('posMid'))}">${esc(t('posMid'))}</option>
-                                <option value="${esc(t('posFwd'))}">${esc(t('posFwd'))}</option>
-                                <option value="${esc(t('posUni'))}">${esc(t('posUni'))}</option>
-                            </select>
-                        </div>
-                        <select id="vz-fa-exp" class="vz-select">
-                            <option value="${esc(t('expStreet'))}">${esc(t('expStreet'))}</option>
-                            <option value="${esc(t('expSchool'))}">${esc(t('expSchool'))}</option>
-                            <option value="${esc(t('expPro'))}">${esc(t('expPro'))}</option>
-                        </select>
-                        <input id="vz-fa-wa" class="vz-input" placeholder="${esc(t('phoneWhatsappPh'))}">
-                        <button type="button" class="vz-btn-green" onclick="addFreeAgent()">${esc(t('submitProfileBtn'))}</button>
-                    </div>
-                </div>
-
-                <div class="vz-sub-card">
-                    <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('clubNeedTitle'))}</div>
-                    <div style="display:grid;gap:8px;">
-                        <input id="vz-cn-club" class="vz-input" placeholder="${esc(t('clubNamePh'))}">
-                        <input id="vz-cn-pos" class="vz-input" placeholder="${esc(t('needPosPh'))}">
-                        <button type="button" class="vz-btn-soft" onclick="addClubNeed()">${esc(t('publishNeedBtn'))}</button>
-                    </div>
-                </div>
-
-                ${state.freeAgents.map(a => {
-                    const phone = cleanPhone(a.whatsapp);
-                    const waUrl = phone ? `https://wa.me/${phone}` : '';
-                    return `
-                        <div class="vz-sub-card">
-                            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                                <div>
-                                    <div style="font-weight:800;font-size:13.5px;">${esc(a.name)} ${a.age ? `(${esc(a.age)})` : ''}</div>
-                                    <div style="font-size:11.5px;color:var(--vz-ink-muted);">${esc(a.pos)} · ${esc(a.exp)}</div>
-                                </div>
-                                ${waUrl ? `<a class="vz-btn-green" target="_blank" rel="noopener noreferrer" href="${waUrl}">${esc(t('whatsappBtn'))}</a>` : ''}
-                            </div>
-                        </div>
-                    `;
-                }).join('')}
-
-                ${state.clubNeeds.map(n => `
-                    <div class="vz-sub-card">
-                        <div style="font-weight:800;font-size:13px;">${esc(n.club)}</div>
-                        <div style="font-size:11.5px;color:var(--vz-accent);margin-top:2px;">${esc(n.positions)}</div>
-                    </div>
-                `).join('')}
-            `;
-        }
-
-        function addFreeAgent() {
-            const name = ((document.getElementById('vz-fa-name') || {}).value || '').trim();
-            if (!name) return;
-            state.freeAgents.unshift({
-                id: 'fa_' + Date.now(),
-                name,
-                age: ((document.getElementById('vz-fa-age') || {}).value || '').trim(),
-                pos: ((document.getElementById('vz-fa-pos') || {}).value || '').trim(),
-                exp: ((document.getElementById('vz-fa-exp') || {}).value || '').trim(),
-                whatsapp: ((document.getElementById('vz-fa-wa') || {}).value || '').trim()
-            });
-            saveState();
-            render();
-            toast(t('savedToast'));
-        }
-
-        function addClubNeed() {
-            const club = ((document.getElementById('vz-cn-club') || {}).value || '').trim();
-            const positions = ((document.getElementById('vz-cn-pos') || {}).value || '').trim();
-            if (!club || !positions) return;
-            state.clubNeeds.unshift({ id: 'cn_' + Date.now(), club, positions });
-            saveState();
-            render();
-            toast(t('savedToast'));
-        }
-
-        function renderSettingsView() {
-            return `
-                <div class="vz-sub-card">
-                    <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${esc(t('themeLbl'))}</div>
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-                        <button type="button" class="${state.theme === 'light' ? 'vz-btn-green' : 'vz-btn-soft'}" onclick="state.theme='light';saveState();render();">${esc(t('light'))}</button>
-                        <button type="button" class="${state.theme === 'dark' ? 'vz-btn-green' : 'vz-btn-soft'}" onclick="state.theme='dark';saveState();render();">${esc(t('dark'))}</button>
-                    </div>
-                    <div style="display:grid;gap:8px;">
-                        <button type="button" class="vz-btn-soft" style="width:100%;" onclick="loadSampleData()">${esc(t('loadDemoBtn'))}</button>
-                        <button type="button" class="vz-btn-soft" style="width:100%;color:#dc2626;" onclick="resetAllData()">${esc(t('resetBtn'))}</button>
-                    </div>
-                </div>
-            `;
-        }
-
-        function resetAllData() {
-            try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
-            state.clubs = [];
-            state.matches = [];
-            state.playerStats = [];
-            state.champVotes = {};
-            state.userChampPick = {};
-            state.stadiums = [];
-            state.freeAgents = [];
-            state.clubNeeds = [];
-            state.favs = [];
-            state.favMatches = [];
-            state.admins = {};
-            state.deletedClubNames = {};
-            state.seededShahrakA = false;
-            state.selectedDate = todayIso();
-            state.selectedFilterTid = 'all';
-            ensureShahrakAClubs();
-            seedInitialMatchesQuietly();
-            saveState();
-            render();
-            toast(t('resetToast'));
-        }
-
-        /* Модальное окно и поиск клуба */
-        function openModal(html) {
-            const modal = document.getElementById('vz-modal');
-            const backdrop = document.getElementById('vz-backdrop');
-            if (!modal || !backdrop) return;
-            modal.innerHTML = html;
-            backdrop.classList.add('is-open');
-        }
-
-        function closeModal() {
-            const backdrop = document.getElementById('vz-backdrop');
-            if (backdrop) backdrop.classList.remove('is-open');
-        }
-
-        function onBackdropClick(ev) {
-            if (ev.target && ev.target.id === 'vz-backdrop') closeModal();
-        }
-
-        function openSearchModal() {
-            openModal(`
-                <div style="font-weight:800;font-size:14px;margin-bottom:8px;">${esc(t('searchPh'))}</div>
-                <input id="vz-search-input" class="vz-input" placeholder="${esc(t('searchPh'))}" oninput="renderSearchResults(this.value)">
-                <div id="vz-search-results" style="margin-top:10px;"></div>
-                <div style="margin-top:12px;text-align:right;">
-                    <button type="button" class="vz-btn-soft" onclick="closeModal()">${esc(t('close'))}</button>
-                </div>
-            `);
-            renderSearchResults('');
-        }
-
-        function renderSearchResults(query) {
-            const box = document.getElementById('vz-search-results');
-            if (!box) return;
-            const q = String(query || '').trim().toLowerCase();
-            const hits = state.clubs.filter(c => !q || c.name.toLowerCase().includes(q));
-            if (!hits.length) {
-                box.innerHTML = `<div style="font-size:12px;color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`;
-                return;
-            }
-            box.innerHTML = hits.map(c => `
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--vz-border);font-size:12.5px;">
-                    <span><strong>${esc(c.name)}</strong> · <span style="color:var(--vz-ink-muted);">${esc(tournamentTitle(c.tid))}</span></span>
-                    ${renderBookmarkButton(c.name, c.tid)}
-                </div>
-            `).join('');
-        }
-
-        /* Рендер интерфейса и фоновый контроль таймера матчей */
-        function render() {
-            settleExpiredLiveMatches(false);
-            document.documentElement.lang = t('htmlLang');
-            document.title = t('pageTitle');
-            document.body.classList.toggle('vz-dark', state.theme === 'dark');
-
-            const brandTitle = document.getElementById('vz-brand-title');
-            const brandSub = document.getElementById('vz-brand-sub');
-            const langLbl = document.getElementById('vz-lang-label');
-            const searchBtn = document.getElementById('vz-search-btn');
-            const bottomNav = document.getElementById('vz-bottom-nav');
-
-            if (brandTitle) brandTitle.textContent = t('brandTitle');
-            if (brandSub) brandSub.textContent = t('sub');
-            if (langLbl) langLbl.textContent = t('toggleLabel');
-            if (searchBtn) searchBtn.setAttribute('aria-label', t('searchBtnLabel'));
-            if (bottomNav) bottomNav.setAttribute('aria-label', t('primaryNavAria'));
-
-            const lblMap = {
-                matches: 'tabMatches',
-                live: 'tabLive',
-                favorites: 'tabFavorites',
-                tournaments: 'tabTournaments',
-                more: 'tabMore'
-            };
-            Object.keys(lblMap).forEach(tabKey => {
-                const lblEl = document.getElementById('vz-lbl-' + tabKey);
-                const navEl = document.getElementById('vz-nav-' + tabKey);
-                if (lblEl) lblEl.textContent = t(lblMap[tabKey]);
-                if (navEl) navEl.classList.toggle('is-active', state.tab === tabKey);
-            });
-
-            renderTopBars();
-
-            const main = document.getElementById('vz-main');
-            if (!main) return;
-
-            if (state.tab === 'matches') main.innerHTML = renderMatchesTab();
-            else if (state.tab === 'live') main.innerHTML = renderOnlineTab();
-            else if (state.tab === 'favorites') main.innerHTML = renderFavoritesTab();
-            else if (state.tab === 'tournaments') main.innerHTML = renderTournamentsTab();
-            else main.innerHTML = renderMoreTab();
-        }
-
-        loadState();
-        render();
-
-        setInterval(() => {
-            const autoChanged = settleExpiredLiveMatches(true);
-            const hasActiveOnline = state.matches.some(m => m.status === 'ONLINE' && m.onlineTimerRunning !== false);
-            const modalOpen = document.getElementById('vz-backdrop')?.classList.contains('is-open');
-            if ((autoChanged || hasActiveOnline) && !modalOpen) render();
-        }, 15000);
-    </script>
-</body>
-</html>
-
+                        if (d.deletedClubNam
