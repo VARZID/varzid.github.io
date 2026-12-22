@@ -1,3 +1,659 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varzid — футбол пархар · любительский</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --vz-bg-top: #f2f5f3;
+            --vz-bg-mid: #eef4f0;
+            --vz-bg-bot: #e6efe9;
+            --vz-surface: #ffffff;
+            --vz-surface-strong: #ffffff;
+            --vz-surface-muted: #f4f7f5;
+            --vz-border: rgba(15, 23, 42, 0.11);
+            --vz-ink: #0f172a;
+            --vz-ink-soft: #334155;
+            --vz-ink-muted: #64748b;
+            --vz-accent: #15803d;
+            --vz-accent-grad: linear-gradient(180deg, #1ea853 0%, #0f7638 100%);
+            --vz-live: #dc2626;
+            --vz-live-soft: rgba(220, 38, 38, 0.12);
+            --vz-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        body.vz-dark {
+            --vz-bg-top: #10241b;
+            --vz-bg-mid: #142d22;
+            --vz-bg-bot: #0c1b14;
+            --vz-surface: #1b362a;
+            --vz-surface-strong: #224234;
+            --vz-surface-muted: #294e3e;
+            --vz-border: rgba(226, 232, 240, 0.18);
+            --vz-ink: #f8fafc;
+            --vz-ink-soft: #e2e8f0;
+            --vz-ink-muted: #cbd5e1;
+            --vz-accent: #22c55e;
+            --vz-accent-grad: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+            --vz-live: #f87171;
+            --vz-live-soft: rgba(239, 68, 68, 0.24);
+            --vz-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+        }
+
+        body {
+            min-height: 100vh;
+            color: var(--vz-ink);
+            background: linear-gradient(180deg, var(--vz-bg-top) 0%, var(--vz-bg-mid) 55%, var(--vz-bg-bot) 100%);
+        }
+
+        .vz-app {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            margin: 0 auto;
+            position: relative;
+            padding-bottom: 184px;
+        }
+
+        .vz-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 12px 14px 10px;
+            background: var(--vz-surface);
+            border-bottom: 1px solid var(--vz-border);
+        }
+
+        .vz-brand-btn {
+            background: transparent;
+            border: none;
+            padding: 4px 2px;
+            text-align: left;
+            cursor: pointer;
+            color: var(--vz-ink);
+            min-width: 0;
+            min-height: 40px;
+        }
+
+        .vz-brand-title {
+            font-size: 23px;
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+        }
+
+        .vz-brand-sub {
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--vz-ink-soft);
+            margin-top: 2px;
+        }
+
+        .vz-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .vz-icon-btn {
+            height: 40px;
+            min-width: 42px;
+            padding: 0 12px;
+            border-radius: 12px;
+            border: 1px solid var(--vz-border);
+            background: var(--vz-surface-strong);
+            color: var(--vz-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: var(--vz-shadow);
+            transition: transform 0.12s ease;
+        }
+
+        .vz-icon-btn:active {
+            transform: scale(0.96);
+        }
+
+        .vz-date-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 10px 12px 8px;
+            padding: 6px;
+            border-radius: 14px;
+            background: var(--vz-surface);
+            border: 1px solid var(--vz-border);
+            box-shadow: var(--vz-shadow);
+        }
+
+        .vz-date-step {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--vz-border);
+            background: var(--vz-surface-muted);
+            color: var(--vz-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .vz-date-center {
+            flex: 1;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--vz-border);
+            background: var(--vz-surface-muted);
+            color: var(--vz-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .vz-league-bar {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            margin: 0 12px 10px;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+
+        .vz-league-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .vz-chip {
+            border: 1px solid var(--vz-border);
+            background: var(--vz-surface-strong);
+            color: var(--vz-ink);
+            border-radius: 12px;
+            padding: 8px 12px;
+            min-height: 36px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .vz-chip.is-active {
+            background: var(--vz-accent-grad);
+            color: #ffffff;
+            border-color: transparent;
+        }
+
+        .vz-hub-card {
+            margin: 0 12px 12px;
+            border-radius: 18px;
+            background: var(--vz-surface);
+            border: 1px solid var(--vz-border);
+            box-shadow: var(--vz-shadow);
+            overflow: hidden;
+        }
+
+        .vz-hub-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--vz-border);
+            background: var(--vz-surface-muted);
+        }
+
+        .vz-hub-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--vz-ink);
+            line-height: 1.3;
+        }
+
+        .vz-hub-count {
+            min-width: 24px;
+            height: 24px;
+            padding: 0 7px;
+            border-radius: 8px;
+            background: var(--vz-surface-strong);
+            border: 1px solid var(--vz-border);
+            color: var(--vz-ink-soft);
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vz-match-row {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--vz-border);
+            cursor: pointer;
+        }
+
+        .vz-match-row:last-child {
+            border-bottom: none;
+        }
+
+        .vz-match-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .vz-match-teams {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .vz-team-line {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .vz-match-meta-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .vz-scores-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 3px;
+        }
+
+        .vz-score-line {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--vz-accent);
+        }
+
+        .vz-score-line.is-online {
+            color: var(--vz-live);
+        }
+
+        .vz-online-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 800;
+            background: var(--vz-live-soft);
+            color: var(--vz-live);
+        }
+
+        .vz-status-tag {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 800;
+            background: rgba(21, 128, 61, 0.14);
+            color: var(--vz-accent);
+        }
+
+        .vz-bookmark-btn {
+            border: none;
+            background: transparent;
+            color: var(--vz-ink-muted);
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .vz-bookmark-btn.is-saved {
+            color: var(--vz-accent);
+            background: rgba(21, 128, 61, 0.16);
+        }
+
+        .vz-sub-card {
+            margin: 0 12px 12px;
+            padding: 14px;
+            border-radius: 16px;
+            background: var(--vz-surface-strong);
+            border: 1px solid var(--vz-border);
+            box-shadow: var(--vz-shadow);
+        }
+
+        .vz-input {
+            width: 100%;
+            min-height: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--vz-border);
+            background: var(--vz-surface-muted);
+            color: var(--vz-ink);
+            padding: 8px 10px;
+            font-size: 12.5px;
+            outline: none;
+        }
+
+        .vz-btn-green {
+            border: none;
+            min-height: 40px;
+            border-radius: 10px;
+            background: var(--vz-accent-grad);
+            color: #ffffff;
+            padding: 9px 13px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .vz-bottom-nav-wrap {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%);
+            width: calc(100% - 16px);
+            max-width: 464px;
+            z-index: 25;
+        }
+
+        .vz-bottom-nav {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 2px;
+            padding: 5px 4px;
+            border-radius: 22px;
+            background: var(--vz-surface-strong);
+            border: 1px solid var(--vz-border);
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+        }
+
+        .vz-nav-btn {
+            background: transparent;
+            border: none;
+            border-radius: 16px;
+            padding: 7px 3px;
+            min-height: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            color: var(--vz-ink);
+            font-size: 9px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .vz-nav-btn.is-active {
+            background: var(--vz-accent-grad);
+            color: #ffffff;
+            font-weight: 800;
+        }
+
+        .vz-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.58);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .vz-backdrop.is-open {
+            display: flex;
+        }
+
+        .vz-modal {
+            width: 100%;
+            max-width: 420px;
+            max-height: 82vh;
+            overflow-y: auto;
+            border-radius: 18px;
+            padding: 16px;
+            background: var(--vz-surface-strong);
+            color: var(--vz-ink);
+            border: 1px solid var(--vz-border);
+        }
+
+        .vz-toast {
+            position: fixed;
+            top: 68px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 60;
+            padding: 8px 15px;
+            border-radius: 12px;
+            background: var(--vz-accent-grad);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            display: none;
+        }
+
+        .vz-toast.is-open {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="vz-app" id="vz-app">
+        <header class="vz-header">
+            <button type="button" class="vz-brand-btn" onclick="goTab('matches')">
+                <div class="vz-brand-title" id="vz-brand-title">Varzid</div>
+                <div class="vz-brand-sub" id="vz-brand-sub">футбол пархар · любительский</div>
+            </button>
+            <div class="vz-header-actions">
+                <button type="button" class="vz-icon-btn" id="vz-lang-btn" onclick="toggleLang()">
+                    <span id="vz-lang-label">Ru</span>
+                </button>
+                <button type="button" class="vz-icon-btn" id="vz-search-btn" onclick="openSearchModal()" aria-label="Поиск клуба">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="vz-date-strip" id="vz-date-strip"></div>
+        <div class="vz-league-bar" id="vz-league-bar"></div>
+        <main id="vz-main"></main>
+
+        <div class="vz-bottom-nav-wrap">
+            <nav class="vz-bottom-nav" id="vz-bottom-nav" aria-label="Основная навигация">
+                <button type="button" class="vz-nav-btn is-active" id="vz-nav-matches" onclick="goTab('matches')">
+                    <span id="vz-lbl-matches">Матчи</span>
+                </button>
+                <button type="button" class="vz-nav-btn" id="vz-nav-live" onclick="goTab('live')">
+                    <span id="vz-lbl-live">Online</span>
+                </button>
+                <button type="button" class="vz-nav-btn" id="vz-nav-favorites" onclick="goTab('favorites')">
+                    <span id="vz-lbl-favorites">Закладки</span>
+                </button>
+                <button type="button" class="vz-nav-btn" id="vz-nav-tournaments" onclick="goTab('tournaments')">
+                    <span id="vz-lbl-tournaments">Турниры</span>
+                </button>
+                <button type="button" class="vz-nav-btn" id="vz-nav-more" onclick="goTab('more')">
+                    <span id="vz-lbl-more">Ещё</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <div class="vz-backdrop" id="vz-backdrop" onclick="onBackdropClick(event)">
+        <div class="vz-modal" id="vz-modal"></div>
+    </div>
+    <div class="vz-toast" id="vz-toast"></div>
+
+    <script>
+        const STORAGE_KEY = 'varzid_parkhar_farxor_final_v12';
+
+        const I18N = {
+            ru: {
+                sub: 'футбол пархар · любительский',
+                toggleLabel: 'Ru',
+                tabMatches: 'Матчи',
+                tabLive: 'Online',
+                tabFavorites: 'Закладки',
+                tabTournaments: 'Турниры',
+                tabMore: 'Ещё',
+                allLeagues: 'Все группы',
+                today: 'СЕГОДНЯ',
+                empty: 'Пока пусто',
+                searchPh: 'Поиск клуба...',
+                close: 'Закрыть',
+                savedToast: 'Сохранено',
+                themeLbl: 'Тема',
+                light: 'Светлая',
+                dark: 'Тёмная',
+                resetBtn: 'Сбросить данные',
+                resetToast: 'Данные сброшены'
+            },
+            tj: {
+                sub: 'футболи фархор · ҳаваскорӣ',
+                toggleLabel: 'Tj',
+                tabMatches: 'Бозиҳо',
+                tabLive: 'Online',
+                tabFavorites: 'Захираҳо',
+                tabTournaments: 'Мусобиқаҳо',
+                tabMore: 'Бештар',
+                allLeagues: 'Ҳамаи гурӯҳҳо',
+                today: 'ИМРӮЗ',
+                empty: 'Ҳоло холӣ аст',
+                searchPh: 'Ҷустуҷӯи даста...',
+                close: 'Пӯшидан',
+                savedToast: 'Сабт шуд',
+                themeLbl: 'Намуди зоҳирӣ',
+                light: 'Равшан',
+                dark: 'Торик',
+                resetBtn: 'Тоза кардани маълумот',
+                resetToast: 'Маълумот тоза шуд'
+            }
+        };
+
+        const TOURNAMENTS = [
+            { id: 'higher_amateur', nameRu: 'Высшая группа', nameTj: 'Гурӯҳи олӣ' },
+            { id: 'shahrak_a', nameRu: 'Группа А', nameTj: 'Гурӯҳи А' },
+            { id: 'shahrak_b', nameRu: 'Группа Б', nameTj: 'Гурӯҳи Б' },
+            { id: 'cup_farxor', nameRu: 'Кубки Пархар', nameTj: 'Ҷоми Фархор' },
+            { id: 'open_friendlies', nameRu: 'Товарищеские', nameTj: 'Бозиҳои дӯстона' }
+        ];
+
+        const SHAHRAK_A_TEST_CLUBS = ['ФК Варзид', 'ФК Овард', 'ФК Замон', 'ФК Шерозӣ'];
+
+        function todayIso() {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        }
+
+        function addDaysIso(isoStr, days) {
+            const parts = String(isoStr || todayIso()).split('-').map(Number);
+            const dt = new Date(parts[0] || 2026, (parts[1] || 1) - 1, (parts[2] || 1) + Number(days || 0));
+            return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+        }
+
+        function formatShortDate(isoStr) {
+            const parts = String(isoStr || todayIso()).split('-');
+            return parts.length === 3 ? `${parts[2]}.${parts[1]}` : isoStr;
+        }
+
+        const state = {
+            lang: 'ru',
+            theme: 'light',
+            tab: 'matches',
+            selectedFilterTid: 'all',
+            selectedDate: todayIso(),
+            seededShahrakA: false,
+            deletedClubNames: {},
+            clubs: [],
+            matches: [],
+            favs: []
+        };
+
+        function t(key) {
+            return (I18N[state.lang] || I18N.ru)[key] ?? key;
+        }
+
+        function esc(s) {
+            return String(s ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function getTournament(tid) {
+            return TOURNAMENTS.find(x => x.id === tid) || TOURNAMENTS[0];
+        }
+
+        function getTournamentName(tid) {
+            const trn = getTournament(tid);
+            return state.lang === 'tj' ? trn.nameTj : trn.nameRu;
+        }
+
+        function isClubDeletedByUser(tid, clubName) {
+            const key = `${tid || 'higher_amateur'}::${String(clubName || '').trim().toLowerCase()}`;
+            return Boolean(state.deletedClubNames && state.deletedClubNames[key]);
+        }
+
+        function ensureShahrakAClubs() {
+            if (state.seededShahrakA) return;
+            SHAHRAK_A_TEST_CLUBS.forEach((clubName, idx) => {
+                if (isClubDeletedByUser('shahrak_a', clubName)) return;
+                const exists = state.clubs.some(c => c.tid === 'shahrak_a' && c.name.toLowerCase() === clubName.toLowerCase());
+                if (!exists) {
+                    state.clubs.push({ id: 'club_sa_seed_' + (idx + 1), name: clubName, tid: 'shahrak_a' });
+                }
+            });
+            state.seededShahrakA = true;
+        }
+
         function seedInitialMatchesQuietly() {
             const today = state.selectedDate || todayIso();
             state.matches = [
@@ -21,7 +677,7 @@
                     home: 'ФК Варзид',
                     away: 'ФК Овард',
                     date: today,
-                    time: '17:00',
+                    time: '16:30',
                     score: '0 : 0',
                     status: 'UP',
                     minute: ''
@@ -29,36 +685,51 @@
             ];
         }
 
-        function getTournament(tid) {
-            return TOURNAMENTS.find(x => x.id === tid) || TOURNAMENTS[0];
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    lang: state.lang,
+                    theme: state.theme,
+                    selectedFilterTid: state.selectedFilterTid,
+                    selectedDate: state.selectedDate,
+                    seededShahrakA: state.seededShahrakA,
+                    deletedClubNames: state.deletedClubNames,
+                    clubs: state.clubs,
+                    matches: state.matches,
+                    favs: state.favs
+                }));
+            } catch (_) {}
         }
 
-        function getTournamentTitle(tid) {
-            const map = {
-                higher_amateur: 'secHigher',
-                shahrak_a: 'secFirst',
-                shahrak_b: 'secSecond',
-                jamoat_1: 'secReg1',
-                jamoat_2: 'secReg2',
-                jamoat_3: 'secReg3',
-                jamoat_4: 'secReg4',
-                jamoat_5: 'secReg5',
-                jamoat_6: 'secReg6',
-                jamoat_7: 'secReg7',
-                jamoat_8: 'secReg8',
-                cup_farxor: 'secCup',
-                open_friendlies: 'secFriendlies'
-            };
-            return t(map[tid] || 'secHigher');
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const d = JSON.parse(raw);
+                    if (d && typeof d === 'object') {
+                        if (d.lang === 'ru' || d.lang === 'tj') state.lang = d.lang;
+                        if (d.theme === 'dark' || d.theme === 'light') state.theme = d.theme;
+                        if (typeof d.selectedFilterTid === 'string') state.selectedFilterTid = d.selectedFilterTid;
+                        if (typeof d.selectedDate === 'string') state.selectedDate = d.selectedDate;
+                        if (typeof d.seededShahrakA === 'boolean') state.seededShahrakA = d.seededShahrakA;
+                        if (d.deletedClubNames && typeof d.deletedClubNames === 'object') state.deletedClubNames = d.deletedClubNames;
+                        if (Array.isArray(d.clubs)) state.clubs = d.clubs;
+                        if (Array.isArray(d.matches)) state.matches = d.matches;
+                        if (Array.isArray(d.favs)) state.favs = d.favs;
+                    }
+                }
+            } catch (_) {}
+            ensureShahrakAClubs();
+            if (!state.matches.length) seedInitialMatchesQuietly();
+            saveState();
         }
 
         function toast(msg) {
             const el = document.getElementById('vz-toast');
-            if (!el) return;
             el.textContent = msg;
             el.classList.add('is-open');
-            clearTimeout(toast._tm);
-            toast._tm = setTimeout(() => el.classList.remove('is-open'), 1700);
+            clearTimeout(toast._t);
+            toast._t = setTimeout(() => el.classList.remove('is-open'), 1800);
         }
 
         function toggleLang() {
@@ -69,133 +740,97 @@
 
         function goTab(tab) {
             state.tab = tab;
-            state.view = 'tab';
-            state.moreSub = null;
-            state.adminSection = null;
             render();
+        }
+
+        function setTheme(theme) {
+            state.theme = theme;
+            saveState();
+            render();
+            toast(t('savedToast'));
+        }
+
+        function toggleFavClub(name) {
+            const idx = state.favs.indexOf(name);
+            if (idx >= 0) state.favs.splice(idx, 1);
+            else state.favs.push(name);
+            saveState();
+            render();
+            toast(t('savedToast'));
+        }
+
+        function openSearchModal() {
+            const modal = document.getElementById('vz-modal');
+            modal.innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                    <strong>${esc(t('searchPh'))}</strong>
+                    <button type="button" class="vz-btn-green" onclick="closeModal()">${esc(t('close'))}</button>
+                </div>
+                <input id="vz-search-input" class="vz-input" placeholder="${esc(t('searchPh'))}" oninput="renderSearchResults(this.value)">
+                <div id="vz-search-results" style="margin-top:10px;"></div>
+            `;
+            document.getElementById('vz-backdrop').classList.add('is-open');
+            renderSearchResults('');
+        }
+
+        function renderSearchResults(q) {
+            const term = String(q || '').trim().toLowerCase();
+            const names = [...new Set([
+                ...SHAHRAK_A_TEST_CLUBS,
+                ...state.clubs.map(c => c.name),
+                ...state.matches.flatMap(m => [m.home, m.away])
+            ])].filter(n => !term || n.toLowerCase().includes(term));
+
+            const box = document.getElementById('vz-search-results');
+            if (!box) return;
+            box.innerHTML = names.length
+                ? names.map(n => `
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--vz-border);">
+                        <span>${esc(n)}</span>
+                        <button type="button" class="vz-btn-green" onclick="toggleFavClub('${esc(n).replace(/'/g, '&#39;')}')">
+                            ${state.favs.includes(n) ? '★' : '☆'}
+                        </button>
+                    </div>
+                `).join('')
+                : `<div style="color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`;
+        }
+
+        function closeModal() {
+            document.getElementById('vz-backdrop').classList.remove('is-open');
         }
 
         function onBackdropClick(e) {
             if (e.target && e.target.id === 'vz-backdrop') closeModal();
         }
 
-        function closeModal() {
-            const bd = document.getElementById('vz-backdrop');
-            if (bd) bd.classList.remove('is-open');
-        }
-
-        function openSearchModal() {
-            const bd = document.getElementById('vz-backdrop');
-            const modal = document.getElementById('vz-modal');
-            if (!bd || !modal) return;
-            modal.innerHTML = `
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-                    <div style="font-size:15px;font-weight:800;">${esc(t('searchBtnLabel'))}</div>
-                    <button type="button" class="vz-btn-soft" onclick="closeModal()">${esc(t('close'))}</button>
-                </div>
-                <input type="text" class="vz-input" id="vz-search-input" placeholder="${esc(t('searchPh'))}" oninput="renderSearchResults(this.value)">
-                <div id="vz-search-results" style="margin-top:10px;"></div>
-            `;
-            bd.classList.add('is-open');
-            renderSearchResults('');
-        }
-
-        function renderSearchResults(q) {
-            const box = document.getElementById('vz-search-results');
-            if (!box) return;
-            const query = String(q || '').trim().toLowerCase();
-            const names = new Set(SHAHRAK_A_TEST_CLUBS);
-            state.clubs.forEach(c => names.add(c.name));
-            state.matches.forEach(m => {
-                if (m.home) names.add(m.home);
-                if (m.away) names.add(m.away);
-            });
-            const list = [...names].filter(n => !query || n.toLowerCase().includes(query)).slice(0, 20);
-            box.innerHTML = list.length
-                ? list.map(n => `
-                    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 4px;border-bottom:1px solid var(--vz-border);">
-                        <span style="font-size:13px;font-weight:700;">${esc(n)}</span>
-                        ${renderBookmarkButton(n, 'shahrak_a')}
-                    </div>
-                `).join('')
-                : `<div style="font-size:12px;color:var(--vz-ink-muted);padding:8px 0;">${esc(t('empty'))}</div>`;
-        }
-
-        function renderDateStrip() {
-            const el = document.getElementById('vz-date-strip');
-            if (!el) return;
-            const today = todayIso();
-            let label = formatFullDate(state.selectedDate);
-            if (state.selectedDate === today) label = `${t('today')} · ${formatShortDate(today)}`;
-            else if (state.selectedDate === addDaysIso(today, -1)) label = `${t('yesterday')} · ${formatShortDate(state.selectedDate)}`;
-            else if (state.selectedDate === addDaysIso(today, 1)) label = `${t('tomorrow')} · ${formatShortDate(state.selectedDate)}`;
-
-            el.innerHTML = `
-                <button type="button" class="vz-date-step" onclick="stepDate(-1)">‹</button>
-                <button type="button" class="vz-date-center" onclick="resetDateToday()">${esc(label)}</button>
-                <button type="button" class="vz-date-step" onclick="stepDate(1)">›</button>
-            `;
-        }
-
-        function stepDate(delta) {
-            state.selectedDate = addDaysIso(state.selectedDate || todayIso(), delta);
-            saveState();
-            render();
-        }
-
-        function resetDateToday() {
-            state.selectedDate = todayIso();
-            saveState();
-            render();
-        }
-
-        function renderLeagueBar() {
-            const el = document.getElementById('vz-league-bar');
-            if (!el) return;
-            const chips = [{ id: 'all', label: t('allLeagues') }].concat(
-                TOURNAMENTS.map(tr => ({ id: tr.id, label: getTournamentTitle(tr.id) }))
-            );
-            el.innerHTML = chips.map(ch => `
-                <button type="button" class="vz-chip ${state.selectedFilterTid === ch.id ? 'is-active' : ''}" onclick="selectFilterTid('${ch.id}')">
-                    ${esc(ch.label)}
-                </button>
-            `).join('');
-        }
-
-        function selectFilterTid(tid) {
-            state.selectedFilterTid = tid;
-            saveState();
-            render();
-        }
-
         function renderMatchRow(m) {
+            const scores = String(m.score || '0 : 0').split(':').map(s => s.trim());
             const isOnline = m.status === 'ONLINE';
-            const pair = parseScorePair(m.score) || [0, 0];
-            const clockText = isOnline ? getOnlineMinuteDisplay(m) : (m.status === 'FT' ? t('statusFtShort') : (m.time || ''));
+            const badge = isOnline
+                ? `<span class="vz-online-pill">LIVE ${esc(m.minute || '')}</span>`
+                : `<span class="vz-status-tag">${esc(m.status || 'UP')}</span>`;
+
             return `
                 <div class="vz-match-row">
                     <div class="vz-match-top">
                         <div class="vz-match-teams">
                             <div class="vz-team-line">
-                                <span class="vz-team-name">${esc(m.home)}</span>
-                                ${renderBookmarkButton(m.home, m.tid)}
+                                <button type="button" class="vz-bookmark-btn ${state.favs.includes(m.home) ? 'is-saved' : ''}" onclick="event.stopPropagation();toggleFavClub('${esc(m.home).replace(/'/g, '&#39;')}')">★</button>
+                                <span>${esc(m.home)}</span>
                             </div>
                             <div class="vz-team-line">
-                                <span class="vz-team-name">${esc(m.away)}</span>
-                                ${renderBookmarkButton(m.away, m.tid)}
+                                <button type="button" class="vz-bookmark-btn ${state.favs.includes(m.away) ? 'is-saved' : ''}" onclick="event.stopPropagation();toggleFavClub('${esc(m.away).replace(/'/g, '&#39;')}')">★</button>
+                                <span>${esc(m.away)}</span>
                             </div>
                         </div>
                         <div class="vz-match-meta-right">
-                            <div class="vz-scores-col">
-                                <span class="vz-score-line ${isOnline ? 'is-online' : ''}">${pair[0]}</span>
-                                <span class="vz-score-line ${isOnline ? 'is-online' : ''}">${pair[1]}</span>
+                            <div style="text-align:right;">
+                                ${badge}
+                                <div style="font-size:11px;color:var(--vz-ink-muted);margin-top:2px;">${esc(m.time || '')}</div>
                             </div>
-                            <div class="vz-live-state-col">
-                                ${isOnline
-                                    ? `<span class="vz-online-pill"><span class="vz-online-dot"></span>${esc(clockText)}</span>`
-                                    : `<span class="vz-status-tag">${esc(clockText || t('statusUpShort'))}</span>`
-                                }
-                                <span class="vz-time-sub">${esc(m.time || '')}</span>
+                            <div class="vz-scores-col">
+                                <span class="vz-score-line ${isOnline ? 'is-online' : ''}">${esc(scores[0] ?? '0')}</span>
+                                <span class="vz-score-line ${isOnline ? 'is-online' : ''}">${esc(scores[1] ?? '0')}</span>
                             </div>
                         </div>
                     </div>
@@ -203,220 +838,85 @@
             `;
         }
 
-        function renderMatchesTab(main) {
-            settleExpiredLiveMatches(false);
-            const list = state.matches.filter(m => {
-                if (state.selectedFilterTid !== 'all' && m.tid !== state.selectedFilterTid) return false;
-                return !m.date || m.date === state.selectedDate;
-            });
-
-            if (!list.length) {
-                main.innerHTML = `
-                    <div class="vz-sub-card" style="text-align:center;">
-                        <div style="font-size:13px;font-weight:700;margin-bottom:10px;">${esc(t('empty'))}</div>
-                        <button type="button" class="vz-btn-green" onclick="seedDemoMatches()">${esc(t('loadDemoBtn'))}</button>
-                    </div>
-                `;
-                return;
-            }
-
-            const grouped = {};
-            list.forEach(m => {
-                if (!grouped[m.tid]) grouped[m.tid] = [];
-                grouped[m.tid].push(m);
-            });
-
-            main.innerHTML = Object.keys(grouped).map(tid => {
-                const items = grouped[tid];
-                const onlineCount = items.filter(x => x.status === 'ONLINE').length;
-                return `
-                    <section class="vz-hub-card">
-                        <div class="vz-hub-header">
-                            <div class="vz-hub-header-left">
-                                <span class="vz-hub-title">${esc(getTournamentTitle(tid))}</span>
-                            </div>
-                            <div style="display:flex;gap:6px;align-items:center;">
-                                ${onlineCount ? `<span class="vz-hub-live-badge-count">${onlineCount}</span>` : ''}
-                                <span class="vz-hub-count">${items.length}</span>
-                            </div>
-                        </div>
-                        ${items.map(renderMatchRow).join('')}
-                    </section>
-                `;
-            }).join('');
-        }
-
-        function seedDemoMatches() {
-            seedInitialMatchesQuietly();
-            saveState();
-            render();
-            toast(t('demoToast'));
-        }
-
-        function renderLiveTab(main) {
-            settleExpiredLiveMatches(false);
-            const liveList = state.matches.filter(m => m.status === 'ONLINE');
-            if (!liveList.length) {
-                main.innerHTML = `<div class="vz-sub-card" style="text-align:center;">${esc(t('empty'))}</div>`;
-                return;
-            }
-            main.innerHTML = `
-                <section class="vz-hub-card">
-                    <div class="vz-hub-header">
-                        <span class="vz-hub-title">${esc(t('tabLive'))}</span>
-                        <span class="vz-hub-live-badge-count">${liveList.length}</span>
-                    </div>
-                    ${liveList.map(renderMatchRow).join('')}
-                </section>
-            `;
-        }
-
-        function renderFavoritesTab(main) {
-            const clubItems = state.favs
-                .map(id => state.clubs.find(c => c.id === id))
-                .filter(Boolean);
-
-            main.innerHTML = `
-                <section class="vz-hub-card">
-                    <div class="vz-hub-header">
-                        <span class="vz-hub-title">${esc(t('favClubs'))}</span>
-                        <span class="vz-hub-count">${clubItems.length}</span>
-                    </div>
-                    ${clubItems.length
-                        ? clubItems.map(c => `
-                            <div class="vz-menu-row">
-                                <span class="vz-menu-label">${esc(c.name)}</span>
-                                ${renderBookmarkButton(c.name, c.tid)}
-                            </div>
-                        `).join('')
-                        : `<div class="vz-sub-card" style="margin:10px;">${esc(t('empty'))}</div>`
-                    }
-                </section>
-            `;
-        }
-
-        function renderTournamentsTab(main) {
-            main.innerHTML = `
-                <section class="vz-hub-card">
-                    ${TOURNAMENTS.map(tr => `
-                        <button type="button" class="vz-menu-row" onclick="selectFilterTid('${tr.id}');goTab('matches');">
-                            <span class="vz-menu-left">
-                                <span class="vz-menu-label">${esc(getTournamentTitle(tr.id))}</span>
-                            </span>
-                            <span class="vz-chevron">›</span>
-                        </button>
-                    `).join('')}
-                </section>
-            `;
-        }
-
-        function renderMoreTab(main) {
-            if (state.moreSub === 'settings') {
-                main.innerHTML = `
-                    <div class="vz-back-row">
-                        <button type="button" class="vz-back-btn" onclick="state.moreSub=null;render();">‹ ${esc(t('back'))}</button>
-                        <div class="vz-back-title">${esc(t('moreSettings'))}</div>
-                    </div>
-                    <div class="vz-sub-card" style="display:flex;flex-direction:column;gap:10px;">
-                        <div style="display:flex;gap:8px;">
-                            <button type="button" class="vz-btn-soft" style="flex:1;" onclick="setTheme('light')">${esc(t('light'))}</button>
-                            <button type="button" class="vz-btn-soft" style="flex:1;" onclick="setTheme('dark')">${esc(t('dark'))}</button>
-                        </div>
-                        <button type="button" class="vz-btn-green" onclick="resetAllData()">${esc(t('resetBtn'))}</button>
-                    </div>
-                `;
-                return;
-            }
-
-            main.innerHTML = `
-                <section class="vz-hub-card">
-                    <button type="button" class="vz-menu-row" onclick="toggleLang()">
-                        <span class="vz-menu-label">Ru / Tj</span>
-                        <span class="vz-menu-badge">${state.lang.toUpperCase()}</span>
-                    </button>
-                    <button type="button" class="vz-menu-row" onclick="state.moreSub='settings';render();">
-                        <span class="vz-menu-label">${esc(t('moreSettings'))}</span>
-                        <span class="vz-chevron">›</span>
-                    </button>
-                </section>
-            `;
-        }
-
-        function setTheme(theme) {
-            state.theme = theme === 'dark' ? 'dark' : 'light';
-            saveState();
-            render();
-            toast(t('savedToast'));
-        }
-
-        function resetAllData() {
-            try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
-            state.clubs = [];
-            state.matches = [];
-            state.favs = [];
-            state.favMatches = [];
-            state.seededShahrakA = false;
-            state.deletedClubNames = {};
-            state.moreSub = null;
-            ensureShahrakAClubs();
-            seedInitialMatchesQuietly();
-            saveState();
-            render();
-            toast(t('resetToast'));
-        }
-
         function render() {
             document.body.classList.toggle('vz-dark', state.theme === 'dark');
-            document.documentElement.lang = t('htmlLang');
-            document.title = t('pageTitle');
+            document.getElementById('vz-brand-sub').textContent = t('sub');
+            document.getElementById('vz-lang-label').textContent = t('toggleLabel');
 
-            const titleEl = document.getElementById('vz-brand-title');
-            const subEl = document.getElementById('vz-brand-sub');
-            const langLbl = document.getElementById('vz-lang-label');
-            if (titleEl) titleEl.textContent = t('brandTitle');
-            if (subEl) subEl.textContent = t('sub');
-            if (langLbl) langLbl.textContent = t('toggleLabel');
+            document.getElementById('vz-lbl-matches').textContent = t('tabMatches');
+            document.getElementById('vz-lbl-live').textContent = t('tabLive');
+            document.getElementById('vz-lbl-favorites').textContent = t('tabFavorites');
+            document.getElementById('vz-lbl-tournaments').textContent = t('tabTournaments');
+            document.getElementById('vz-lbl-more').textContent = t('tabMore');
 
-            const tabMap = {
-                matches: 'vz-lbl-matches',
-                live: 'vz-lbl-live',
-                favorites: 'vz-lbl-favorites',
-                tournaments: 'vz-lbl-tournaments',
-                more: 'vz-lbl-more'
-            };
-            const keyMap = {
-                matches: 'tabMatches',
-                live: 'tabLive',
-                favorites: 'tabFavorites',
-                tournaments: 'tabTournaments',
-                more: 'tabMore'
-            };
-            Object.keys(tabMap).forEach(k => {
-                const lbl = document.getElementById(tabMap[k]);
-                const btn = document.getElementById('vz-nav-' + k);
-                if (lbl) lbl.textContent = t(keyMap[k]);
-                if (btn) btn.classList.toggle('is-active', state.tab === k);
+            ['matches', 'live', 'favorites', 'tournaments', 'more'].forEach(id => {
+                document.getElementById('vz-nav-' + id).classList.toggle('is-active', state.tab === id);
             });
 
-            renderDateStrip();
-            renderLeagueBar();
+            document.getElementById('vz-date-strip').innerHTML = `
+                <button type="button" class="vz-date-step" onclick="state.selectedDate=addDaysIso(state.selectedDate,-1);saveState();render();">‹</button>
+                <button type="button" class="vz-date-center" onclick="state.selectedDate=todayIso();saveState();render();">${esc(t('today'))} · ${esc(formatShortDate(state.selectedDate))}</button>
+                <button type="button" class="vz-date-step" onclick="state.selectedDate=addDaysIso(state.selectedDate,1);saveState();render();">›</button>
+            `;
+
+            document.getElementById('vz-league-bar').innerHTML = [
+                `<button type="button" class="vz-chip ${state.selectedFilterTid === 'all' ? 'is-active' : ''}" onclick="state.selectedFilterTid='all';saveState();render();">${esc(t('allLeagues'))}</button>`,
+                ...TOURNAMENTS.map(tr => `
+                    <button type="button" class="vz-chip ${state.selectedFilterTid === tr.id ? 'is-active' : ''}" onclick="state.selectedFilterTid='${tr.id}';saveState();render();">
+                        ${esc(state.lang === 'tj' ? tr.nameTj : tr.nameRu)}
+                    </button>
+                `)
+            ].join('');
 
             const main = document.getElementById('vz-main');
-            if (!main) return;
-            if (state.tab === 'live') renderLiveTab(main);
-            else if (state.tab === 'favorites') renderFavoritesTab(main);
-            else if (state.tab === 'tournaments') renderTournamentsTab(main);
-            else if (state.tab === 'more') renderMoreTab(main);
-            else renderMatchesTab(main);
+
+            if (state.tab === 'matches' || state.tab === 'live') {
+                const list = state.matches.filter(m => {
+                    if (state.tab === 'live' && m.status !== 'ONLINE') return false;
+                    if (state.selectedFilterTid !== 'all' && m.tid !== state.selectedFilterTid) return false;
+                    return true;
+                });
+                main.innerHTML = list.length
+                    ? `<div class="vz-hub-card">
+                        <div class="vz-hub-header">
+                            <span class="vz-hub-title">${esc(state.tab === 'live' ? t('tabLive') : t('tabMatches'))}</span>
+                            <span class="vz-hub-count">${list.length}</span>
+                        </div>
+                        ${list.map(renderMatchRow).join('')}
+                    </div>`
+                    : `<div class="vz-sub-card" style="text-align:center;color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`;
+            } else if (state.tab === 'favorites') {
+                main.innerHTML = `
+                    <div class="vz-sub-card">
+                        <div class="vz-hub-title" style="margin-bottom:8px;">${esc(t('tabFavorites'))}</div>
+                        ${state.favs.length
+                            ? state.favs.map(n => `<div style="padding:6px 0;border-bottom:1px solid var(--vz-border);">★ ${esc(n)}</div>`).join('')
+                            : `<div style="color:var(--vz-ink-muted);">${esc(t('empty'))}</div>`}
+                    </div>
+                `;
+            } else if (state.tab === 'tournaments') {
+                main.innerHTML = TOURNAMENTS.map(tr => `
+                    <div class="vz-sub-card" style="display:flex;justify-content:space-between;align-items:center;">
+                        <strong>${esc(state.lang === 'tj' ? tr.nameTj : tr.nameRu)}</strong>
+                        <button type="button" class="vz-btn-green" onclick="state.selectedFilterTid='${tr.id}';goTab('matches');">${esc(t('tabMatches'))}</button>
+                    </div>
+                `).join('');
+            } else {
+                main.innerHTML = `
+                    <div class="vz-sub-card" style="display:flex;flex-direction:column;gap:10px;">
+                        <strong>${esc(t('themeLbl'))}</strong>
+                        <div style="display:flex;gap:8px;">
+                            <button type="button" class="vz-btn-green" onclick="setTheme('light')">${esc(t('light'))}</button>
+                            <button type="button" class="vz-btn-green" onclick="setTheme('dark')">${esc(t('dark'))}</button>
+                        </div>
+                        <button type="button" class="vz-btn-green" onclick="localStorage.removeItem(STORAGE_KEY);location.reload();">${esc(t('resetBtn'))}</button>
+                    </div>
+                `;
+            }
         }
 
         loadState();
         render();
-        setInterval(() => {
-            if (settleExpiredLiveMatches(true) || state.matches.some(m => m.status === 'ONLINE')) {
-                render();
-            }
-        }, 30000);
     </script>
 </body>
 </html>
