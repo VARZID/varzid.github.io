@@ -146,7 +146,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin: 10px 12px 8px;
+            margin: 10px 12px 10px;
             padding: 6px;
             border-radius: 14px;
             background: var(--vz-surface);
@@ -184,39 +184,6 @@
             font-size: 12px;
             font-weight: 800;
             cursor: pointer;
-        }
-
-        .vz-league-bar {
-            display: flex;
-            gap: 6px;
-            overflow-x: auto;
-            margin: 0 12px 10px;
-            padding-bottom: 4px;
-            scrollbar-width: none;
-        }
-
-        .vz-league-bar::-webkit-scrollbar {
-            display: none;
-        }
-
-        .vz-chip {
-            border: 1px solid var(--vz-border);
-            background: var(--vz-surface-strong);
-            color: var(--vz-ink);
-            border-radius: 12px;
-            padding: 8px 12px;
-            min-height: 36px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-        }
-
-        .vz-chip.is-active {
-            background: var(--vz-accent-grad);
-            color: #ffffff;
-            border-color: transparent;
         }
 
         .vz-hub-card {
@@ -502,7 +469,6 @@
         </header>
 
         <div class="vz-date-strip" id="vz-date-strip"></div>
-        <div class="vz-league-bar" id="vz-league-bar"></div>
         <main id="vz-main"></main>
 
         <div class="vz-bottom-nav-wrap">
@@ -532,7 +498,7 @@
     <div class="vz-toast" id="vz-toast"></div>
 
     <script>
-        const STORAGE_KEY = 'varzid_parkhar_farxor_final_v12';
+        const STORAGE_KEY = 'varzid_parkhar_farxor_final_v13';
 
         const I18N = {
             ru: {
@@ -543,8 +509,9 @@
                 tabFavorites: 'Закладки',
                 tabTournaments: 'Турниры',
                 tabMore: 'Ещё',
-                allLeagues: 'Все группы',
                 today: 'СЕГОДНЯ',
+                yesterday: 'ВЧЕРА',
+                tomorrow: 'ЗАВТРА',
                 empty: 'Пока пусто',
                 searchPh: 'Поиск клуба...',
                 close: 'Закрыть',
@@ -552,8 +519,7 @@
                 themeLbl: 'Тема',
                 light: 'Светлая',
                 dark: 'Тёмная',
-                resetBtn: 'Сбросить данные',
-                resetToast: 'Данные сброшены'
+                resetBtn: 'Сбросить данные'
             },
             tj: {
                 sub: 'футболи фархор · ҳаваскорӣ',
@@ -563,8 +529,9 @@
                 tabFavorites: 'Захираҳо',
                 tabTournaments: 'Мусобиқаҳо',
                 tabMore: 'Бештар',
-                allLeagues: 'Ҳамаи гурӯҳҳо',
                 today: 'ИМРӮЗ',
+                yesterday: 'ДИРӮЗ',
+                tomorrow: 'ПАРДО',
                 empty: 'Ҳоло холӣ аст',
                 searchPh: 'Ҷустуҷӯи даста...',
                 close: 'Пӯшидан',
@@ -572,8 +539,7 @@
                 themeLbl: 'Намуди зоҳирӣ',
                 light: 'Равшан',
                 dark: 'Торик',
-                resetBtn: 'Тоза кардани маълумот',
-                resetToast: 'Маълумот тоза шуд'
+                resetBtn: 'Тоза кардани маълумот'
             }
         };
 
@@ -598,17 +564,25 @@
             return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
         }
 
-        function formatShortDate(isoStr) {
+        function formatFullDate(isoStr) {
             const parts = String(isoStr || todayIso()).split('-');
-            return parts.length === 3 ? `${parts[2]}.${parts[1]}` : isoStr;
+            return parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : isoStr;
+        }
+
+        function getDayLabel(isoStr) {
+            const realToday = todayIso();
+            if (isoStr === realToday) return t('today');
+            if (isoStr === addDaysIso(realToday, -1)) return t('yesterday');
+            if (isoStr === addDaysIso(realToday, 1)) return t('tomorrow');
+            return formatFullDate(isoStr);
         }
 
         const state = {
             lang: 'ru',
             theme: 'light',
             tab: 'matches',
-            selectedFilterTid: 'all',
             selectedDate: todayIso(),
+            lastRealDay: todayIso(),
             seededShahrakA: false,
             deletedClubNames: {},
             clubs: [],
@@ -626,15 +600,6 @@
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;');
-        }
-
-        function getTournament(tid) {
-            return TOURNAMENTS.find(x => x.id === tid) || TOURNAMENTS[0];
-        }
-
-        function getTournamentName(tid) {
-            const trn = getTournament(tid);
-            return state.lang === 'tj' ? trn.nameTj : trn.nameRu;
         }
 
         function isClubDeletedByUser(tid, clubName) {
@@ -655,7 +620,7 @@
         }
 
         function seedInitialMatchesQuietly() {
-            const today = state.selectedDate || todayIso();
+            const today = todayIso();
             state.matches = [
                 {
                     id: 'm_init_ha_1',
@@ -666,9 +631,6 @@
                     time: '15:00',
                     score: '2 : 1',
                     status: 'ONLINE',
-                    onlineBaseMinute: 97,
-                    onlineStartedAt: Date.now(),
-                    onlineTimerRunning: false,
                     minute: "90+7'"
                 },
                 {
@@ -690,8 +652,7 @@
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
                     lang: state.lang,
                     theme: state.theme,
-                    selectedFilterTid: state.selectedFilterTid,
-                    selectedDate: state.selectedDate,
+                    lastRealDay: todayIso(),
                     seededShahrakA: state.seededShahrakA,
                     deletedClubNames: state.deletedClubNames,
                     clubs: state.clubs,
@@ -702,6 +663,9 @@
         }
 
         function loadState() {
+            const realToday = todayIso();
+            state.selectedDate = realToday;
+            state.lastRealDay = realToday;
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
@@ -709,8 +673,6 @@
                     if (d && typeof d === 'object') {
                         if (d.lang === 'ru' || d.lang === 'tj') state.lang = d.lang;
                         if (d.theme === 'dark' || d.theme === 'light') state.theme = d.theme;
-                        if (typeof d.selectedFilterTid === 'string') state.selectedFilterTid = d.selectedFilterTid;
-                        if (typeof d.selectedDate === 'string') state.selectedDate = d.selectedDate;
                         if (typeof d.seededShahrakA === 'boolean') state.seededShahrakA = d.seededShahrakA;
                         if (d.deletedClubNames && typeof d.deletedClubNames === 'object') state.deletedClubNames = d.deletedClubNames;
                         if (Array.isArray(d.clubs)) state.clubs = d.clubs;
@@ -722,6 +684,16 @@
             ensureShahrakAClubs();
             if (!state.matches.length) seedInitialMatchesQuietly();
             saveState();
+        }
+
+        function syncRealCalendarDay() {
+            const realToday = todayIso();
+            if (realToday !== state.lastRealDay) {
+                state.lastRealDay = realToday;
+                state.selectedDate = realToday;
+                saveState();
+                render();
+            }
         }
 
         function toast(msg) {
@@ -854,27 +826,17 @@
             });
 
             document.getElementById('vz-date-strip').innerHTML = `
-                <button type="button" class="vz-date-step" onclick="state.selectedDate=addDaysIso(state.selectedDate,-1);saveState();render();">‹</button>
-                <button type="button" class="vz-date-center" onclick="state.selectedDate=todayIso();saveState();render();">${esc(t('today'))} · ${esc(formatShortDate(state.selectedDate))}</button>
-                <button type="button" class="vz-date-step" onclick="state.selectedDate=addDaysIso(state.selectedDate,1);saveState();render();">›</button>
+                <button type="button" class="vz-date-step" onclick="state.selectedDate=addDaysIso(state.selectedDate,-1);render();">‹</button>
+                <button type="button" class="vz-date-center" onclick="state.selectedDate=todayIso();render();">${esc(getDayLabel(state.selectedDate))}</button>
+                <button type="button" class="vz-date-step" onclick="state.selectedDate=addDaysIso(state.selectedDate,1);render();">›</button>
             `;
-
-            document.getElementById('vz-league-bar').innerHTML = [
-                `<button type="button" class="vz-chip ${state.selectedFilterTid === 'all' ? 'is-active' : ''}" onclick="state.selectedFilterTid='all';saveState();render();">${esc(t('allLeagues'))}</button>`,
-                ...TOURNAMENTS.map(tr => `
-                    <button type="button" class="vz-chip ${state.selectedFilterTid === tr.id ? 'is-active' : ''}" onclick="state.selectedFilterTid='${tr.id}';saveState();render();">
-                        ${esc(state.lang === 'tj' ? tr.nameTj : tr.nameRu)}
-                    </button>
-                `)
-            ].join('');
 
             const main = document.getElementById('vz-main');
 
             if (state.tab === 'matches' || state.tab === 'live') {
                 const list = state.matches.filter(m => {
                     if (state.tab === 'live' && m.status !== 'ONLINE') return false;
-                    if (state.selectedFilterTid !== 'all' && m.tid !== state.selectedFilterTid) return false;
-                    return true;
+                    return m.date === state.selectedDate || state.tab === 'live';
                 });
                 main.innerHTML = list.length
                     ? `<div class="vz-hub-card">
@@ -898,7 +860,7 @@
                 main.innerHTML = TOURNAMENTS.map(tr => `
                     <div class="vz-sub-card" style="display:flex;justify-content:space-between;align-items:center;">
                         <strong>${esc(state.lang === 'tj' ? tr.nameTj : tr.nameRu)}</strong>
-                        <button type="button" class="vz-btn-green" onclick="state.selectedFilterTid='${tr.id}';goTab('matches');">${esc(t('tabMatches'))}</button>
+                        <button type="button" class="vz-btn-green" onclick="goTab('matches');">${esc(t('tabMatches'))}</button>
                     </div>
                 `).join('');
             } else {
@@ -917,6 +879,7 @@
 
         loadState();
         render();
+        setInterval(syncRealCalendarDay, 60000);
     </script>
 </body>
 </html>
