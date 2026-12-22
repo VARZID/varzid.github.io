@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Varzid — футбол фархор · ҳаваскорӣ</title>
+    <title>Varzid — футбол пархар · любительский</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -598,10 +598,6 @@
             border-bottom: 1px solid var(--vz-border);
         }
 
-        .vz-t-head.is-mahalla, .vz-t-row.is-mahalla {
-            grid-template-columns: 22px minmax(0, 1.9fr) 24px 24px 24px 24px 32px;
-        }
-
         .vz-t-head {
             font-size: 10px;
             font-weight: 800;
@@ -689,23 +685,6 @@
             font-weight: 800;
             background: rgba(21, 128, 61, 0.14);
             color: var(--vz-accent);
-        }
-
-        .vz-jamoat-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 8px;
-        }
-
-        .vz-jamoat-chip {
-            padding: 4px 8px;
-            border-radius: 8px;
-            font-size: 10.5px;
-            font-weight: 700;
-            background: var(--vz-surface-muted);
-            border: 1px solid var(--vz-border);
-            color: var(--vz-ink-soft);
         }
 
         /* Нижняя панель навигации */
@@ -821,7 +800,7 @@
         <header class="vz-header">
             <button type="button" class="vz-brand-btn" onclick="goTab('matches')">
                 <div class="vz-brand-title" id="vz-brand-title">Varzid</div>
-                <div class="vz-brand-sub" id="vz-brand-sub">футбол фархор · ҳаваскорӣ</div>
+                <div class="vz-brand-sub" id="vz-brand-sub">футбол пархар · любительский</div>
             </button>
 
             <div class="vz-header-actions">
@@ -901,61 +880,17 @@
     <div class="vz-toast" id="vz-toast"></div>
 
     <script>
-        const STORAGE_KEY = 'varzid_parkhar_farxor_final_v13';
-
-        const VARZID_STRUCTURE = {
-            district: 'farkhor',
-            branches: [
-                {
-                    id: 'farkhor_jamoats',
-                    name: 'Ҷамоатҳо',
-                    display: 'collapsible_group',
-                    format: 'flexible_knockout',
-                    jamoats_count: 9,
-                    target_qualifiers: 7,
-                    auto_bye: true,
-                    sub_jamoats: [
-                        'Дарқад', 'Гулшан', 'Ғалаба', 'Чорбоғ',
-                        'Деҳқонобод', 'Ватан', 'Истиқлол', 'Сарбанд', 'Зафар'
-                    ],
-                    to: 'higher_amateur'
-                },
-                {
-                    id: 'farkhor_center',
-                    name: 'Марказ',
-                    format: 'flexible_knockout',
-                    target_qualifiers: 5,
-                    auto_bye: true,
-                    to: 'higher_amateur'
-                }
-            ],
-            district_final: {
-                id: 'higher_amateur',
-                name: 'Пархар',
-                format: 'points_table',
-                teams_count: 12,
-                promote_top: 1,
-                to: 'khatlon_toj'
-            },
-            community_board: {
-                id: 'open_friendlies',
-                name: 'Сафи Маҳалла',
-                type: 'open_amateur_points',
-                unlimited_teams: true,
-                scoring: { win: 3, draw: 1, loss: 0 },
-                tiebreakers: ['points', 'head_to_head_match', 'wins', 'draws', 'fewest_losses'],
-                use_goals_for_ranking: false
-            }
-        };
+        /* Строго разделённый словарь переводов: русский режим (Пархар) и таджикский режим (Фархор) */
+        const STORAGE_KEY = 'varzid_parkhar_farxor_final_v12';
 
         const I18N = {
             ru: {
                 htmlLang: 'ru',
                 brandTitle: 'Varzid',
-                pageTitle: 'Varzid — футбол фархор · любительский',
-                sub: 'футбол фархор · любительский',
+                pageTitle: 'Varzid — футбол пархар · любительский',
+                sub: 'футбол пархар · любительский',
                 toggleLabel: 'Ru',
-                districtTag: 'Фархор',
+                districtTag: 'Пархар',
                 searchBtnLabel: 'Поиск клуба',
                 primaryNavAria: 'Основная навигация',
                 tabMatches: 'Матчи',
@@ -967,29 +902,25 @@
                 yesterday: 'ВЧЕРА',
                 tomorrow: 'ЗАВТРА',
                 weekdayShort: ['ВС', 'ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ'],
-                allLeagues: 'Все разделы',
-                grpHigher: 'Фархор · Финальная таблица (12)',
-                grpDistrict: 'Фархор · Отбор (7 + 5)',
-                grpRegional: 'Фархор · 9 Джамоатов (под 1 именем)',
-                grpCompetitions: 'Фархор · Кубки',
-                grpOther: 'Фархор · Сафи Маҳалла',
-                secHigher: 'Пархар (12)',
-                secFirst: 'Марказ (5 квот)',
-                secSecond: 'Резерв Марказ',
-                secReg1: 'Дарқад',
-                secReg2: 'Гулшан',
-                secReg3: 'Ғалаба',
-                secReg4: 'Чорбоғ',
-                secReg5: 'Деҳқонобод',
-                secReg6: 'Ватан',
-                secReg7: 'Истиқлол',
-                secReg8: 'Сарбанд',
-                secCup: 'Кубок Фархор',
-                secFriendlies: 'Сафи Маҳалла',
-                jamoatsGroupTitle: 'Джамоаты (9 · авто-вылет → 7)',
-                jamoatsGroupSub: 'flexible_knockout + auto_bye · 7 в Пархар',
-                mahallaRuleNote: '3/1/0 · Место по очкам и встречам (без голов)',
-                quotaHint: '7 Джамоаты + 5 Марказ = 12 · 1-е место → Тоҷи Хатлон',
+                allLeagues: 'Все группы',
+                grpHigher: 'Пархар · Финальный этап',
+                grpDistrict: 'Пархар · Центральные группы',
+                grpRegional: 'Пархар · Окружные группы',
+                grpCompetitions: 'Пархар · Кубки',
+                grpOther: 'Пархар · Открытые игры',
+                secHigher: 'Высшая группа',
+                secFirst: 'Группа А',
+                secSecond: 'Группа Б',
+                secReg1: 'Группа 1',
+                secReg2: 'Группа 2',
+                secReg3: 'Группа 3',
+                secReg4: 'Группа 4',
+                secReg5: 'Группа 5',
+                secReg6: 'Группа 6',
+                secReg7: 'Группа 7',
+                secReg8: 'Группа 8',
+                secCup: 'Кубки Пархар',
+                secFriendlies: 'Товарищеские матчи',
                 back: 'Назад',
                 close: 'Закрыть',
                 subTable: 'Таблица',
@@ -1035,16 +966,16 @@
                 moreStadiums: 'Стадионы',
                 moreTransfers: 'Трансферы',
                 moreSettings: 'Настройки',
-                selectLeagueLbl: 'Выбор раздела',
+                selectLeagueLbl: 'Выбор группы',
                 selectCupLbl: 'Выбор кубка',
-                selectFriendlyLbl: 'Выбор Сафи Маҳалла',
+                selectFriendlyLbl: 'Выбор встречи',
                 addClub: 'Добавить клуб',
                 clubNamePh: 'Название клуба',
                 clubWhatsappPh: 'WhatsApp (992...)',
                 deleteBtnTitle: 'Удалить',
                 editBtnTitle: 'Изменить',
                 drawTitle: 'Жеребьёвка',
-                drawLeagueBtn: 'Жеребьёвка раздела',
+                drawLeagueBtn: 'Жеребьёвка группы',
                 drawCupBtn: 'Жеребьёвка кубка',
                 drawTimeModeLbl: 'Режим времени',
                 drawSameTime: 'В одно время',
@@ -1108,11 +1039,11 @@
                 winShort: 'В',
                 drawShort: 'Н',
                 lossShort: 'П',
-                fansLeagueTitle: 'Голосование в разделе',
+                fansLeagueTitle: 'Голосование в группе',
                 fansLeagueSubtitle: 'Выбор клуба',
-                fansCupTitle: 'Голосование в Кубке Фархор',
+                fansCupTitle: 'Голосование в Кубках Пархар',
                 fansCupSubtitle: 'Выбор клуба',
-                fansFriendlyTitle: 'Голосование в Сафи Маҳалла',
+                fansFriendlyTitle: 'Голосование в товарищеских матчах',
                 fansFriendlySubtitle: 'Выбор клуба',
                 votesWord: 'голосов',
                 stadiumNamePh: 'Название стадиона',
@@ -1130,7 +1061,7 @@
                 posUni: 'Универсал',
                 expStreet: 'Уличный',
                 expSchool: 'Школа футбола',
-                expPro: 'Опыт игр',
+                expPro: 'Опыт групп',
                 freeAgentTitle: 'Свободный игрок',
                 agePh: 'Возраст',
                 phoneWhatsappPh: 'WhatsApp (992...)',
@@ -1166,32 +1097,28 @@
                 yesterday: 'ДИРӮЗ',
                 tomorrow: 'ПАРДО',
                 weekdayShort: ['ЯШ', 'ДШ', 'СШ', 'ЧШ', 'ПШ', 'ҶМ', 'ШБ'],
-                allLeagues: 'Ҳамаи бахшҳо',
-                grpHigher: 'Фархор · Таблицаи Пархар (12)',
-                grpDistrict: 'Фархор · Марказ (5 роҳхат)',
-                grpRegional: 'Фархор · 9 Ҷамоат (зери 1 ном)',
-                grpCompetitions: 'Фархор · Ҷом',
-                grpOther: 'Фархор · Сафи Маҳалла',
-                secHigher: 'Пархар (12)',
-                secFirst: 'Марказ (5 роҳхат)',
-                secSecond: 'Захираи Марказ',
-                secReg1: 'Дарқад',
-                secReg2: 'Гулшан',
-                secReg3: 'Ғалаба',
-                secReg4: 'Чорбоғ',
-                secReg5: 'Деҳқонобод',
-                secReg6: 'Ватан',
-                secReg7: 'Истиқлол',
-                secReg8: 'Сарбанд',
+                allLeagues: 'Ҳамаи гурӯҳҳо',
+                grpHigher: 'Фархор · Марҳилаи ниҳоӣ',
+                grpDistrict: 'Фархор · Марказ',
+                grpRegional: 'Фархор · Ҳавзаҳо',
+                grpCompetitions: 'Фархор · Ҷомҳо',
+                grpOther: 'Фархор · Бозиҳои кушод',
+                secHigher: 'Гурӯҳи олӣ',
+                secFirst: 'Гурӯҳи А',
+                secSecond: 'Гурӯҳи Б',
+                secReg1: 'Гурӯҳи 1',
+                secReg2: 'Гурӯҳи 2',
+                secReg3: 'Гурӯҳи 3',
+                secReg4: 'Гурӯҳи 4',
+                secReg5: 'Гурӯҳи 5',
+                secReg6: 'Гурӯҳи 6',
+                secReg7: 'Гурӯҳи 7',
+                secReg8: 'Гурӯҳи 8',
                 secCup: 'Ҷоми Фархор',
-                secFriendlies: 'Сафи Маҳалла',
-                jamoatsGroupTitle: 'Ҷамоатҳо (9 · вылет → 7)',
-                jamoatsGroupSub: 'flexible_knockout + auto_bye · 7 ба Пархар',
-                mahallaRuleNote: '3/1/0 · Мақом аз рӯи хол ва встреча (бе гол)',
-                quotaHint: '7 Ҷамоат + 5 Марказ = 12 · Ҷойи 1 → Тоҷи Хатлон',
+                secFriendlies: 'Бозиҳои дӯстона',
                 back: 'Бозгашт',
                 close: 'Пӯшидан',
-                subTable: 'Таблица',
+                subTable: 'Ҷадвал',
                 subBracket: 'Ҷадвали плей-офф',
                 subMatches: 'Бозиҳо',
                 subScorers: 'Нишонзанҳо',
@@ -1217,10 +1144,10 @@
                 tbdSlot: 'Ҷуфт интизор аст',
                 colTeam: 'Даста',
                 colPlayed: 'Б',
-                colWon: 'П',
-                colDraw: 'Н',
+                colWon: 'Ғ',
+                colDraw: 'М',
                 colLoss: 'Ш',
-                colDiff: 'В',
+                colDiff: '±',
                 colPts: 'Х',
                 empty: 'Ҳоло холӣ аст',
                 loadDemoBtn: 'Боркунии маълумоти намунавӣ',
@@ -1234,16 +1161,16 @@
                 moreStadiums: 'Варзишгоҳҳо',
                 moreTransfers: 'Трансферҳо',
                 moreSettings: 'Танзимот',
-                selectLeagueLbl: 'Интихоби бахш',
+                selectLeagueLbl: 'Интихоби гурӯҳ',
                 selectCupLbl: 'Интихоби Ҷом',
-                selectFriendlyLbl: 'Интихоби Сафи Маҳалла',
+                selectFriendlyLbl: 'Интихоби вохӯрӣ',
                 addClub: 'Иловаи даста',
                 clubNamePh: 'Номи даста',
                 clubWhatsappPh: 'WhatsApp (992...)',
                 deleteBtnTitle: 'Нест кардан',
                 editBtnTitle: 'Таҳрир',
                 drawTitle: 'Қуръакашӣ',
-                drawLeagueBtn: 'Қуръакашии бахш',
+                drawLeagueBtn: 'Қуръакашии гурӯҳ',
                 drawCupBtn: 'Қуръакашии Ҷом',
                 drawTimeModeLbl: 'Режими вақт',
                 drawSameTime: 'Дар як вақт',
@@ -1304,14 +1231,14 @@
                 stoppageCapPrefix: 'макс 90+',
                 ratingSubtitle: 'Рейтинги умумии дастаҳо',
                 ratingPtsLbl: 'хол',
-                winShort: 'П',
-                drawShort: 'Н',
-                lossShort: 'Б',
-                fansLeagueTitle: 'Овоздиҳӣ дар бахш',
+                winShort: 'Ғ',
+                drawShort: 'М',
+                lossShort: 'Ш',
+                fansLeagueTitle: 'Овоздиҳӣ дар гурӯҳ',
                 fansLeagueSubtitle: 'Интихоби даста',
                 fansCupTitle: 'Овоздиҳӣ дар Ҷом',
                 fansCupSubtitle: 'Интихоби даста',
-                fansFriendlyTitle: 'Овоздиҳӣ дар Сафи Маҳалла',
+                fansFriendlyTitle: 'Овоздиҳӣ дар бозиҳои дӯстона',
                 fansFriendlySubtitle: 'Интихоби даста',
                 votesWord: 'овоз',
                 stadiumNamePh: 'Номи варзишгоҳ',
@@ -1329,7 +1256,7 @@
                 posUni: 'Универсал',
                 expStreet: 'Кӯчагӣ',
                 expSchool: 'Мактаби футбол',
-                expPro: 'Таҷрибаи бозиҳо',
+                expPro: 'Таҷрибаи гурӯҳҳо',
                 freeAgentTitle: 'Бозингари озод',
                 agePh: 'Синну сол',
                 phoneWhatsappPh: 'WhatsApp (992...)',
@@ -1739,4 +1666,57 @@
                         if (typeof d.cupStageFilter === 'string') state.cupStageFilter = d.cupStageFilter;
                         if (typeof d.adminCupStage === 'string') state.adminCupStage = d.adminCupStage;
                         if (typeof d.seededShahrakA === 'boolean') state.seededShahrakA = d.seededShahrakA;
-                        if (d.deletedClubNam
+                        if (d.deletedClubNames && typeof d.deletedClubNames === 'object') state.deletedClubNames = d.deletedClubNames;
+                        if (typeof d.selectedDate === 'string' && d.selectedDate.includes('-')) state.selectedDate = d.selectedDate;
+                        if (d.admins && typeof d.admins === 'object') state.admins = d.admins;
+                        if (Array.isArray(d.clubs)) state.clubs = d.clubs;
+                        if (Array.isArray(d.matches)) {
+                            state.matches = d.matches
+                                .filter(m => m && m.tid !== 'cup_neighbors')
+                                .map(m => ({
+                                    ...m,
+                                    status: m.status === 'LIVE' ? 'ONLINE' : (m.status || 'UP')
+                                }));
+                        }
+                        if (Array.isArray(d.playerStats)) state.playerStats = d.playerStats;
+                        if (d.champVotes && typeof d.champVotes === 'object') state.champVotes = d.champVotes;
+                        if (d.userChampPick && typeof d.userChampPick === 'object') state.userChampPick = d.userChampPick;
+                        if (Array.isArray(d.stadiums)) state.stadiums = d.stadiums;
+                        if (Array.isArray(d.freeAgents)) state.freeAgents = d.freeAgents;
+                        if (Array.isArray(d.clubNeeds)) state.clubNeeds = d.clubNeeds;
+                        if (Array.isArray(d.favs)) state.favs = d.favs;
+                        if (Array.isArray(d.favMatches)) state.favMatches = d.favMatches;
+                    }
+                }
+            } catch (_) {
+                try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+            }
+            ensureShahrakAClubs();
+            if (!state.matches.length) seedInitialMatchesQuietly();
+            settleExpiredLiveMatches(false);
+            saveState();
+        }
+
+        function seedInitialMatchesQuietly() {
+            const today = state.selectedDate || todayIso();
+            state.matches = [
+                {
+                    id: 'm_init_ha_1',
+                    tid: 'higher_amateur',
+                    home: 'ФК Пархар',
+                    away: 'Сардор',
+                    date: today,
+                    time: '15:00',
+                    score: '2 : 1',
+                    status: 'ONLINE',
+                    onlineBaseMinute: 97,
+                    onlineStartedAt: Date.now(),
+                    onlineTimerRunning: false,
+                    minute: "90+7'"
+                },
+                {
+                    id: 'm_init_sa_1',
+                    tid: 'shahrak_a',
+                    home: 'ФК Варзид',
+                    away: 'ФК Овард',
+                    date:
