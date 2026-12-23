@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -80,7 +80,6 @@
             gap: 8px;
         }
 
-        /* Календари нав мисли скриншот: < | СЕГОДНЯ · 24.12 | > */
         .vz-date-bar {
             display: flex;
             align-items: center;
@@ -101,15 +100,10 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 19px;
             font-weight: 700;
             line-height: 1;
             cursor: pointer;
-            transition: background 0.15s ease, border-color 0.15s ease;
-        }
-        .vz-date-nav-btn:active {
-            background: var(--vz-bg);
-            border-color: var(--vz-red);
         }
 
         .vz-date-center-btn {
@@ -133,14 +127,10 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
         }
         .vz-date-center-btn.is-today {
             color: var(--vz-red);
             border-color: rgba(225, 29, 72, 0.35);
-        }
-        .vz-date-center-btn:active {
-            background: var(--vz-bg);
         }
 
         .vz-summary-bar {
@@ -224,7 +214,7 @@
             background: linear-gradient(90deg, rgba(225, 29, 72, 0.12) 0%, var(--vz-row) 45%);
         }
 
-        .vz-star-btn {
+        .vz-bookmark-btn {
             width: 32px;
             height: 38px;
             border: none;
@@ -236,7 +226,7 @@
             cursor: pointer;
             flex-shrink: 0;
         }
-        .vz-star-btn.is-fav {
+        .vz-bookmark-btn.is-fav {
             color: var(--vz-gold);
         }
 
@@ -428,8 +418,9 @@
         <header class="vz-header" id="vz-header"></header>
         <main id="vz-main"></main>
         <nav class="vz-bottom-nav" id="vz-bottom-nav" aria-label="Навигация">
+            <!-- Custom Varzid football icon -->
             <button type="button" class="vz-nav-btn is-active" id="vz-nav-all" onclick="goTab('all')">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="9.5"></circle>
                     <polygon points="12 7.5 16.2 10.6 14.6 15.5 9.4 15.5 7.8 10.6"></polygon>
                     <line x1="12" y1="7.5" x2="12" y2="2.5"></line>
@@ -440,23 +431,26 @@
                 </svg>
                 <span id="vz-lbl-all">Матчи</span>
             </button>
+            <!-- Custom Varzid live pulse icon -->
             <button type="button" class="vz-nav-btn" id="vz-nav-live" onclick="goTab('live')">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="2.5" y="4.5" width="19" height="15" rx="4"></rect>
                     <polyline points="5.5 12 8.5 12 10.3 8.2 13.2 15.8 15.2 12 18.5 12"></polyline>
                     <circle cx="18" cy="7.5" r="1.2" fill="currentColor" stroke="none"></circle>
                 </svg>
                 <span id="vz-lbl-live">Онлайн</span>
             </button>
+            <!-- Custom Varzid bookmark ribbon icon -->
             <button type="button" class="vz-nav-btn" id="vz-nav-fav" onclick="goTab('fav')">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M6 4.5A2 2 0 0 1 8 2.5h8a2 2 0 0 1 2 2v16.2a.5.5 0 0 1-.8.4L12 17.2l-5.2 3.9a.5.5 0 0 1-.8-.4V4.5Z"></path>
                     <line x1="9.5" y1="8.5" x2="14.5" y2="8.5"></line>
                 </svg>
                 <span id="vz-lbl-fav">Закладки</span>
             </button>
+            <!-- Custom Varzid shield crest icon -->
             <button type="button" class="vz-nav-btn" id="vz-nav-championships" onclick="goTab('championships')">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 2.5 4.5 5.6v6c0 5 3.3 8.6 7.5 10 4.2-1.4 7.5-5 7.5-10v-6L12 2.5Z"></path>
                     <polyline points="9 12 11.2 14.2 15.4 9.8"></polyline>
                 </svg>
@@ -471,12 +465,11 @@
     <div class="vz-toast" id="vz-toast"></div>
 
     <script>
-        const STORAGE_KEY = 'varzid_flashscore_v2';
+        const STORAGE_KEY = 'varzid_app_v3';
 
         const I18N = {
             ru: {
                 sub: 'дворовый футбол',
-                langBtn: 'Ru',
                 navAll: 'Матчи',
                 navLive: 'Онлайн',
                 navFav: 'Закладки',
@@ -510,33 +503,39 @@
                 standings: 'Таблица',
                 team: 'Команда',
                 p: 'И', w: 'В', d: 'Н', l: 'П', pts: 'О',
-                addClub: 'Добавить команду',
+                addClub: 'Добавить / обновить очки команды',
                 clubPh: 'Название команды',
                 areaPh: 'Махалля / посёлок / район',
-                addBtn: 'Добавить',
+                ptsPh: 'Очки (например 6)',
+                addBtn: 'Сохранить команду',
                 addMatch: 'Новый матч',
                 homePh: 'Хозяева',
                 awayPh: 'Гости',
-                timePh: '18:00',
+                scoreTimePh: '2 : 1 или 19:00',
                 createBtn: 'Создать матч',
                 saveBtn: 'Сохранить',
                 deleteBtn: 'Удалить',
                 editMatch: 'Редактор матча',
-                scoreLbl: 'Счёт (например 2 : 1)',
+                scoreLbl: 'Счёт / время',
                 statusLbl: 'Статус',
                 minLbl: 'Минута (например 64\')',
                 regionTag: 'ФАРХОР · ТАДЖИКИСТАН',
                 playersEmpty: 'Список игроков пока пуст',
                 newsEmpty: 'Новости скоро появятся',
-                settingsTitle: 'Настройки',
+                menuTitle: 'Меню',
+                adminTitle: 'Админ',
+                adminDesc: 'Добавление матчей и обновление очков команд в localStorage.',
+                tierLbl: 'Соревнование',
+                langLbl: 'Язык / Забон',
                 themeLbl: 'Тема оформления',
                 dark: 'Тёмная',
                 light: 'Светлая',
-                resetBtn: 'Сбросить данные'
+                resetBtn: 'Сбросить данные',
+                upcomingSection: 'ПРЕДСТОЯЩИЕ / ОНЛАЙН',
+                finishedSection: 'ЗАВЕРШЁННЫЕ'
             },
             tj: {
                 sub: 'дворовый футбол',
-                langBtn: 'Tj',
                 navAll: 'Бозиҳо',
                 navLive: 'Онлайн',
                 navFav: 'Захираҳо',
@@ -570,29 +569,36 @@
                 standings: 'Ҷадвал',
                 team: 'Даста',
                 p: 'Б', w: 'Ғ', d: 'М', l: 'Бх', pts: 'Х',
-                addClub: 'Иловаи даста',
+                addClub: 'Илова / навсозии холҳои даста',
                 clubPh: 'Номи даста',
                 areaPh: 'Маҳалла / шаҳрак / ноҳия',
-                addBtn: 'Илова',
+                ptsPh: 'Холҳо (масалан 6)',
+                addBtn: 'Сабти даста',
                 addMatch: 'Бозии нав',
                 homePh: 'Мизбон',
                 awayPh: 'Меҳмон',
-                timePh: '18:00',
+                scoreTimePh: '2 : 1 ё 19:00',
                 createBtn: 'Сохтани бозӣ',
                 saveBtn: 'Сабт',
                 deleteBtn: 'Нест кардан',
                 editMatch: 'Таҳрири бозӣ',
-                scoreLbl: 'Ҳисоб (масалан 2 : 1)',
+                scoreLbl: 'Ҳисоб / вақт',
                 statusLbl: 'Ҳолат',
                 minLbl: 'Дақиқа (масалан 64\')',
                 regionTag: 'ФАРХОР · ТОҶИКИСТОН',
                 playersEmpty: 'Рӯйхати бозигарон ҳоло холӣ аст',
                 newsEmpty: 'Хабарҳо ба наздикӣ меоянд',
-                settingsTitle: 'Танзимот',
+                menuTitle: 'Меню',
+                adminTitle: 'Админ',
+                adminDesc: 'Иловаи бозиҳо ва навсозии холҳои дастаҳо дар localStorage.',
+                tierLbl: 'Мусобиқа',
+                langLbl: 'Язык / Забон',
                 themeLbl: 'Намуди зоҳирӣ',
                 dark: 'Торик',
                 light: 'Равшан',
-                resetBtn: 'Тоза кардани маълумот'
+                resetBtn: 'Тоза кардани маълумот',
+                upcomingSection: 'БА НАЗДИКӢ / ОНЛАЙН',
+                finishedSection: 'БА ОХИР РАСИДА'
             }
         };
 
@@ -618,26 +624,23 @@
         }
 
         function getShortDayInfo(isoStr) {
-            const p = String(isoStr).split('-').map(Number);
+            const p = String(isoStr || todayIso()).split('-').map(Number);
             const dt = new Date(p[0], p[1] - 1, p[2]);
             const today = todayIso();
-            const yesterday = addDaysIso(today, -1);
-            const tomorrow = addDaysIso(today, 1);
-
+            const isToday = isoStr === today;
             let dayName = t('days')[dt.getDay()];
-            if (isoStr === today) dayName = t('today');
-            else if (isoStr === yesterday) dayName = t('yesterday');
-            else if (isoStr === tomorrow) dayName = t('tomorrow');
-
+            if (isToday) dayName = t('today');
+            else if (isoStr === addDaysIso(today, -1)) dayName = t('yesterday');
+            else if (isoStr === addDaysIso(today, 1)) dayName = t('tomorrow');
             const dateStr = `${String(p[2]).padStart(2, '0')}.${String(p[1]).padStart(2, '0')}`;
-            return { dayName, dateStr, isToday: isoStr === today };
+            return { dayName, dateStr, isToday };
         }
 
         const SEED_CLUBS = [
-            { id: 'c_1', name: 'ФК Варзид', area: 'Фархор · центр', sid: 'mahalla' },
-            { id: 'c_2', name: 'ФК Овард', area: 'Даркад', sid: 'mahalla' },
-            { id: 'c_3', name: 'ФК Замон', area: 'Гулшан', sid: 'friendly' },
-            { id: 'c_4', name: 'ФК Шерозӣ', area: 'Ғалаба', sid: 'jamoat' }
+            { id: 'c_1', name: 'ФК Варзид', area: 'Фархор · центр', sid: 'mahalla', bonusPts: 0 },
+            { id: 'c_2', name: 'ФК Овард', area: 'Даркад', sid: 'mahalla', bonusPts: 0 },
+            { id: 'c_3', name: 'ФК Замон', area: 'Гулшан', sid: 'friendly', bonusPts: 0 },
+            { id: 'c_4', name: 'ФК Шерозӣ', area: 'Ғалаба', sid: 'jamoat', bonusPts: 0 }
         ];
 
         function makeSeedMatches() {
@@ -656,7 +659,7 @@
             theme: 'dark',
             tab: 'all',
             selectedDate: todayIso(),
-            expandedTiers: { friendly: true, mahalla: true },
+            expandedTiers: {}, // Collapsed by default so team names don't auto-expand on Матчи
             favSubTab: 'games',
             favFilter: 'all',
             openedTier: null,
@@ -675,6 +678,14 @@
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;');
+        }
+
+        function bookmarkSvg(size, filled) {
+            return `
+                <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+            `;
         }
 
         function getTier(sid) {
@@ -721,24 +732,27 @@
             } catch (err) {
                 console.warn('Storage load failed:', err);
             }
-            if (!state.clubs.length) state.clubs = [...SEED_CLUBS];
+            if (!state.clubs.length) state.clubs = SEED_CLUBS.map(c => ({ ...c }));
             if (!state.matches.length) state.matches = makeSeedMatches();
             saveState();
         }
 
         function toast(msg) {
             const el = document.getElementById('vz-toast');
+            if (!el) return;
             el.textContent = msg;
             el.classList.add('is-open');
             clearTimeout(toast._timer);
             toast._timer = setTimeout(() => el.classList.remove('is-open'), 1700);
         }
 
-        function toggleLang() {
-            state.lang = state.lang === 'ru' ? 'tj' : 'ru';
+        function setLang(lang) {
+            state.lang = lang === 'tj' ? 'tj' : 'ru';
             document.documentElement.lang = state.lang;
             saveState();
             render();
+            openMenuModal();
+            toast(t('saved'));
         }
 
         function setTheme(theme) {
@@ -755,9 +769,11 @@
             state.lang = 'ru';
             state.theme = 'dark';
             state.tab = 'all';
+            state.selectedDate = todayIso();
+            state.expandedTiers = {};
             state.openedTier = null;
             state.favs = [];
-            state.clubs = [...SEED_CLUBS];
+            state.clubs = SEED_CLUBS.map(c => ({ ...c }));
             state.matches = makeSeedMatches();
             saveState();
             closeModal();
@@ -771,13 +787,8 @@
             render();
         }
 
-        function setDate(iso) {
-            state.selectedDate = iso;
-            render();
-        }
-
-        function shiftDate(days) {
-            state.selectedDate = addDaysIso(state.selectedDate, days);
+        function shiftDate(delta) {
+            state.selectedDate = addDaysIso(state.selectedDate, delta);
             render();
         }
 
@@ -794,6 +805,7 @@
         function openTier(sid) {
             state.tab = 'championships';
             state.openedTier = sid;
+            closeModal();
             render();
         }
 
@@ -813,9 +825,14 @@
         function computeStandings(sid) {
             const map = new Map();
             state.clubs.filter(c => c.sid === sid).forEach(c => {
-                map.set(c.name, { name: c.name, area: c.area || '', p: 0, w: 0, d: 0, l: 0, pts: 0 });
+                map.set(c.name, {
+                    name: c.name,
+                    area: c.area || '',
+                    p: 0, w: 0, d: 0, l: 0,
+                    pts: Number(c.bonusPts || 0)
+                });
             });
-            state.matches.filter(m => m.sid === sid && m.status !== 'UP').forEach(m => {
+            state.matches.filter(m => m.sid === sid && m.status === 'FT').forEach(m => {
                 const parts = String(m.score || '0 : 0').split(':').map(n => parseInt(n.trim(), 10));
                 if (Number.isNaN(parts[0]) || Number.isNaN(parts[1])) return;
                 if (!map.has(m.home)) map.set(m.home, { name: m.home, area: '', p: 0, w: 0, d: 0, l: 0, pts: 0 });
@@ -830,45 +847,88 @@
             return [...map.values()].sort((a, b) => (b.pts - a.pts) || (b.w - a.w) || a.name.localeCompare(b.name));
         }
 
-        function addClub(sid) {
-            const name = String(document.getElementById('vz-new-club')?.value || '').trim();
-            const area = String(document.getElementById('vz-new-area')?.value || '').trim();
-            if (!name) return;
-            state.clubs.push({ id: 'c_' + Date.now(), name, area, sid });
+        function upsertClub(sid, name, area, bonusPts) {
+            const cleanName = String(name || '').trim();
+            if (!cleanName) return;
+            const cleanArea = String(area || '').trim();
+            const ptsNum = Number.isFinite(Number(bonusPts)) ? parseInt(bonusPts, 10) : 0;
+            const existing = state.clubs.find(c => c.name.toLowerCase() === cleanName.toLowerCase() && c.sid === sid);
+            if (existing) {
+                if (cleanArea) existing.area = cleanArea;
+                existing.bonusPts = ptsNum;
+            } else {
+                state.clubs.push({
+                    id: 'c_' + Date.now(),
+                    name: cleanName,
+                    area: cleanArea,
+                    sid,
+                    bonusPts: ptsNum
+                });
+            }
             saveState();
             render();
             toast(t('saved'));
         }
 
-        function addMatch(sid) {
-            const home = String(document.getElementById('vz-new-home')?.value || '').trim();
-            const away = String(document.getElementById('vz-new-away')?.value || '').trim();
-            const time = String(document.getElementById('vz-new-time')?.value || '18:00').trim();
-            if (!home || !away) return;
+        function createMatch(sid, home, away, status, scoreOrTime) {
+            const h = String(home || '').trim();
+            const a = String(away || '').trim();
+            if (!h || !a) return;
+            const st = (status === 'ONLINE' || status === 'FT' || status === 'UP') ? status : 'UP';
+            const val = String(scoreOrTime || '').trim();
+            const isScore = val.includes(':');
             state.matches.unshift({
                 id: 'm_' + Date.now(),
                 sid,
-                home,
-                away,
+                home: h,
+                away: a,
                 date: state.selectedDate,
-                time,
-                score: '0 : 0',
-                status: 'UP',
-                minute: ''
+                time: isScore ? '18:00' : (val || '18:00'),
+                score: isScore ? val : '0 : 0',
+                status: st,
+                minute: st === 'ONLINE' ? "1'" : ''
             });
             saveState();
             render();
             toast(t('saved'));
         }
 
-        function openSettingsModal() {
+        function adminSaveClub() {
+            const sid = document.getElementById('vz-adm-tier')?.value || 'mahalla';
+            const name = document.getElementById('vz-adm-club')?.value || '';
+            const area = document.getElementById('vz-adm-area')?.value || '';
+            const pts = document.getElementById('vz-adm-pts')?.value || '0';
+            upsertClub(sid, name, area, pts);
+        }
+
+        function adminCreateMatch() {
+            const sid = document.getElementById('vz-adm-tier')?.value || 'mahalla';
+            const home = document.getElementById('vz-adm-home')?.value || '';
+            const away = document.getElementById('vz-adm-away')?.value || '';
+            const status = document.getElementById('vz-adm-status')?.value || 'UP';
+            const scoreOrTime = document.getElementById('vz-adm-val')?.value || '';
+            createMatch(sid, home, away, status, scoreOrTime);
+        }
+
+        function openMenuModal() {
             const modal = document.getElementById('vz-modal');
             modal.innerHTML = `
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-                    <strong style="font-size:15px;">${esc(t('settingsTitle'))}</strong>
+                    <strong style="font-size:15px;">${esc(t('menuTitle'))}</strong>
                     <button type="button" class="vz-btn-dark" style="height:32px;padding:0 10px;" onclick="closeModal()">${esc(t('close'))}</button>
                 </div>
                 <div style="display:grid;gap:12px;">
+                    <button type="button" class="vz-btn-dark" style="display:flex;align-items:center;justify-content:space-between;width:100%;" onclick="openAdminPanel()">
+                        <span>${esc(t('adminTitle'))}</span>
+                        <span style="opacity:0.7;font-size:16px;">›</span>
+                    </button>
+                    <div>
+                        <div style="font-size:12px;color:var(--vz-muted);margin-bottom:6px;font-weight:700;">${esc(t('langLbl'))}</div>
+                        <div style="display:flex;gap:8px;">
+                            <button type="button" class="${state.lang === 'ru' ? 'vz-btn-red' : 'vz-btn-dark'}" style="flex:1;" onclick="setLang('ru')">Ru</button>
+                            <button type="button" class="${state.lang === 'tj' ? 'vz-btn-red' : 'vz-btn-dark'}" style="flex:1;" onclick="setLang('tj')">Tj</button>
+                        </div>
+                    </div>
                     <div>
                         <div style="font-size:12px;color:var(--vz-muted);margin-bottom:6px;font-weight:700;">${esc(t('themeLbl'))}</div>
                         <div style="display:flex;gap:8px;">
@@ -877,6 +937,56 @@
                         </div>
                     </div>
                     <button type="button" class="vz-btn-dark" style="border-color:var(--vz-red);color:var(--vz-red);" onclick="resetAllData()">${esc(t('resetBtn'))}</button>
+                </div>
+            `;
+            document.getElementById('vz-backdrop').classList.add('is-open');
+        }
+
+        function openAdminPanel(presetSid) {
+            const modal = document.getElementById('vz-modal');
+            const selectedSid = presetSid || state.openedTier || 'mahalla';
+            const tierOptions = TIERS.map(tier => {
+                const name = state.lang === 'tj' ? tier.nameTj : tier.nameRu;
+                return `<option value="${esc(tier.id)}" ${tier.id === selectedSid ? 'selected' : ''}>${esc(name)}</option>`;
+            }).join('');
+
+            modal.innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                    <button type="button" class="vz-btn-dark" style="height:32px;padding:0 10px;font-size:12px;" onclick="openMenuModal()">← ${esc(t('back'))}</button>
+                    <strong style="font-size:15px;">${esc(t('adminTitle'))}</strong>
+                    <button type="button" class="vz-btn-dark" style="height:32px;padding:0 10px;" onclick="closeModal()">${esc(t('close'))}</button>
+                </div>
+                <div style="display:grid;gap:12px;">
+                    <div style="font-size:12px;color:var(--vz-muted);line-height:1.4;">${esc(t('adminDesc'))}</div>
+                    <label style="font-size:11px;color:var(--vz-muted);display:grid;gap:4px;">
+                        ${esc(t('tierLbl'))}
+                        <select id="vz-adm-tier" class="vz-select">${tierOptions}</select>
+                    </label>
+
+                    <div style="border-top:1px solid var(--vz-border);padding-top:10px;display:grid;gap:8px;">
+                        <strong style="font-size:12.5px;">${esc(t('addMatch'))}</strong>
+                        <input id="vz-adm-home" class="vz-input" placeholder="${esc(t('homePh'))}">
+                        <input id="vz-adm-away" class="vz-input" placeholder="${esc(t('awayPh'))}">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                            <select id="vz-adm-status" class="vz-select">
+                                <option value="UP">UP (${esc(t('upcoming'))})</option>
+                                <option value="ONLINE">ONLINE</option>
+                                <option value="FT">FT</option>
+                            </select>
+                            <input id="vz-adm-val" class="vz-input" placeholder="${esc(t('scoreTimePh'))}">
+                        </div>
+                        <button type="button" class="vz-btn-red" onclick="adminCreateMatch()">${esc(t('createBtn'))}</button>
+                    </div>
+
+                    <div style="border-top:1px solid var(--vz-border);padding-top:10px;display:grid;gap:8px;">
+                        <strong style="font-size:12.5px;">${esc(t('addClub'))}</strong>
+                        <input id="vz-adm-club" class="vz-input" placeholder="${esc(t('clubPh'))}">
+                        <div style="display:grid;grid-template-columns:1fr 90px;gap:8px;">
+                            <input id="vz-adm-area" class="vz-input" placeholder="${esc(t('areaPh'))}">
+                            <input id="vz-adm-pts" class="vz-input" type="number" value="0" placeholder="${esc(t('ptsPh'))}">
+                        </div>
+                        <button type="button" class="vz-btn-green" onclick="adminSaveClub()">${esc(t('addBtn'))}</button>
+                    </div>
                 </div>
             `;
             document.getElementById('vz-backdrop').classList.add('is-open');
@@ -967,8 +1077,8 @@
                     return `
                         <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--vz-border);">
                             <span style="font-size:13.5px;font-weight:600;">${esc(name)}</span>
-                            <button type="button" class="${fav ? 'vz-btn-red' : 'vz-btn-green'}" style="height:30px;padding:0 12px;font-size:12px;display:inline-flex;align-items:center;justify-content:center;" onclick="toggleFav('${esc(name).replace(/'/g, '&#39;')}')">
-                                ${fav ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>` : '+'}
+                            <button type="button" class="${fav ? 'vz-btn-red' : 'vz-btn-green'}" style="height:30px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;" onclick="toggleFav('${esc(name).replace(/'/g, '&#39;')}');renderSearch(document.getElementById('vz-search-in')?.value || '');">
+                                ${fav ? bookmarkSvg(15, true) : '+'}
                             </button>
                         </div>
                     `;
@@ -997,10 +1107,8 @@
 
             return `
                 <div class="vz-match-row ${isLive ? 'is-live' : ''}" onclick="openMatchModal('${esc(m.id)}')">
-                    <button type="button" class="vz-star-btn ${fav ? 'is-fav' : ''}" onclick="event.stopPropagation();toggleFav('${esc(m.home).replace(/'/g, '&#39;')}')" aria-label="${esc(t('navFav'))}">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="${fav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-                        </svg>
+                    <button type="button" class="vz-bookmark-btn ${fav ? 'is-fav' : ''}" onclick="event.stopPropagation();toggleFav('${esc(m.home).replace(/'/g, '&#39;')}')" aria-label="${esc(t('navFav'))}">
+                        ${bookmarkSvg(17, fav)}
                     </button>
                     <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;">
                         <div style="font-size:13.5px;font-weight:600;color:var(--vz-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(m.home)}</div>
@@ -1019,11 +1127,12 @@
 
         function renderHeader() {
             const header = document.getElementById('vz-header');
-            const gearBtn = `
-                <button type="button" style="background:transparent;border:none;color:var(--vz-muted);width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;" onclick="openSettingsModal()" aria-label="${esc(t('settingsTitle'))}">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="3"></circle>
-                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            const menuBtn = `
+                <button type="button" style="background:transparent;border:none;color:var(--vz-text);width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;" onclick="openMenuModal()" aria-label="${esc(t('menuTitle'))}">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <circle cx="12" cy="5" r="2"></circle>
+                        <circle cx="12" cy="12" r="2"></circle>
+                        <circle cx="12" cy="19" r="2"></circle>
                     </svg>
                 </button>
             `;
@@ -1035,7 +1144,6 @@
                     </svg>
                 </button>
             `;
-            const langBtn = `<button type="button" class="vz-btn-dark" style="height:32px;padding:0 10px;font-size:12px;" onclick="toggleLang()">${esc(t('langBtn'))}</button>`;
 
             if (state.tab === 'fav') {
                 header.innerHTML = `
@@ -1043,7 +1151,7 @@
                         <span style="width:28px;height:28px;border-radius:50%;background:var(--vz-red);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;">V</span>
                         <span style="font-size:19px;font-weight:800;">${esc(t('navFav'))}</span>
                     </div>
-                    <div style="display:flex;align-items:center;gap:4px;">${langBtn}${searchBtn}${gearBtn}</div>
+                    <div style="display:flex;align-items:center;gap:4px;">${searchBtn}${menuBtn}</div>
                 `;
                 return;
             }
@@ -1058,7 +1166,7 @@
                         <div style="font-size:11px;color:var(--vz-muted);font-weight:600;">${esc(t('sub'))}</div>
                     </div>
                 </button>
-                <div style="display:flex;align-items:center;gap:4px;">${langBtn}${searchBtn}${gearBtn}</div>
+                <div style="display:flex;align-items:center;gap:4px;">${searchBtn}${menuBtn}</div>
             `;
         }
 
@@ -1105,6 +1213,7 @@
                 const expanded = Boolean(state.expandedTiers[tier.id]);
                 const name = state.lang === 'tj' ? tier.nameTj : tier.nameRu;
                 const sub = getTierSub(tier.id);
+                const expandableMatches = list.filter(m => m.status === 'ONLINE' || m.status === 'UP');
 
                 return `
                     <div class="vz-comp-row" onclick="toggleTierExpand('${tier.id}')">
@@ -1120,7 +1229,9 @@
                             <span class="vz-total-count">${list.length}</span>
                         </div>
                     </div>
-                    ${expanded && list.length ? list.map(renderMatchRow).join('') : ''}
+                    ${expanded ? (expandableMatches.length
+                        ? expandableMatches.map(renderMatchRow).join('')
+                        : `<div style="padding:10px 14px;background:var(--vz-row);border-bottom:1px solid var(--vz-border);color:var(--vz-muted);font-size:12px;">${esc(t('empty'))}</div>`) : ''}
                 `;
             }).join('');
 
@@ -1173,9 +1284,9 @@
                 if (!state.favs.length) {
                     return subTabs + pills + `
                         <div style="padding:72px 28px;text-align:center;">
-                            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--vz-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 14px;">
-                                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-                            </svg>
+                            <div style="color:var(--vz-muted);margin:0 auto 14px;display:flex;justify-content:center;">
+                                ${bookmarkSvg(56, false)}
+                            </div>
                             <div style="font-size:17px;font-weight:800;margin-bottom:8px;">${esc(t('emptyFavTitle'))}</div>
                             <div style="font-size:13px;color:var(--vz-muted);line-height:1.45;margin-bottom:20px;">${esc(t('emptyFavDesc'))}</div>
                             <button type="button" class="vz-btn-dark" style="padding:0 22px;height:40px;letter-spacing:0.04em;" onclick="openSearchModal()">${esc(t('searchBtn'))}</button>
@@ -1192,10 +1303,8 @@
                 return subTabs + (state.favs.length
                     ? state.favs.map(name => `
                         <div class="vz-comp-row" style="cursor:default;">
-                            <span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="var(--vz-gold)" stroke="var(--vz-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-                                </svg>
+                            <span style="font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;color:var(--vz-text);">
+                                <span style="color:var(--vz-gold);display:inline-flex;">${bookmarkSvg(15, true)}</span>
                                 ${esc(name)}
                             </span>
                             <button type="button" class="vz-btn-dark" style="height:30px;padding:0 10px;font-size:11px;" onclick="toggleFav('${esc(name).replace(/'/g, '&#39;')}')">✕</button>
@@ -1212,12 +1321,14 @@
                 const sid = state.openedTier;
                 const rows = computeStandings(sid);
                 const list = state.matches.filter(m => m.sid === sid);
+                const liveOrUp = list.filter(m => m.status === 'ONLINE' || m.status === 'UP');
+                const finished = list.filter(m => m.status === 'FT');
 
                 return `
-                    <div style="padding:10px 14px;background:var(--vz-card);border-bottom:1px solid var(--vz-border);display:flex;align-items:center;justify-content:space-between;">
+                    <div style="padding:10px 14px;background:var(--vz-card);border-bottom:1px solid var(--vz-border);display:flex;align-items:center;justify-content:space-between;gap:8px;">
                         <button type="button" class="vz-btn-dark" style="height:32px;padding:0 10px;font-size:12px;" onclick="state.openedTier=null;render();">← ${esc(t('back'))}</button>
-                        <strong style="font-size:14.5px;">${esc(getTierName(sid))}</strong>
-                        <span style="width:52px;"></span>
+                        <strong style="font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(getTierName(sid))}</strong>
+                        <button type="button" class="vz-btn-red" style="height:32px;padding:0 10px;font-size:11.5px;" onclick="openAdminPanel('${esc(sid)}')">+ ${esc(t('navAll'))}</button>
                     </div>
 
                     <div class="vz-section-label is-muted">${esc(t('standings'))}</div>
@@ -1244,23 +1355,11 @@
                         ` : `<div style="color:var(--vz-muted);font-size:12.5px;padding:10px 0;">${esc(t('empty'))}</div>`}
                     </div>
 
-                    <div class="vz-section-label is-muted">${esc(t('addClub'))}</div>
-                    <div style="padding:12px 14px;background:var(--vz-card-alt);border-bottom:1px solid var(--vz-border);display:grid;gap:8px;">
-                        <input id="vz-new-club" class="vz-input" placeholder="${esc(t('clubPh'))}">
-                        <input id="vz-new-area" class="vz-input" placeholder="${esc(t('areaPh'))}">
-                        <button type="button" class="vz-btn-green" onclick="addClub('${sid}')">${esc(t('addBtn'))}</button>
-                    </div>
+                    <div class="vz-section-label is-muted">${esc(t('upcomingSection'))} (${liveOrUp.length})</div>
+                    ${liveOrUp.length ? liveOrUp.map(renderMatchRow).join('') : `<div style="padding:14px;text-align:center;color:var(--vz-muted);font-size:12.5px;">${esc(t('empty'))}</div>`}
 
-                    <div class="vz-section-label is-muted">${esc(t('addMatch'))}</div>
-                    <div style="padding:12px 14px;background:var(--vz-card-alt);border-bottom:1px solid var(--vz-border);display:grid;gap:8px;">
-                        <input id="vz-new-home" class="vz-input" placeholder="${esc(t('homePh'))}">
-                        <input id="vz-new-away" class="vz-input" placeholder="${esc(t('awayPh'))}">
-                        <input id="vz-new-time" class="vz-input" placeholder="${esc(t('timePh'))}" value="18:00">
-                        <button type="button" class="vz-btn-green" onclick="addMatch('${sid}')">${esc(t('createBtn'))}</button>
-                    </div>
-
-                    <div class="vz-section-label is-muted">${esc(t('navAll'))} (${list.length})</div>
-                    ${list.length ? list.map(renderMatchRow).join('') : `<div style="padding:20px;text-align:center;color:var(--vz-muted);font-size:13px;">${esc(t('empty'))}</div>`}
+                    <div class="vz-section-label is-muted">${esc(t('finishedSection'))} (${finished.length})</div>
+                    ${finished.length ? finished.map(renderMatchRow).join('') : `<div style="padding:14px;text-align:center;color:var(--vz-muted);font-size:12.5px;">${esc(t('empty'))}</div>`}
                 `;
             }
 
@@ -1271,7 +1370,7 @@
                     <button type="button" class="vz-btn-green" style="height:30px;padding:0 12px;font-size:11.5px;" onclick="event.stopPropagation();openTier('mahalla');">${esc(t('openBtn'))}</button>
                 </div>
                 <div class="vz-section-label">${esc(t('competitions'))}</div>
-                ${TIERS.map((tier, idx) => {
+                ${TIERS.map(tier => {
                     const name = state.lang === 'tj' ? tier.nameTj : tier.nameRu;
                     const sub = getTierSub(tier.id);
                     return `
@@ -1279,7 +1378,7 @@
                             <div style="display:flex;align-items:center;gap:12px;min-width:0;">
                                 <span class="vz-comp-badge" style="background:${tier.color};">${esc(tier.badge)}</span>
                                 <div style="min-width:0;">
-                                    <div style="font-size:14.5px;font-weight:700;">${idx + 1}. ${esc(name)}</div>
+                                    <div style="font-size:14.5px;font-weight:700;">${esc(name)}</div>
                                     ${sub ? `<div style="font-size:10.5px;color:var(--vz-muted);font-weight:600;text-transform:uppercase;margin-top:2px;">${esc(sub)}</div>` : ''}
                                 </div>
                             </div>
