@@ -5,12 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Varzid — дворовый футбол</title>
     <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#0b141a">
-    <link rel="apple-touch-icon" href="./icon.png">
-    <meta property="og:title" content="Varzid — дворовый футбол">
-    <meta property="og:description" content="Платформаи футболи кӯчагии Тоҷикистон">
     <meta property="og:image" content="https://varzid.github.io/icon.png">
-    <meta property="og:type" content="website">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -903,4 +898,264 @@
             if (!name) return;
             const area = (document.getElementById('vz-adm-area')?.value || '').trim();
             const bonusPts = parseInt(document.getElementById('vz-adm-pts')?.value || '0', 10) || 0;
-            const existing = state.clubs.find(c => c.name.toLowerCase() === name.
+            const existing = state.clubs.find(c => c.name.toLowerCase() === name.toLowerCase());
+            if (existing) { existing.sid = sid; existing.districtId = districtId; existing.area = area; existing.bonusPts = bonusPts; }
+            else state.clubs.push({ id: 'c_' + Date.now(), sid, districtId, name, area, bonusPts });
+            saveState(); render(); openAdminPanel(); toast(t('saved'));
+        }
+        function adminCreateMatch() {
+            const role = state.adminSession.role;
+            const activeDistrict = getDistrict(state.adminSession.districtId);
+            const rawSid = role === 'super' ? (document.getElementById('vz-adm-sid')?.value || 'friendly')
+                : role === 'region' ? state.adminSession.regionId : (activeDistrict ? activeDistrict.regionId : 'friendly');
+            const sid = VALID_TIER_IDS.has(rawSid) ? rawSid : 'friendly';
+            const districtId = role === 'district' ? (activeDistrict ? activeDistrict.id : '') : (document.getElementById('vz-adm-match-dist')?.value || '');
+            const home = (document.getElementById('vz-adm-home')?.value || '').trim();
+            const away = (document.getElementById('vz-adm-away')?.value || '').trim();
+            if (!home || !away) return;
+            const status = document.getElementById('vz-adm-status')?.value || 'UP';
+            const val = (document.getElementById('vz-adm-val')?.value || '').trim();
+            state.matches.unshift({
+                id: 'm_' + Date.now(), sid, districtId, home, away, date: state.selectedDate,
+                time: val.includes(':') ? '18:00' : (val || '18:00'),
+                score: val.includes(':') ? val : '0 : 0', status, minute: status === 'ONLINE' ? "1'" : ''
+            });
+            saveState(); render(); openAdminPanel(); toast(t('saved'));
+        }
+        function adminUpdateMatch(id) {
+            const m = state.matches.find(x => x.id === id);
+            if (!m) return;
+            m.score = (document.getElementById('vz-es-' + id)?.value || '0 : 0').trim();
+            m.status = document.getElementById('vz-est-' + id)?.value || 'UP';
+            m.minute = (document.getElementById('vz-em-' + id)?.value || '').trim();
+            saveState(); render(); openAdminPanel(); toast(t('saved'));
+        }
+        function adminDeleteMatch(id) {
+            state.matches = state.matches.filter(x => x.id !== id);
+            saveState(); render(); openAdminPanel(); toast(t('saved'));
+        }
+
+        function openSearchModal() {
+            document.getElementById('vz-modal').innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                    <strong style="font-size:14px;">${esc(t('searchBtn'))}</strong>
+                    <button type="button" class="vz-btn-dark" style="height:32px;padding:0 10px;" onclick="closeModal()">${esc(t('close'))}</button>
+                </div>
+                <input id="vz-search-in" class="vz-input" placeholder="${esc(t('searchPh'))}" oninput="renderSearch(this.value)">
+                <div id="vz-search-list" style="margin-top:10px;"></div>
+            `;
+            document.getElementById('vz-backdrop').classList.add('is-open');
+            renderSearch('');
+        }
+
+        function renderSearch(q) {
+            const term = String(q || '').trim().toLowerCase();
+            const names = [...new Set([...state.clubs.map(c => c.name), ...state.matches.flatMap(m => [m.home, m.away])])]
+                .filter(n => !term || n.toLowerCase().includes(term));
+            const box = document.getElementById('vz-search-list');
+            if (!box) return;
+            box.innerHTML = names.length ? names.map(name => {
+                const fav = state.favs.includes(name);
+                return `<div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--vz-border);">
+                    <span style="font-size:13.5px;font-weight:600;">${esc(name)}</span>
+                    <button type="button" class="${fav ? 'vz-btn-red' : 'vz-btn-green'}" style="height:30px;padding:0 10px;" onclick="toggleFav('${esc(name).replace(/'/g, '&#39;')}');renderSearch(document.getElementById('vz-search-in')?.value || '');">${fav ? bookmarkSvg(15, true) : '+'}</button>
+                </div>`;
+            }).join('') : `<div style="color:var(--vz-muted);font-size:13px;text-align:center;padding:14px 0;">${esc(t('empty'))}</div>`;
+        }
+
+        function renderMatchRow(m) {
+            const sc = String(m.score || '0 : 0').split(':').map(x => x.trim());
+            const isLive = m.status === 'ONLINE';
+            const fav = isMatchFav(m);
+            const statusText = isLive ? (m.minute === 'Перерыв' ? t('halftime') : (m.minute || t('navLive'))) : (m.status === 'FT' ? 'FT' : (m.time || ''));
+            return `
+                <div class="vz-match-row ${isLive ? 'is-live' : ''}" onclick="openMatchModal('${esc(m.id)}')">
+                    <button type="button" class="vz-bookmark-btn ${fav ? 'is-fav' : ''}" onclick="event.stopPropagation();toggleFav('${esc(m.home).replace(/'/g, '&#39;')}')">${bookmarkSvg(17, fav)}</button>
+                    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;">
+                        <div style="font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(m.home)}</div>
+                        <div style="font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(m.away)}</div>
+                    </div>
+                    <div style="text-align:right;font-size:11.5px;font-weight:700;color:${isLive ? 'var(--vz-red)' : 'var(--vz-muted)'};min-width:60px;">${esc(statusText)}</div>
+                    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:20px;font-size:13.5px;font-weight:800;color:${isLive ? 'var(--vz-red)' : 'var(--vz-text)'};">
+                        <span>${esc(sc[0] ?? '0')}</span><span>${esc(sc[1] ?? '0')}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHeader() {
+            const h = document.getElementById('vz-header');
+            const menuBtn = `<button type="button" style="background:var(--vz-card-alt);border:1px solid var(--vz-border);border-radius:10px;color:var(--vz-text);width:44px;height:44px;font-size:22px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;" onclick="openMenuModal()" aria-label="Меню">⋮</button>`;
+            const searchBtn = `<button type="button" style="background:var(--vz-card-alt);border:1px solid var(--vz-border);border-radius:10px;color:var(--vz-text);width:44px;height:44px;font-size:22px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;" onclick="openSearchModal()" aria-label="Поиск">⌕</button>`;
+            h.innerHTML = `
+                <button type="button" style="background:transparent;border:none;color:var(--vz-text);display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer;padding:0;" onclick="goTab('all')">
+                    <div>
+                        <div style="font-size:20px;font-weight:800;line-height:1.05;">${state.tab === 'fav' ? esc(t('navFav')) : 'Varzid'}</div>
+                        <div style="font-size:11px;color:var(--vz-muted);font-weight:600;">${esc(t('sub'))}</div>
+                    </div>
+                </button>
+                <div style="display:flex;align-items:center;gap:8px;">${searchBtn}${menuBtn}</div>
+            `;
+        }
+
+        function renderAllTab() {
+            const dayMatches = state.matches.filter(m => m.date === state.selectedDate);
+            const liveCount = dayMatches.filter(m => m.status === 'ONLINE').length;
+            const info = getShortDayInfo(state.selectedDate);
+            const rows = TIERS.map(tier => {
+                const list = dayMatches.filter(m => m.sid === tier.id);
+                const live = list.filter(m => m.status === 'ONLINE').length;
+                const expanded = Boolean(state.expandedTiers[tier.id]);
+                return `
+                    <div class="vz-comp-row" onclick="toggleTierExpand('${tier.id}')">
+                        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                            <span class="vz-comp-badge" style="background:${tier.color};">${esc(tier.badge)}</span>
+                            <div style="min-width:0;"><div style="font-size:14px;font-weight:700;">${esc(getTierName(tier.id))}</div></div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                            ${live > 0 ? `<span class="vz-live-pill">${live}</span>` : ''}
+                            <span class="vz-total-count">${list.length}</span>
+                        </div>
+                    </div>
+                    ${expanded ? (list.length ? list.map(renderMatchRow).join('') : `<div style="padding:10px 14px;background:var(--vz-row);border-bottom:1px solid var(--vz-border);color:var(--vz-muted);font-size:12px;">${esc(t('empty'))}</div>`) : ''}
+                `;
+            }).join('');
+
+            return `
+                <div class="vz-date-bar">
+                    <button type="button" class="vz-date-nav-btn" onclick="shiftDate(-1)">‹</button>
+                    <button type="button" class="vz-date-center-btn ${info.isToday ? 'is-today' : ''}" onclick="goToday()">${esc(info.dayName)} · ${esc(info.dateStr)}</button>
+                    <button type="button" class="vz-date-nav-btn" onclick="shiftDate(1)">›</button>
+                </div>
+                <div class="vz-summary-bar">
+                    <strong style="font-size:15px;">${esc(t('navAll'))}</strong>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        ${liveCount > 0 ? `<span class="vz-live-pill">${liveCount}</span>` : ''}
+                        <span class="vz-total-count">${dayMatches.length}</span>
+                    </div>
+                </div>
+                <div class="vz-section-label">${esc(t('competitions'))}</div>
+                ${rows}
+            `;
+        }
+
+        function renderLiveTab() {
+            const liveMatches = state.matches.filter(m => m.status === 'ONLINE');
+            if (!liveMatches.length) return `<div style="padding:56px 20px;text-align:center;color:var(--vz-muted);font-size:13.5px;">${esc(t('noLive'))}</div>`;
+            return TIERS.map(tier => {
+                const list = liveMatches.filter(m => m.sid === tier.id);
+                if (!list.length) return '';
+                return `<div class="vz-comp-row" onclick="openTier('${tier.id}')"><span style="font-weight:700;">${esc(getTierName(tier.id))}</span><span class="vz-live-pill">${list.length}</span></div>` + list.map(renderMatchRow).join('');
+            }).join('');
+        }
+
+        function renderFavTab() {
+            const list = state.matches.filter(m => isMatchFav(m) && (state.favFilter === 'all' || m.status === 'ONLINE'));
+            return `
+                <div style="display:flex;gap:8px;padding:12px 14px;background:var(--vz-card-alt);border-bottom:1px solid var(--vz-border);">
+                    <button type="button" class="vz-filter-pill ${state.favFilter === 'all' ? 'is-active' : ''}" onclick="state.favFilter='all';render();">${esc(t('filterAll'))}</button>
+                    <button type="button" class="vz-filter-pill ${state.favFilter === 'live' ? 'is-active' : ''}" onclick="state.favFilter='live';render();">${esc(t('filterLive'))}</button>
+                </div>
+                ${list.length ? list.map(renderMatchRow).join('') : `<div style="padding:56px 24px;text-align:center;color:var(--vz-muted);">${esc(t('emptyFavTitle'))}<div style="font-size:12px;margin-top:6px;">${esc(t('emptyFavDesc'))}</div></div>`}
+            `;
+        }
+
+        function renderChampionshipsTab() {
+            if (state.openedTier) {
+                const tier = getTier(state.openedTier);
+                const regionDistricts = tier.hasTable ? state.districts.filter(d => d.regionId === tier.id) : [];
+                const df = state.selectedDistrictFilter || 'all';
+                const list = state.matches.filter(m => m.sid === tier.id && (df === 'all' || m.districtId === df));
+                const rows = tier.hasTable ? computeRegionStandings(tier.id, df) : [];
+                return `
+                    <div style="padding:10px 14px;background:var(--vz-card);border-bottom:1px solid var(--vz-border);display:flex;align-items:center;justify-content:space-between;">
+                        <button type="button" class="vz-btn-dark" style="height:32px;padding:0 10px;font-size:12px;" onclick="state.openedTier=null;state.selectedDistrictFilter='all';render();">← ${esc(t('back'))}</button>
+                        <strong style="font-size:14.5px;">${esc(getTierName(tier.id))}</strong>
+                        <span style="width:54px;"></span>
+                    </div>
+                    ${tier.hasTable && regionDistricts.length ? `
+                        <div class="vz-section-label is-muted">${esc(t('districts'))}</div>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;padding:6px 14px 10px;background:var(--vz-card-alt);border-bottom:1px solid var(--vz-border);">
+                            <button type="button" class="vz-filter-pill ${df === 'all' ? 'is-active' : ''}" onclick="state.selectedDistrictFilter='all';render();">${esc(t('allDistricts'))}</button>
+                            ${regionDistricts.map(d => `<button type="button" class="vz-filter-pill ${df === d.id ? 'is-active' : ''}" onclick="state.selectedDistrictFilter='${esc(d.id)}';render();">${esc(d.name)}</button>`).join('')}
+                        </div>
+                    ` : ''}
+                    ${tier.hasTable ? `
+                        <div class="vz-section-label is-muted">${esc(t('standings'))}</div>
+                        <div style="padding:4px 14px 10px;background:var(--vz-card-alt);border-bottom:1px solid var(--vz-border);">
+                            ${rows.length ? `
+                                <table class="vz-table">
+                                    <thead><tr><th>#</th><th>${esc(t('team'))}</th><th>${esc(t('p'))}</th><th>${esc(t('w'))}</th><th>${esc(t('d'))}</th><th>${esc(t('l'))}</th><th>${esc(t('pts'))}</th></tr></thead>
+                                    <tbody>
+                                        ${rows.map((r, i) => `<tr><td>${i + 1}</td><td><strong>${esc(r.name)}</strong>${r.area ? `<div style="font-size:10px;color:var(--vz-muted);">${esc(r.area)}</div>` : ''}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td style="font-weight:800;">${r.pts}</td></tr>`).join('')}
+                                    </tbody>
+                                </table>
+                            ` : `<div style="color:var(--vz-muted);font-size:12.5px;padding:10px 0;">${esc(t('noTeams'))}</div>`}
+                        </div>
+                    ` : ''}
+                    <div class="vz-section-label is-muted">${esc(t('navAll'))} (${list.length})</div>
+                    ${list.length ? list.map(renderMatchRow).join('') : `<div style="padding:14px;text-align:center;color:var(--vz-muted);font-size:12.5px;">${esc(t('empty'))}</div>`}
+                `;
+            }
+
+            const friendly = getTier('friendly');
+            return `
+                <div class="vz-section-label">${esc(t('regions'))}</div>
+                ${REGION_TIERS.map(tier => {
+                    const dCount = state.districts.filter(d => d.regionId === tier.id).length;
+                    return `
+                        <div class="vz-comp-row" onclick="openTier('${tier.id}')">
+                            <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                                <span class="vz-comp-badge" style="background:${tier.color};">${esc(tier.badge)}</span>
+                                <div style="min-width:0;"><div style="font-size:14.5px;font-weight:700;">${esc(getTierName(tier.id))}</div></div>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:8px;">
+                                ${dCount > 0 ? `<span class="vz-total-count">${dCount}</span>` : ''}
+                                <span style="font-size:18px;color:var(--vz-muted);">›</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('')}
+                <div class="vz-section-label is-muted">${esc(t('competitions'))}</div>
+                <div class="vz-comp-row" onclick="openTier('friendly')">
+                    <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                        <span class="vz-comp-badge" style="background:${friendly.color};">${esc(friendly.badge)}</span>
+                        <div style="min-width:0;"><div style="font-size:14.5px;font-weight:700;">${esc(getTierName('friendly'))}</div></div>
+                    </div>
+                    <span style="font-size:18px;color:var(--vz-muted);">›</span>
+                </div>
+            `;
+        }
+
+        function render() {
+            try {
+                document.documentElement.lang = state.lang;
+                document.body.classList.toggle('vz-light', state.theme === 'light');
+                document.getElementById('vz-lbl-all').textContent = t('navAll');
+                document.getElementById('vz-lbl-live').textContent = t('navLive');
+                document.getElementById('vz-lbl-fav').textContent = t('navFav');
+                document.getElementById('vz-lbl-championships').textContent = t('navChamp');
+                ['all', 'live', 'fav', 'championships'].forEach(id => {
+                    document.getElementById('vz-nav-' + id)?.classList.toggle('is-active', state.tab === id);
+                });
+                renderHeader();
+                const main = document.getElementById('vz-main');
+                if (!main) return;
+                if (state.tab === 'all') main.innerHTML = renderAllTab();
+                else if (state.tab === 'live') main.innerHTML = renderLiveTab();
+                else if (state.tab === 'fav') main.innerHTML = renderFavTab();
+                else main.innerHTML = renderChampionshipsTab();
+            } catch (err) {
+                console.error('Render error:', err);
+                const main = document.getElementById('vz-main');
+                if (main) {
+                    main.innerHTML = `<div style="padding:24px;text-align:center;color:var(--vz-muted);"><div style="margin-bottom:10px;font-size:13px;">Varzid: ${esc(err && err.message ? err.message : 'ошибка')}</div><button type="button" class="vz-btn-dark" onclick="resetAllData()">${esc(t('resetBtn'))}</button></div>`;
+                }
+            }
+        }
+
+        loadState();
+        render();
+    </script>
+</body>
+</html>
