@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="tj">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -285,22 +285,6 @@
             font-weight: 700;
             text-transform: uppercase;
         }
-        .vz-table-link-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 11px 12px;
-            border-radius: 10px;
-            background: var(--vz-card);
-            border: 1px solid var(--vz-border);
-            color: var(--vz-text);
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            width: 100%;
-            text-align: left;
-        }
         .vz-backdrop {
             position: fixed;
             inset: 0;
@@ -351,7 +335,7 @@
                     <circle cx="12" cy="12" r="9.5"></circle>
                     <polygon points="12 7.5 16.2 10.6 14.6 15.5 9.4 15.5 7.8 10.6"></polygon>
                 </svg>
-                <span id="vz-lbl-all">Матчи</span>
+                <span id="vz-lbl-all">Бозиҳо</span>
             </button>
             <button type="button" class="vz-nav-btn" id="vz-nav-live" onclick="goTab('live')">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
@@ -364,14 +348,14 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
                     <path d="M6 4.5A2 2 0 0 1 8 2.5h8a2 2 0 0 1 2 2v16.2a.5.5 0 0 1-.8.4L12 17.2l-5.2 3.9a.5.5 0 0 1-.8-.4V4.5Z"></path>
                 </svg>
-                <span id="vz-lbl-fav">Закладки</span>
+                <span id="vz-lbl-fav">Захираҳо</span>
             </button>
             <button type="button" class="vz-nav-btn" id="vz-nav-championships" onclick="goTab('championships')">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
                     <path d="M12 2.5 4.5 5.6v6c0 5 3.3 8.6 7.5 10 4.2-1.4 7.5-5 7.5-10v-6L12 2.5Z"></path>
                     <polyline points="9 12 11.2 14.2 15.4 9.8"></polyline>
                 </svg>
-                <span id="vz-lbl-championships">Чемпионаты</span>
+                <span id="vz-lbl-championships">Чемпионатҳо</span>
             </button>
         </nav>
     </div>
@@ -382,71 +366,86 @@
     <div class="vz-toast" id="vz-toast"></div>
 
     <script>
-        const STORAGE_KEY = 'varzid_app_v6';
+        const STORAGE_KEY = 'varzid_app_v8';
 
         // 4 regions + Товарищеские (no subtitle under Товарищеские)
         const TIERS = [
-            { id: 'gbao', nameRu: 'ГБАО', nameTj: 'ВМКБ', badge: 'ГБ', color: '#2563eb', hasTable: true },
-            { id: 'sughd', nameRu: 'Согд', nameTj: 'Суғд', badge: 'СГ', color: '#0ea5e9', hasTable: true },
-            { id: 'khatlon', nameRu: 'Хатлон', nameTj: 'Хатлон', badge: 'ХТ', color: '#e11d48', hasTable: true },
-            { id: 'rrp', nameRu: 'РРП', nameTj: 'НТМ', badge: 'РП', color: '#d97706', hasTable: true },
+            { id: 'gbao', nameRu: 'ГБАО', nameTj: 'ГБАО', badge: 'ГБ', color: '#0ea5e9', hasTable: true },
+            { id: 'sughd', nameRu: 'Согд', nameTj: 'Суғд', badge: 'СГ', color: '#d97706', hasTable: true },
+            { id: 'khatlon', nameRu: 'Хатлон', nameTj: 'Хатлон', badge: 'ХТ', color: '#15803d', hasTable: true },
+            { id: 'rrp', nameRu: 'РРП', nameTj: 'НТ', badge: 'НТ', color: '#7c3aed', hasTable: true },
             { id: 'friendly', nameRu: 'Товарищеские', nameTj: 'Бозиҳои дӯстона', badge: 'ТР', color: '#15803d', hasTable: false }
         ];
 
-        const VALID_TIER_IDS = new Set(TIERS.map(t => t.id));
+        const REGION_TIERS = TIERS.filter(tier => tier.hasTable);
+        const VALID_TIER_IDS = new Set(TIERS.map(tier => tier.id));
 
         const I18N = {
-            ru: {
-                sub: 'дворовый футбол',
-                navAll: 'Матчи', navLive: 'Онлайн', navFav: 'Закладки', navChamp: 'Чемпионаты',
-                today: 'СЕГОДНЯ', yesterday: 'ВЧЕРА', tomorrow: 'ЗАВТРА',
-                days: ['ВС', 'ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ'],
-                regions: 'РЕГИОНЫ',
-                competitions: 'СОРЕВНОВАНИЯ',
-                filterAll: 'Все матчи', filterLive: 'Онлайн',
-                emptyFavTitle: 'Добавьте первую команду',
-                emptyFavDesc: 'Все матчи команд из закладок в одном месте.',
-                searchBtn: 'ПОИСК', searchPh: 'Поиск команды...', close: 'Закрыть', back: 'Назад',
-                saved: 'Сохранено', empty: 'Нет матчей', noLive: 'Сейчас нет матчей онлайн',
-                halftime: 'Перерыв', finished: 'Завершён', upcoming: 'Скоро',
-                standings: 'Таблица', tableBtn: 'Таблица',
-                team: 'Команда', p: 'И', w: 'В', d: 'Н', l: 'П', pts: 'О',
-                addClub: 'Добавить / изменить команду', clubPh: 'Название команды',
-                areaPh: 'Город / район', regionLbl: 'Регион', ptsPh: 'Бонус', addBtn: 'Сохранить команду',
-                addMatch: 'Новый матч', homePh: 'Хозяева', awayPh: 'Гости',
-                scoreTimePh: '2 : 1 или 19:00', createBtn: 'Создать матч',
-                saveBtn: 'Сохранить', deleteBtn: 'Удалить', editMatch: 'Матч',
-                manageMatches: 'Управление матчами',
-                menuTitle: 'Меню', adminTitle: 'Админ',
-                adminDesc: 'Единый центр управления: матчи, счёт, статус и команды по регионам.',
-                langLbl: 'Язык / Забон', themeLbl: 'Тема оформления',
-                dark: 'Тёмная', light: 'Светлая', resetBtn: 'Сбросить данные'
-            },
             tj: {
                 sub: 'дворовый футбол',
                 navAll: 'Бозиҳо', navLive: 'Онлайн', navFav: 'Захираҳо', navChamp: 'Чемпионатҳо',
                 today: 'ИМРӮЗ', yesterday: 'ДИРӮЗ', tomorrow: 'ПАГОҲ',
                 days: ['ЯШ', 'ДШ', 'СШ', 'ЧШ', 'ПШ', 'ҶМ', 'ШБ'],
-                regions: 'МИНТАҚАҲО',
-                competitions: 'МУСОБИҚАҲО',
+                regions: 'МИНТАҚАҲО', districts: 'НОҲИЯҲО', competitions: 'МУСОБИҚАҲО',
                 filterAll: 'Ҳамаи бозиҳо', filterLive: 'Онлайн',
                 emptyFavTitle: 'Аввалин дастаро илова кунед',
                 emptyFavDesc: 'Ҳамаи бозиҳои дастаҳои захирашуда дар як ҷо.',
                 searchBtn: 'ҶУСТУҶӮ', searchPh: 'Ҷустуҷӯи даста...', close: 'Пӯшидан', back: 'Бозгашт',
                 saved: 'Сабт шуд', empty: 'Бозӣ нест', noLive: 'Ҳоло ягон бозии онлайн нест',
+                noDistricts: 'Ноҳияҳо ҳоло илова нашудаанд', noTeams: 'Дастаҳо ҳоло нестанд',
                 halftime: 'Танаффус', finished: 'Ба охир расид', upcoming: 'Ба наздикӣ',
-                standings: 'Таблица', tableBtn: 'Таблица',
-                team: 'Даста', p: 'Б', w: 'Ғ', d: 'М', l: 'Бх', pts: 'Х',
-                addClub: 'Илова / тағйири даста', clubPh: 'Номи даста',
-                areaPh: 'Шаҳр / ноҳия', regionLbl: 'Минтақа', ptsPh: 'Бонус', addBtn: 'Сабти даста',
+                standings: 'Таблица', team: 'Даста', p: 'Б', w: 'Ғ', d: 'М', l: 'Бх', pts: 'Х',
+                allDistricts: 'Ҳамаи ноҳияҳо',
+                addClub: 'Илова / тағйири даста', clubPh: 'Номи даста', areaPh: 'Шаҳр / ҷамоат',
+                districtLbl: 'Ноҳия', ptsPh: 'Бонус', addBtn: 'Сабти даста',
                 addMatch: 'Бозии нав', homePh: 'Мизбон', awayPh: 'Меҳмон',
                 scoreTimePh: '2 : 1 ё 19:00', createBtn: 'Сохтани бозӣ',
                 saveBtn: 'Сабт', deleteBtn: 'Нест кардан', editMatch: 'Бозӣ',
-                manageMatches: 'Идоракунии бозиҳо',
-                menuTitle: 'Меню', adminTitle: 'Админ',
-                adminDesc: 'Маркази ягонаи идоракунӣ: бозиҳо, ҳисоб, ҳолат ва дастаҳо аз рӯи минтақаҳо.',
-                langLbl: 'Язык / Забон', themeLbl: 'Намуди зоҳирӣ',
-                dark: 'Торик', light: 'Равшан', resetBtn: 'Тоза кардани маълумот'
+                manageMatches: 'Идоракунии бозиҳо', menuTitle: 'Меню', adminTitle: 'Админ',
+                roleLbl: 'Нақш / Вуруд', roleSuper: 'Админи асосӣ', roleRegion: 'Админи минтақа', roleDistrict: 'Админи ноҳия',
+                regAdmins: 'Администраторони минтақавӣ', distAdmins: 'Ноҳияҳо ва админи ноҳияҳо',
+                addDistrict: 'Илова кардани ноҳия', districtPh: 'Номи ноҳия',
+                adminNamePh: 'Номи админ', adminLoginPh: 'Логин', assignBtn: 'Таъин кардан',
+                adminDesc: 'Низоми 3-сатҳаи идоракунӣ: Админи асосӣ → Минтақа → Ноҳия.',
+                langLbl: 'Забон / Язык', themeLbl: 'Намуди зоҳирӣ',
+                dark: 'Торик', light: 'Равшан', resetBtn: 'Тоза кардани маълумот',
+                scopeAll: 'Дастрасӣ: ҳамаи 4 минтақа ва бозиҳои дӯстона',
+                scopeRegion: 'Дастрасӣ танҳо ба минтақаи:',
+                scopeDistrict: 'Дастрасӣ танҳо ба ноҳияи:',
+                noDistrictAssigned: 'Ноҳия таъин нашудааст. Аз номи админи минтақа ё асосӣ ноҳия илова кунед.'
+            },
+            ru: {
+                sub: 'дворовый футбол',
+                navAll: 'Матчи', navLive: 'Онлайн', navFav: 'Закладки', navChamp: 'Чемпионаты',
+                today: 'СЕГОДНЯ', yesterday: 'ВЧЕРА', tomorrow: 'ЗАВТРА',
+                days: ['ВС', 'ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ'],
+                regions: 'РЕГИОНЫ', districts: 'РАЙОНЫ', competitions: 'СОРЕВНОВАНИЯ',
+                filterAll: 'Все матчи', filterLive: 'Онлайн',
+                emptyFavTitle: 'Добавьте первую команду',
+                emptyFavDesc: 'Все матчи команд из закладок в одном месте.',
+                searchBtn: 'ПОИСК', searchPh: 'Поиск команды...', close: 'Закрыть', back: 'Назад',
+                saved: 'Сохранено', empty: 'Нет матчей', noLive: 'Сейчас нет матчей онлайн',
+                noDistricts: 'Районы пока не добавлены', noTeams: 'Команд пока нет',
+                halftime: 'Перерыв', finished: 'Завершён', upcoming: 'Скоро',
+                standings: 'Таблица', team: 'Команда', p: 'И', w: 'В', d: 'Н', l: 'П', pts: 'О',
+                allDistricts: 'Все районы',
+                addClub: 'Добавить / изменить команду', clubPh: 'Название команды', areaPh: 'Город / посёлок',
+                districtLbl: 'Район', ptsPh: 'Бонус', addBtn: 'Сохранить команду',
+                addMatch: 'Новый матч', homePh: 'Хозяева', awayPh: 'Гости',
+                scoreTimePh: '2 : 1 или 19:00', createBtn: 'Создать матч',
+                saveBtn: 'Сохранить', deleteBtn: 'Удалить', editMatch: 'Матч',
+                manageMatches: 'Управление матчами', menuTitle: 'Меню', adminTitle: 'Админ',
+                roleLbl: 'Роль / Вход', roleSuper: 'Главный админ', roleRegion: 'Админ региона', roleDistrict: 'Админ района',
+                regAdmins: 'Региональные администраторы', distAdmins: 'Районы и админы районов',
+                addDistrict: 'Добавить район', districtPh: 'Название района',
+                adminNamePh: 'Имя админа', adminLoginPh: 'Логин', assignBtn: 'Назначить',
+                adminDesc: '3-уровневая система управления: Главный админ → Регион → Район.',
+                langLbl: 'Язык / Забон', themeLbl: 'Тема оформления',
+                dark: 'Тёмная', light: 'Светлая', resetBtn: 'Сбросить данные',
+                scopeAll: 'Доступ: все 4 региона и товарищеские матчи',
+                scopeRegion: 'Доступ только к региону:',
+                scopeDistrict: 'Доступ только к району:',
+                noDistrictAssigned: 'Район не назначен. Добавьте район от имени админа региона или главного админа.'
             }
         };
 
@@ -476,59 +475,64 @@
             };
         }
 
+        const SEED_REGIONAL_ADMINS = [
+            { id: 'ra_gbao', regionId: 'gbao', name: 'Шерзод', login: 'gbao_admin' },
+            { id: 'ra_sughd', regionId: 'sughd', name: 'Фаридун', login: 'sughd_admin' },
+            { id: 'ra_khatlon', regionId: 'khatlon', name: 'Рустам', login: 'khatlon_admin' },
+            { id: 'ra_rrp', regionId: 'rrp', name: 'Комрон', login: 'rrp_admin' }
+        ];
+
+        const SEED_DISTRICTS = [
+            { id: 'd_khorog', regionId: 'gbao', name: 'Хорог', adminName: 'Азиз', adminLogin: 'khorog_adm' },
+            { id: 'd_khujand', regionId: 'sughd', name: 'Худжанд', adminName: 'Далер', adminLogin: 'khujand_adm' },
+            { id: 'd_bokhtar', regionId: 'khatlon', name: 'Бохтар', adminName: 'Фирдавс', adminLogin: 'bokhtar_adm' },
+            { id: 'd_gissar', regionId: 'rrp', name: 'Гиссар', adminName: 'Бахтиёр', adminLogin: 'gissar_adm' }
+        ];
+
         const SEED_CLUBS = [
-            { id: 'c_1', sid: 'gbao', name: 'ФК Хорог', area: 'Хорог', bonusPts: 0 },
-            { id: 'c_2', sid: 'gbao', name: 'ФК Ишкашим', area: 'Ишкашим', bonusPts: 0 },
-            { id: 'c_3', sid: 'sughd', name: 'ФК Худжанд', area: 'Худжанд', bonusPts: 0 },
-            { id: 'c_4', sid: 'sughd', name: 'ФК Истаравшан', area: 'Истаравшан', bonusPts: 0 },
-            { id: 'c_5', sid: 'khatlon', name: 'ФК Бохтар', area: 'Бохтар', bonusPts: 0 },
-            { id: 'c_6', sid: 'khatlon', name: 'ФК Куляб', area: 'Куляб', bonusPts: 0 },
-            { id: 'c_7', sid: 'rrp', name: 'ФК Гиссар', area: 'Гиссар', bonusPts: 0 },
-            { id: 'c_8', sid: 'rrp', name: 'ФК Вахдат', area: 'Вахдат', bonusPts: 0 }
+            { id: 'c_1', sid: 'gbao', districtId: 'd_khorog', name: 'ФК Хорог', area: 'Хорог', bonusPts: 0 },
+            { id: 'c_2', sid: 'sughd', districtId: 'd_khujand', name: 'ФК Худжанд', area: 'Худжанд', bonusPts: 0 },
+            { id: 'c_3', sid: 'khatlon', districtId: 'd_bokhtar', name: 'ФК Бохтар', area: 'Бохтар', bonusPts: 0 },
+            { id: 'c_4', sid: 'rrp', districtId: 'd_gissar', name: 'ФК Гиссар', area: 'Гиссар', bonusPts: 0 }
         ];
 
         function makeSeedMatches() {
             const today = todayIso();
             const yesterday = addDaysIso(today, -1);
             return [
-                { id: 'm_1', sid: 'gbao', home: 'ФК Хорог', away: 'ФК Ишкашим', date: today, time: '16:00', score: '2 : 1', status: 'ONLINE', minute: "34'" },
-                { id: 'm_2', sid: 'sughd', home: 'ФК Худжанд', away: 'ФК Истаравшан', date: today, time: '17:30', score: '1 : 0', status: 'UP', minute: '' },
-                { id: 'm_3', sid: 'khatlon', home: 'ФК Бохтар', away: 'ФК Куляб', date: today, time: '18:00', score: '0 : 0', status: 'UP', minute: '' },
-                { id: 'm_4', sid: 'rrp', home: 'ФК Гиссар', away: 'ФК Вахдат', date: today, time: '19:00', score: '2 : 2', status: 'UP', minute: '' },
-                { id: 'm_5', sid: 'friendly', home: 'ФК Хорог', away: 'ФК Бохтар', date: today, time: '20:00', score: '1 : 1', status: 'UP', minute: '' },
-                { id: 'm_6', sid: 'gbao', home: 'ФК Ишкашим', away: 'ФК Хорог', date: yesterday, time: '16:00', score: '0 : 2', status: 'FT', minute: '' },
-                { id: 'm_7', sid: 'sughd', home: 'ФК Истаравшан', away: 'ФК Худжанд', date: yesterday, time: '16:30', score: '1 : 1', status: 'FT', minute: '' },
-                { id: 'm_8', sid: 'khatlon', home: 'ФК Куляб', away: 'ФК Бохтар', date: yesterday, time: '17:00', score: '3 : 1', status: 'FT', minute: '' },
-                { id: 'm_9', sid: 'rrp', home: 'ФК Вахдат', away: 'ФК Гиссар', date: yesterday, time: '17:30', score: '1 : 2', status: 'FT', minute: '' },
-                { id: 'm_10', sid: 'friendly', home: 'ФК Худжанд', away: 'ФК Гиссар', date: yesterday, time: '18:30', score: '2 : 0', status: 'FT', minute: '' }
+                { id: 'm_1', sid: 'khatlon', districtId: 'd_bokhtar', home: 'ФК Бохтар', away: 'ФК Куляб', date: today, time: '17:00', score: '2 : 1', status: 'ONLINE', minute: "34'" },
+                { id: 'm_2', sid: 'sughd', districtId: 'd_khujand', home: 'ФК Худжанд', away: 'ФК Истаравшан', date: today, time: '18:30', score: '1 : 0', status: 'UP', minute: '' },
+                { id: 'm_3', sid: 'friendly', districtId: '', home: 'ФК Хорог', away: 'ФК Гиссар', date: yesterday, time: '16:30', score: '2 : 2', status: 'FT', minute: '' }
             ];
         }
 
         const state = {
-            lang: 'ru',
+            lang: 'tj',
             theme: 'dark',
             tab: 'all',
             selectedDate: todayIso(),
             expandedTiers: { gbao: true, sughd: true, khatlon: true, rrp: true, friendly: true },
             favFilter: 'all',
             openedTier: null,
+            selectedDistrictFilter: 'all',
+            adminSession: { role: 'super', regionId: 'khatlon', districtId: 'd_bokhtar' },
+            regionalAdmins: [],
+            districts: [],
             favs: [],
             clubs: [],
             matches: []
         };
 
-        function t(k) { return (I18N[state.lang] || I18N.ru)[k] ?? k; }
-
+        function t(k) { return (I18N[state.lang] || I18N.tj)[k] ?? k; }
         function esc(s) {
             return String(s ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
-
-        function getTier(sid) { return TIERS.find(x => x.id === sid) || TIERS[0]; }
-        function getTierName(sid) { const tr = getTier(sid); return state.lang === 'tj' ? tr.nameTj : tr.nameRu; }
+        function getTier(sid) { return TIERS.find(x => x.id === sid) || TIERS[4]; }
+        function getTierName(sid) { const tr = getTier(sid); return state.lang === 'ru' ? tr.nameRu : tr.nameTj; }
+        function getDistrict(id) { return state.districts.find(d => d.id === id) || null; }
+        function getDistrictName(id) { const d = getDistrict(id); return d ? d.name : ''; }
 
         function toast(msg) {
             const el = document.getElementById('vz-toast');
@@ -550,7 +554,10 @@
                     theme: state.theme,
                     favs: state.favs,
                     clubs: state.clubs,
-                    matches: state.matches
+                    matches: state.matches,
+                    districts: state.districts,
+                    regionalAdmins: state.regionalAdmins,
+                    adminSession: state.adminSession
                 }));
             } catch (_) {}
         }
@@ -564,35 +571,51 @@
                         if (d.lang === 'ru' || d.lang === 'tj') state.lang = d.lang;
                         if (d.theme === 'dark' || d.theme === 'light') state.theme = d.theme;
                         if (Array.isArray(d.favs)) state.favs = d.favs.filter(x => typeof x === 'string');
+                        if (Array.isArray(d.regionalAdmins)) state.regionalAdmins = d.regionalAdmins.filter(a => a && a.regionId && a.name);
+                        if (Array.isArray(d.districts)) state.districts = d.districts.filter(dt => dt && dt.id && dt.name && VALID_TIER_IDS.has(dt.regionId));
                         if (Array.isArray(d.clubs)) {
                             state.clubs = d.clubs
                                 .filter(c => c && typeof c.name === 'string')
-                                .map(c => ({ ...c, sid: VALID_TIER_IDS.has(c.sid) ? c.sid : 'friendly' }));
+                                .map(c => ({ ...c, sid: VALID_TIER_IDS.has(c.sid) ? c.sid : 'friendly', districtId: c.districtId || '' }));
                         }
                         if (Array.isArray(d.matches)) {
                             state.matches = d.matches
                                 .filter(m => m && typeof m.home === 'string' && typeof m.away === 'string')
-                                .map(m => ({ ...m, sid: VALID_TIER_IDS.has(m.sid) ? m.sid : 'friendly' }));
+                                .map(m => ({ ...m, sid: VALID_TIER_IDS.has(m.sid) ? m.sid : 'friendly', districtId: m.districtId || '' }));
+                        }
+                        if (d.adminSession && typeof d.adminSession === 'object') {
+                            const role = ['super', 'region', 'district'].includes(d.adminSession.role) ? d.adminSession.role : 'super';
+                            state.adminSession = {
+                                role,
+                                regionId: REGION_TIERS.some(r => r.id === d.adminSession.regionId) ? d.adminSession.regionId : 'khatlon',
+                                districtId: d.adminSession.districtId || ''
+                            };
                         }
                     }
                 }
             } catch (_) {}
+            if (!state.regionalAdmins.length) state.regionalAdmins = SEED_REGIONAL_ADMINS.map(a => ({ ...a }));
+            if (!state.districts.length) state.districts = SEED_DISTRICTS.map(d => ({ ...d }));
             if (!state.clubs.length) state.clubs = SEED_CLUBS.map(c => ({ ...c }));
             if (!state.matches.length) state.matches = makeSeedMatches();
+            if (!state.adminSession.districtId && state.districts.length) {
+                state.adminSession.districtId = state.districts[0].id;
+            }
             saveState();
         }
 
-        // Compute standings table (3 pts win, 1 draw, 0 loss) for any region
-        function computeRegionStandings(sid) {
+        function computeRegionStandings(sid, districtFilter) {
             const map = new Map();
+            const filterDist = districtFilter && districtFilter !== 'all' ? districtFilter : null;
+
             state.clubs
-                .filter(c => c.sid === sid)
+                .filter(c => c.sid === sid && (!filterDist || c.districtId === filterDist))
                 .forEach(c => {
-                    map.set(c.name, { name: c.name, area: c.area || '', p: 0, w: 0, d: 0, l: 0, pts: Number(c.bonusPts || 0) });
+                    map.set(c.name, { name: c.name, area: c.area || getDistrictName(c.districtId), p: 0, w: 0, d: 0, l: 0, pts: Number(c.bonusPts || 0) });
                 });
 
             state.matches
-                .filter(m => m.sid === sid && m.status === 'FT')
+                .filter(m => m.sid === sid && m.status === 'FT' && (!filterDist || m.districtId === filterDist))
                 .forEach(m => {
                     const parts = String(m.score || '0 : 0').split(':').map(n => parseInt(n.trim(), 10));
                     if (Number.isNaN(parts[0]) || Number.isNaN(parts[1])) return;
@@ -600,47 +623,26 @@
                     if (!map.has(m.away)) map.set(m.away, { name: m.away, area: '', p: 0, w: 0, d: 0, l: 0, pts: 0 });
                     const home = map.get(m.home);
                     const away = map.get(m.away);
-                    home.p++;
-                    away.p++;
-                    if (parts[0] > parts[1]) {
-                        home.w++;
-                        home.pts += 3;
-                        away.l++;
-                    } else if (parts[0] < parts[1]) {
-                        away.w++;
-                        away.pts += 3;
-                        home.l++;
-                    } else {
-                        home.d++;
-                        home.pts += 1;
-                        away.d++;
-                        away.pts += 1;
-                    }
+                    home.p++; away.p++;
+                    if (parts[0] > parts[1]) { home.w++; home.pts += 3; away.l++; }
+                    else if (parts[0] < parts[1]) { away.w++; away.pts += 3; home.l++; }
+                    else { home.d++; home.pts += 1; away.d++; away.pts += 1; }
                 });
 
-            return [...map.values()].sort((a, b) =>
-                (b.pts - a.pts) ||
-                (b.w - a.w) ||
-                a.name.localeCompare(b.name)
-            );
+            return [...map.values()].sort((a, b) => (b.pts - a.pts) || (b.w - a.w) || a.name.localeCompare(b.name));
         }
 
         function isMatchFav(m) { return state.favs.includes(m.home) || state.favs.includes(m.away); }
-
         function toggleFav(name) {
             const idx = state.favs.indexOf(name);
-            if (idx >= 0) state.favs.splice(idx, 1);
-            else state.favs.push(name);
-            saveState();
-            render();
-            toast(t('saved'));
+            if (idx >= 0) state.favs.splice(idx, 1); else state.favs.push(name);
+            saveState(); render(); toast(t('saved'));
         }
-
         function goTab(tab) { state.tab = tab; state.openedTier = null; render(); }
         function shiftDate(d) { state.selectedDate = addDaysIso(state.selectedDate, d); render(); }
         function goToday() { state.selectedDate = todayIso(); render(); }
         function toggleTierExpand(sid) { state.expandedTiers[sid] = !state.expandedTiers[sid]; render(); }
-        function openTier(sid) { state.tab = 'championships'; state.openedTier = sid; render(); }
+        function openTier(sid) { state.tab = 'championships'; state.openedTier = sid; state.selectedDistrictFilter = 'all'; render(); }
         function setLang(l) { state.lang = l; saveState(); render(); openMenuModal(); }
         function setTheme(th) { state.theme = th; saveState(); render(); openMenuModal(); }
         function closeModal() { document.getElementById('vz-backdrop').classList.remove('is-open'); }
@@ -648,28 +650,25 @@
 
         function resetAllData() {
             try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+            state.regionalAdmins = SEED_REGIONAL_ADMINS.map(a => ({ ...a }));
+            state.districts = SEED_DISTRICTS.map(d => ({ ...d }));
             state.clubs = SEED_CLUBS.map(c => ({ ...c }));
             state.matches = makeSeedMatches();
             state.favs = [];
-            saveState();
-            closeModal();
-            render();
-            toast(t('saved'));
+            state.adminSession = { role: 'super', regionId: 'khatlon', districtId: state.districts[0]?.id || '' };
+            saveState(); closeModal(); render(); toast(t('saved'));
         }
 
         function openMatchModal(id) {
             const m = state.matches.find(x => x.id === id);
             if (!m) return;
-            const tier = getTier(m.sid);
             const sc = String(m.score || '0 : 0').split(':').map(x => x.trim());
             const isLive = m.status === 'ONLINE';
-            const statusLabel = isLive
-                ? (m.minute === 'Перерыв' ? t('halftime') : (m.minute || t('navLive')))
-                : (m.status === 'FT' ? t('finished') : (m.time || t('upcoming')));
-
+            const statusLabel = isLive ? (m.minute === 'Перерыв' ? t('halftime') : (m.minute || t('navLive'))) : (m.status === 'FT' ? t('finished') : (m.time || t('upcoming')));
+            const distLabel = m.districtId ? ` · ${getDistrictName(m.districtId)}` : '';
             document.getElementById('vz-modal').innerHTML = `
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-                    <strong style="font-size:14px;">${esc(t('editMatch'))} · ${esc(getTierName(m.sid))}</strong>
+                    <strong style="font-size:14px;">${esc(t('editMatch'))} · ${esc(getTierName(m.sid))}${esc(distLabel)}</strong>
                     <button type="button" class="vz-btn-dark" style="height:32px;padding:0 10px;" onclick="closeModal()">${esc(t('close'))}</button>
                 </div>
                 <div style="padding:14px;border-radius:10px;background:var(--vz-card-alt);border:1px solid var(--vz-border);">
@@ -681,15 +680,7 @@
                         <span style="font-size:15px;font-weight:800;">${esc(m.away)}</span>
                         <span style="font-size:16px;font-weight:900;color:${isLive ? 'var(--vz-red)' : 'var(--vz-text)'};">${esc(sc[1] ?? '0')}</span>
                     </div>
-                    <div style="font-size:11.5px;font-weight:700;color:${isLive ? 'var(--vz-red)' : 'var(--vz-muted)'};margin-bottom:${tier.hasTable ? '10px' : '0'};">
-                        ${esc(statusLabel)} · ${esc(m.date || '')}
-                    </div>
-                    ${tier.hasTable ? `
-                        <button type="button" class="vz-table-link-row" onclick="closeModal();openTier('${esc(m.sid)}');">
-                            <span>${esc(t('tableBtn'))}: ${esc(getTierName(m.sid))}</span>
-                            <span style="font-size:16px;font-weight:800;color:var(--vz-gold);">›</span>
-                        </button>
-                    ` : ''}
+                    <div style="font-size:11.5px;font-weight:700;color:${isLive ? 'var(--vz-red)' : 'var(--vz-muted)'};">${esc(statusLabel)} · ${esc(m.date || '')}</div>
                 </div>
             `;
             document.getElementById('vz-backdrop').classList.add('is-open');
@@ -708,8 +699,8 @@
                     <div>
                         <div style="font-size:12px;color:var(--vz-muted);margin-bottom:6px;font-weight:700;">${esc(t('langLbl'))}</div>
                         <div style="display:flex;gap:8px;">
-                            <button type="button" class="${state.lang === 'ru' ? 'vz-btn-red' : 'vz-btn-dark'}" style="flex:1;" onclick="setLang('ru')">Ru</button>
                             <button type="button" class="${state.lang === 'tj' ? 'vz-btn-red' : 'vz-btn-dark'}" style="flex:1;" onclick="setLang('tj')">Tj</button>
+                            <button type="button" class="${state.lang === 'ru' ? 'vz-btn-red' : 'vz-btn-dark'}" style="flex:1;" onclick="setLang('ru')">Ru</button>
                         </div>
                     </div>
                     <div>
@@ -725,7 +716,48 @@
             document.getElementById('vz-backdrop').classList.add('is-open');
         }
 
+        function setAdminRole(role) {
+            state.adminSession.role = role;
+            if (role === 'region' && !REGION_TIERS.some(r => r.id === state.adminSession.regionId)) state.adminSession.regionId = 'khatlon';
+            if (role === 'district' && !getDistrict(state.adminSession.districtId)) state.adminSession.districtId = state.districts[0]?.id || '';
+            saveState(); openAdminPanel();
+        }
+        function setAdminRegion(regionId) { state.adminSession.regionId = regionId; saveState(); openAdminPanel(); }
+        function setAdminDistrict(districtId) {
+            state.adminSession.districtId = districtId;
+            const d = getDistrict(districtId);
+            if (d) state.adminSession.regionId = d.regionId;
+            saveState(); openAdminPanel();
+        }
+
         function openAdminPanel() {
+            const role = state.adminSession.role || 'super';
+            const activeRegionId = state.adminSession.regionId || 'khatlon';
+            const activeDistrict = getDistrict(state.adminSession.districtId);
+            const activeDistrictId = activeDistrict ? activeDistrict.id : '';
+
+            const scopeBanner = role === 'super' ? t('scopeAll')
+                : role === 'region' ? `${t('scopeRegion')} ${getTierName(activeRegionId)}`
+                : `${t('scopeDistrict')} ${activeDistrict ? `${activeDistrict.name} (${getTierName(activeDistrict.regionId)})` : '—'}`;
+
+            const allowedMatchTiers = role === 'super' ? TIERS
+                : role === 'region' ? [getTier(activeRegionId)]
+                : activeDistrict ? [getTier(activeDistrict.regionId)] : [];
+
+            const allowedDistricts = role === 'super' ? state.districts
+                : role === 'region' ? state.districts.filter(d => d.regionId === activeRegionId)
+                : activeDistrict ? [activeDistrict] : [];
+
+            const allowedClubs = role === 'super' ? state.clubs
+                : role === 'region' ? state.clubs.filter(c => c.sid === activeRegionId)
+                : activeDistrict ? state.clubs.filter(c => c.districtId === activeDistrict.id) : [];
+
+            const allowedMatches = role === 'super' ? state.matches
+                : role === 'region' ? state.matches.filter(m => m.sid === activeRegionId)
+                : activeDistrict ? state.matches.filter(m => m.districtId === activeDistrict.id || allowedClubs.some(c => c.name === m.home || c.name === m.away)) : [];
+
+            const canManage = role !== 'district' || Boolean(activeDistrict);
+
             document.getElementById('vz-modal').innerHTML = `
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
                     <button type="button" class="vz-btn-dark" style="height:32px;padding:0 10px;font-size:12px;" onclick="openMenuModal()">← ${esc(t('back'))}</button>
@@ -733,126 +765,173 @@
                     <button type="button" class="vz-btn-dark" style="height:32px;padding:0 10px;" onclick="closeModal()">${esc(t('close'))}</button>
                 </div>
                 <div style="display:grid;gap:12px;">
-                    <div style="font-size:12px;color:var(--vz-muted);line-height:1.4;">${esc(t('adminDesc'))}</div>
-                    <div style="border-top:1px solid var(--vz-border);padding-top:10px;display:grid;gap:8px;">
-                        <strong style="font-size:12.5px;">${esc(t('addMatch'))}</strong>
-                        <select id="vz-adm-sid" class="vz-select">
-                            ${TIERS.map(tier => `<option value="${esc(tier.id)}">${esc(getTierName(tier.id))}</option>`).join('')}
-                        </select>
-                        <input id="vz-adm-home" class="vz-input" placeholder="${esc(t('homePh'))}">
-                        <input id="vz-adm-away" class="vz-input" placeholder="${esc(t('awayPh'))}">
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                            <select id="vz-adm-status" class="vz-select">
-                                <option value="UP">UP</option>
-                                <option value="ONLINE">ONLINE</option>
-                                <option value="FT">FT</option>
-                            </select>
-                            <input id="vz-adm-val" class="vz-input" placeholder="${esc(t('scoreTimePh'))}">
+                    <div style="font-size:11.5px;color:var(--vz-muted);line-height:1.4;">${esc(t('adminDesc'))}</div>
+                    <div style="padding:10px;border-radius:10px;background:var(--vz-card-alt);border:1px solid var(--vz-border);display:grid;gap:8px;">
+                        <div style="font-size:11px;font-weight:800;color:var(--vz-gold);text-transform:uppercase;">${esc(t('roleLbl'))}</div>
+                        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+                            <button type="button" class="${role === 'super' ? 'vz-btn-red' : 'vz-btn-dark'}" style="height:34px;font-size:10.5px;padding:0 4px;" onclick="setAdminRole('super')">${esc(t('roleSuper'))}</button>
+                            <button type="button" class="${role === 'region' ? 'vz-btn-red' : 'vz-btn-dark'}" style="height:34px;font-size:10.5px;padding:0 4px;" onclick="setAdminRole('region')">${esc(t('roleRegion'))}</button>
+                            <button type="button" class="${role === 'district' ? 'vz-btn-red' : 'vz-btn-dark'}" style="height:34px;font-size:10.5px;padding:0 4px;" onclick="setAdminRole('district')">${esc(t('roleDistrict'))}</button>
                         </div>
-                        <button type="button" class="vz-btn-red" onclick="adminCreateMatch()">${esc(t('createBtn'))}</button>
+                        ${role === 'region' ? `<select class="vz-select" style="height:36px;" onchange="setAdminRegion(this.value)">${REGION_TIERS.map(r => `<option value="${esc(r.id)}" ${activeRegionId === r.id ? 'selected' : ''}>${esc(getTierName(r.id))}</option>`).join('')}</select>` : ''}
+                        ${role === 'district' ? `<select class="vz-select" style="height:36px;" onchange="setAdminDistrict(this.value)">${state.districts.length ? state.districts.map(d => `<option value="${esc(d.id)}" ${activeDistrictId === d.id ? 'selected' : ''}>${esc(d.name)} (${esc(getTierName(d.regionId))})</option>`).join('') : `<option value="">${esc(t('noDistricts'))}</option>`}</select>` : ''}
+                        <div style="font-size:11px;color:var(--vz-muted);font-weight:600;">${esc(scopeBanner)}</div>
                     </div>
-                    <div style="border-top:1px solid var(--vz-border);padding-top:10px;display:grid;gap:8px;">
-                        <strong style="font-size:12.5px;">${esc(t('addClub'))}</strong>
-                        <select id="vz-adm-club-sid" class="vz-select">
-                            ${TIERS.map(tier => `<option value="${esc(tier.id)}">${esc(getTierName(tier.id))}</option>`).join('')}
-                        </select>
-                        <input id="vz-adm-club" class="vz-input" placeholder="${esc(t('clubPh'))}">
-                        <div style="display:grid;grid-template-columns:1fr 84px;gap:8px;">
-                            <input id="vz-adm-area" class="vz-input" placeholder="${esc(t('areaPh'))}">
-                            <input id="vz-adm-pts" class="vz-input" type="number" value="0" placeholder="${esc(t('ptsPh'))}">
-                        </div>
-                        <button type="button" class="vz-btn-green" onclick="adminSaveClub()">${esc(t('addBtn'))}</button>
-                    </div>
-                    <div style="border-top:1px solid var(--vz-border);padding-top:10px;display:grid;gap:8px;">
-                        <strong style="font-size:12.5px;">${esc(t('manageMatches'))} (${state.matches.length})</strong>
-                        ${state.matches.map(m => `
-                            <div style="padding:10px;border-radius:10px;background:var(--vz-card-alt);border:1px solid var(--vz-border);display:grid;gap:6px;">
-                                <div style="font-size:12.5px;font-weight:800;">${esc(m.home)} — ${esc(m.away)} <span style="color:var(--vz-muted);font-weight:600;">(${esc(getTierName(m.sid))})</span></div>
-                                <div style="display:grid;grid-template-columns:1fr 1fr 70px;gap:6px;">
-                                    <input id="vz-es-${esc(m.id)}" class="vz-input" style="height:34px;font-size:12px;" value="${esc(m.score || '0 : 0')}">
-                                    <select id="vz-est-${esc(m.id)}" class="vz-select" style="height:34px;font-size:12px;">
-                                        <option value="UP" ${m.status === 'UP' ? 'selected' : ''}>UP</option>
-                                        <option value="ONLINE" ${m.status === 'ONLINE' ? 'selected' : ''}>ONLINE</option>
-                                        <option value="FT" ${m.status === 'FT' ? 'selected' : ''}>FT</option>
-                                    </select>
-                                    <input id="vz-em-${esc(m.id)}" class="vz-input" style="height:34px;font-size:12px;" value="${esc(m.minute || '')}" placeholder="64'">
-                                </div>
-                                <div style="display:flex;gap:6px;">
-                                    <button type="button" class="vz-btn-green" style="flex:1;height:32px;font-size:12px;" onclick="adminUpdateMatch('${esc(m.id)}')">${esc(t('saveBtn'))}</button>
-                                    <button type="button" class="vz-btn-red" style="height:32px;font-size:12px;" onclick="adminDeleteMatch('${esc(m.id)}')">${esc(t('deleteBtn'))}</button>
-                                </div>
+
+                    ${role === 'super' ? `
+                        <div style="border-top:1px solid var(--vz-border);padding-top:10px;display:grid;gap:8px;">
+                            <strong style="font-size:12.5px;">${esc(t('regAdmins'))}</strong>
+                            ${state.regionalAdmins.map(a => `<div style="padding:8px 10px;border-radius:8px;background:var(--vz-card-alt);border:1px solid var(--vz-border);display:flex;align-items:center;justify-content:space-between;font-size:12px;"><div><strong>${esc(a.name)}</strong> <span style="color:var(--vz-muted);">(@${esc(a.login)})</span><div style="font-size:10.5px;color:var(--vz-gold);font-weight:700;">${esc(getTierName(a.regionId))}</div></div><button type="button" class="vz-btn-red" style="height:28px;padding:0 10px;font-size:11px;" onclick="adminDeleteRegAdmin('${esc(a.id)}')">${esc(t('deleteBtn'))}</button></div>`).join('')}
+                            <select id="vz-ra-region" class="vz-select" style="height:36px;">${REGION_TIERS.map(r => `<option value="${esc(r.id)}">${esc(getTierName(r.id))}</option>`).join('')}</select>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                                <input id="vz-ra-name" class="vz-input" style="height:36px;" placeholder="${esc(t('adminNamePh'))}">
+                                <input id="vz-ra-login" class="vz-input" style="height:36px;" placeholder="${esc(t('adminLoginPh'))}">
                             </div>
-                        `).join('')}
-                    </div>
+                            <button type="button" class="vz-btn-green" style="height:34px;" onclick="adminSaveRegAdmin()">${esc(t('assignBtn'))}</button>
+                        </div>
+                    ` : ''}
+
+                    ${(role === 'super' || role === 'region') ? `
+                        <div style="border-top:1px solid var(--vz-border);padding-top:10px;display:grid;gap:8px;">
+                            <strong style="font-size:12.5px;">${esc(t('distAdmins'))} (${allowedDistricts.length})</strong>
+                            ${allowedDistricts.map(d => `<div style="padding:8px 10px;border-radius:8px;background:var(--vz-card-alt);border:1px solid var(--vz-border);display:flex;align-items:center;justify-content:space-between;font-size:12px;"><div><strong>${esc(d.name)}</strong> <span style="color:var(--vz-muted);">· ${esc(getTierName(d.regionId))}</span><div style="font-size:10.5px;color:var(--vz-muted);">${d.adminName ? `${esc(d.adminName)} (@${esc(d.adminLogin || '')})` : '—'}</div></div><button type="button" class="vz-btn-red" style="height:28px;padding:0 10px;font-size:11px;" onclick="adminDeleteDistrict('${esc(d.id)}')">${esc(t('deleteBtn'))}</button></div>`).join('')}
+                            ${role === 'super' ? `<select id="vz-dist-region" class="vz-select" style="height:36px;">${REGION_TIERS.map(r => `<option value="${esc(r.id)}">${esc(getTierName(r.id))}</option>`).join('')}</select>` : ''}
+                            <input id="vz-dist-name" class="vz-input" style="height:36px;" placeholder="${esc(t('districtPh'))}">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                                <input id="vz-dist-adm-name" class="vz-input" style="height:36px;" placeholder="${esc(t('adminNamePh'))}">
+                                <input id="vz-dist-adm-login" class="vz-input" style="height:36px;" placeholder="${esc(t('adminLoginPh'))}">
+                            </div>
+                            <button type="button" class="vz-btn-green" style="height:34px;" onclick="adminSaveDistrict()">${esc(t('addDistrict'))}</button>
+                        </div>
+                    ` : ''}
+
+                    ${canManage ? `
+                        <div style="border-top:1px solid var(--vz-border);padding-top:10px;display:grid;gap:8px;">
+                            <strong style="font-size:12.5px;">${esc(t('addClub'))} (${allowedClubs.length})</strong>
+                            ${role === 'super' ? `<select id="vz-adm-club-sid" class="vz-select" style="height:36px;">${TIERS.map(tier => `<option value="${esc(tier.id)}">${esc(getTierName(tier.id))}</option>`).join('')}</select>` : ''}
+                            ${(role === 'super' || role === 'region') ? `<select id="vz-adm-club-dist" class="vz-select" style="height:36px;"><option value="">${esc(t('districtLbl'))}: —</option>${allowedDistricts.map(d => `<option value="${esc(d.id)}">${esc(d.name)} (${esc(getTierName(d.regionId))})</option>`).join('')}</select>` : ''}
+                            <input id="vz-adm-club" class="vz-input" style="height:36px;" placeholder="${esc(t('clubPh'))}">
+                            <div style="display:grid;grid-template-columns:1fr 84px;gap:8px;">
+                                <input id="vz-adm-area" class="vz-input" style="height:36px;" placeholder="${esc(t('areaPh'))}">
+                                <input id="vz-adm-pts" class="vz-input" style="height:36px;" type="number" value="0" placeholder="${esc(t('ptsPh'))}">
+                            </div>
+                            <button type="button" class="vz-btn-green" style="height:34px;" onclick="adminSaveClub()">${esc(t('addBtn'))}</button>
+                        </div>
+                        <div style="border-top:1px solid var(--vz-border);padding-top:10px;display:grid;gap:8px;">
+                            <strong style="font-size:12.5px;">${esc(t('addMatch'))}</strong>
+                            ${role === 'super' ? `<select id="vz-adm-sid" class="vz-select" style="height:36px;">${allowedMatchTiers.map(tier => `<option value="${esc(tier.id)}">${esc(getTierName(tier.id))}</option>`).join('')}</select>` : ''}
+                            ${(role === 'super' || role === 'region') ? `<select id="vz-adm-match-dist" class="vz-select" style="height:36px;"><option value="">${esc(t('districtLbl'))}: —</option>${allowedDistricts.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('')}</select>` : ''}
+                            <input id="vz-adm-home" class="vz-input" style="height:36px;" placeholder="${esc(t('homePh'))}">
+                            <input id="vz-adm-away" class="vz-input" style="height:36px;" placeholder="${esc(t('awayPh'))}">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                                <select id="vz-adm-status" class="vz-select" style="height:36px;"><option value="UP">UP</option><option value="ONLINE">ONLINE</option><option value="FT">FT</option></select>
+                                <input id="vz-adm-val" class="vz-input" style="height:36px;" placeholder="${esc(t('scoreTimePh'))}">
+                            </div>
+                            <button type="button" class="vz-btn-red" style="height:34px;" onclick="adminCreateMatch()">${esc(t('createBtn'))}</button>
+                        </div>
+                        <div style="border-top:1px solid var(--vz-border);padding-top:10px;display:grid;gap:8px;">
+                            <strong style="font-size:12.5px;">${esc(t('manageMatches'))} (${allowedMatches.length})</strong>
+                            ${allowedMatches.map(m => `
+                                <div style="padding:10px;border-radius:10px;background:var(--vz-card-alt);border:1px solid var(--vz-border);display:grid;gap:6px;">
+                                    <div style="font-size:12.5px;font-weight:800;">${esc(m.home)} — ${esc(m.away)} <span style="color:var(--vz-muted);font-weight:600;">(${esc(getTierName(m.sid))}${m.districtId ? ` · ${esc(getDistrictName(m.districtId))}` : ''})</span></div>
+                                    <div style="display:grid;grid-template-columns:1fr 1fr 70px;gap:6px;">
+                                        <input id="vz-es-${esc(m.id)}" class="vz-input" style="height:34px;font-size:12px;" value="${esc(m.score || '0 : 0')}">
+                                        <select id="vz-est-${esc(m.id)}" class="vz-select" style="height:34px;font-size:12px;">
+                                            <option value="UP" ${m.status === 'UP' ? 'selected' : ''}>UP</option>
+                                            <option value="ONLINE" ${m.status === 'ONLINE' ? 'selected' : ''}>ONLINE</option>
+                                            <option value="FT" ${m.status === 'FT' ? 'selected' : ''}>FT</option>
+                                        </select>
+                                        <input id="vz-em-${esc(m.id)}" class="vz-input" style="height:34px;font-size:12px;" value="${esc(m.minute || '')}" placeholder="64'">
+                                    </div>
+                                    <div style="display:flex;gap:6px;">
+                                        <button type="button" class="vz-btn-green" style="flex:1;height:32px;font-size:12px;" onclick="adminUpdateMatch('${esc(m.id)}')">${esc(t('saveBtn'))}</button>
+                                        <button type="button" class="vz-btn-red" style="height:32px;font-size:12px;" onclick="adminDeleteMatch('${esc(m.id)}')">${esc(t('deleteBtn'))}</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : `<div style="padding:12px;border-radius:10px;background:var(--vz-card-alt);color:var(--vz-muted);font-size:12px;">${esc(t('noDistrictAssigned'))}</div>`}
                 </div>
             `;
             document.getElementById('vz-backdrop').classList.add('is-open');
         }
 
+        function adminSaveRegAdmin() {
+            const regionId = document.getElementById('vz-ra-region')?.value || 'khatlon';
+            const name = (document.getElementById('vz-ra-name')?.value || '').trim();
+            const login = (document.getElementById('vz-ra-login')?.value || '').trim();
+            if (!name || !login) return;
+            state.regionalAdmins.push({ id: 'ra_' + Date.now(), regionId, name, login });
+            saveState(); openAdminPanel(); toast(t('saved'));
+        }
+        function adminDeleteRegAdmin(id) {
+            state.regionalAdmins = state.regionalAdmins.filter(a => a.id !== id);
+            saveState(); openAdminPanel(); toast(t('saved'));
+        }
+        function adminSaveDistrict() {
+            const role = state.adminSession.role;
+            const regionId = role === 'super' ? (document.getElementById('vz-dist-region')?.value || 'khatlon') : state.adminSession.regionId;
+            const name = (document.getElementById('vz-dist-name')?.value || '').trim();
+            if (!name) return;
+            const adminName = (document.getElementById('vz-dist-adm-name')?.value || '').trim();
+            const adminLogin = (document.getElementById('vz-dist-adm-login')?.value || '').trim();
+            const id = 'd_' + Date.now();
+            state.districts.push({ id, regionId, name, adminName, adminLogin });
+            if (!state.adminSession.districtId) state.adminSession.districtId = id;
+            saveState(); render(); openAdminPanel(); toast(t('saved'));
+        }
+        function adminDeleteDistrict(id) {
+            state.districts = state.districts.filter(d => d.id !== id);
+            if (state.adminSession.districtId === id) state.adminSession.districtId = state.districts[0]?.id || '';
+            if (state.selectedDistrictFilter === id) state.selectedDistrictFilter = 'all';
+            saveState(); render(); openAdminPanel(); toast(t('saved'));
+        }
+        function adminSaveClub() {
+            const role = state.adminSession.role;
+            const activeDistrict = getDistrict(state.adminSession.districtId);
+            const rawSid = role === 'super' ? (document.getElementById('vz-adm-club-sid')?.value || 'gbao')
+                : role === 'region' ? state.adminSession.regionId : (activeDistrict ? activeDistrict.regionId : 'gbao');
+            const sid = VALID_TIER_IDS.has(rawSid) ? rawSid : 'gbao';
+            const districtId = role === 'district' ? (activeDistrict ? activeDistrict.id : '') : (document.getElementById('vz-adm-club-dist')?.value || '');
+            const name = (document.getElementById('vz-adm-club')?.value || '').trim();
+            if (!name) return;
+            const area = (document.getElementById('vz-adm-area')?.value || '').trim();
+            const bonusPts = parseInt(document.getElementById('vz-adm-pts')?.value || '0', 10) || 0;
+            const existing = state.clubs.find(c => c.name.toLowerCase() === name.toLowerCase());
+            if (existing) { existing.sid = sid; existing.districtId = districtId; existing.area = area; existing.bonusPts = bonusPts; }
+            else state.clubs.push({ id: 'c_' + Date.now(), sid, districtId, name, area, bonusPts });
+            saveState(); render(); openAdminPanel(); toast(t('saved'));
+        }
         function adminCreateMatch() {
-            const rawSid = document.getElementById('vz-adm-sid')?.value || 'friendly';
+            const role = state.adminSession.role;
+            const activeDistrict = getDistrict(state.adminSession.districtId);
+            const rawSid = role === 'super' ? (document.getElementById('vz-adm-sid')?.value || 'friendly')
+                : role === 'region' ? state.adminSession.regionId : (activeDistrict ? activeDistrict.regionId : 'friendly');
             const sid = VALID_TIER_IDS.has(rawSid) ? rawSid : 'friendly';
+            const districtId = role === 'district' ? (activeDistrict ? activeDistrict.id : '') : (document.getElementById('vz-adm-match-dist')?.value || '');
             const home = (document.getElementById('vz-adm-home')?.value || '').trim();
             const away = (document.getElementById('vz-adm-away')?.value || '').trim();
             if (!home || !away) return;
             const status = document.getElementById('vz-adm-status')?.value || 'UP';
             const val = (document.getElementById('vz-adm-val')?.value || '').trim();
             state.matches.unshift({
-                id: 'm_' + Date.now(),
-                sid,
-                home,
-                away,
-                date: state.selectedDate,
+                id: 'm_' + Date.now(), sid, districtId, home, away, date: state.selectedDate,
                 time: val.includes(':') ? '18:00' : (val || '18:00'),
-                score: val.includes(':') ? val : '0 : 0',
-                status,
-                minute: status === 'ONLINE' ? "1'" : ''
+                score: val.includes(':') ? val : '0 : 0', status, minute: status === 'ONLINE' ? "1'" : ''
             });
-            saveState();
-            render();
-            openAdminPanel();
-            toast(t('saved'));
+            saveState(); render(); openAdminPanel(); toast(t('saved'));
         }
-
-        function adminSaveClub() {
-            const rawSid = document.getElementById('vz-adm-club-sid')?.value || 'gbao';
-            const sid = VALID_TIER_IDS.has(rawSid) ? rawSid : 'gbao';
-            const name = (document.getElementById('vz-adm-club')?.value || '').trim();
-            if (!name) return;
-            const area = (document.getElementById('vz-adm-area')?.value || '').trim();
-            const bonusPts = parseInt(document.getElementById('vz-adm-pts')?.value || '0', 10) || 0;
-            const existing = state.clubs.find(c => c.name.toLowerCase() === name.toLowerCase());
-            if (existing) {
-                existing.sid = sid;
-                existing.area = area;
-                existing.bonusPts = bonusPts;
-            } else {
-                state.clubs.push({ id: 'c_' + Date.now(), sid, name, area, bonusPts });
-            }
-            saveState();
-            render();
-            openAdminPanel();
-            toast(t('saved'));
-        }
-
         function adminUpdateMatch(id) {
             const m = state.matches.find(x => x.id === id);
             if (!m) return;
             m.score = (document.getElementById('vz-es-' + id)?.value || '0 : 0').trim();
             m.status = document.getElementById('vz-est-' + id)?.value || 'UP';
             m.minute = (document.getElementById('vz-em-' + id)?.value || '').trim();
-            saveState();
-            render();
-            openAdminPanel();
-            toast(t('saved'));
+            saveState(); render(); openAdminPanel(); toast(t('saved'));
         }
-
         function adminDeleteMatch(id) {
             state.matches = state.matches.filter(x => x.id !== id);
-            saveState();
-            render();
-            openAdminPanel();
-            toast(t('saved'));
+            saveState(); render(); openAdminPanel(); toast(t('saved'));
         }
 
         function openSearchModal() {
@@ -887,9 +966,7 @@
             const sc = String(m.score || '0 : 0').split(':').map(x => x.trim());
             const isLive = m.status === 'ONLINE';
             const fav = isMatchFav(m);
-            const statusText = isLive
-                ? (m.minute === 'Перерыв' ? t('halftime') : (m.minute || t('navLive')))
-                : (m.status === 'FT' ? 'FT' : (m.time || ''));
+            const statusText = isLive ? (m.minute === 'Перерыв' ? t('halftime') : (m.minute || t('navLive'))) : (m.status === 'FT' ? 'FT' : (m.time || ''));
             return `
                 <div class="vz-match-row ${isLive ? 'is-live' : ''}" onclick="openMatchModal('${esc(m.id)}')">
                     <button type="button" class="vz-bookmark-btn ${fav ? 'is-fav' : ''}" onclick="event.stopPropagation();toggleFav('${esc(m.home).replace(/'/g, '&#39;')}')">${bookmarkSvg(17, fav)}</button>
@@ -932,9 +1009,7 @@
                     <div class="vz-comp-row" onclick="toggleTierExpand('${tier.id}')">
                         <div style="display:flex;align-items:center;gap:10px;min-width:0;">
                             <span class="vz-comp-badge" style="background:${tier.color};">${esc(tier.badge)}</span>
-                            <div style="min-width:0;">
-                                <div style="font-size:14px;font-weight:700;">${esc(getTierName(tier.id))}</div>
-                            </div>
+                            <div style="min-width:0;"><div style="font-size:14px;font-weight:700;">${esc(getTierName(tier.id))}</div></div>
                         </div>
                         <div style="display:flex;align-items:center;gap:8px;">
                             ${live > 0 ? `<span class="vz-live-pill">${live}</span>` : ''}
@@ -965,9 +1040,7 @@
 
         function renderLiveTab() {
             const liveMatches = state.matches.filter(m => m.status === 'ONLINE');
-            if (!liveMatches.length) {
-                return `<div style="padding:56px 20px;text-align:center;color:var(--vz-muted);font-size:13.5px;">${esc(t('noLive'))}</div>`;
-            }
+            if (!liveMatches.length) return `<div style="padding:56px 20px;text-align:center;color:var(--vz-muted);font-size:13.5px;">${esc(t('noLive'))}</div>`;
             return TIERS.map(tier => {
                 const list = liveMatches.filter(m => m.sid === tier.id);
                 if (!list.length) return '';
@@ -989,14 +1062,23 @@
         function renderChampionshipsTab() {
             if (state.openedTier) {
                 const tier = getTier(state.openedTier);
-                const list = state.matches.filter(m => m.sid === tier.id);
-                const rows = tier.hasTable ? computeRegionStandings(tier.id) : [];
+                const regionDistricts = tier.hasTable ? state.districts.filter(d => d.regionId === tier.id) : [];
+                const df = state.selectedDistrictFilter || 'all';
+                const list = state.matches.filter(m => m.sid === tier.id && (df === 'all' || m.districtId === df));
+                const rows = tier.hasTable ? computeRegionStandings(tier.id, df) : [];
                 return `
                     <div style="padding:10px 14px;background:var(--vz-card);border-bottom:1px solid var(--vz-border);display:flex;align-items:center;justify-content:space-between;">
-                        <button type="button" class="vz-btn-dark" style="height:32px;padding:0 10px;font-size:12px;" onclick="state.openedTier=null;render();">← ${esc(t('back'))}</button>
+                        <button type="button" class="vz-btn-dark" style="height:32px;padding:0 10px;font-size:12px;" onclick="state.openedTier=null;state.selectedDistrictFilter='all';render();">← ${esc(t('back'))}</button>
                         <strong style="font-size:14.5px;">${esc(getTierName(tier.id))}</strong>
                         <span style="width:54px;"></span>
                     </div>
+                    ${tier.hasTable && regionDistricts.length ? `
+                        <div class="vz-section-label is-muted">${esc(t('districts'))}</div>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;padding:6px 14px 10px;background:var(--vz-card-alt);border-bottom:1px solid var(--vz-border);">
+                            <button type="button" class="vz-filter-pill ${df === 'all' ? 'is-active' : ''}" onclick="state.selectedDistrictFilter='all';render();">${esc(t('allDistricts'))}</button>
+                            ${regionDistricts.map(d => `<button type="button" class="vz-filter-pill ${df === d.id ? 'is-active' : ''}" onclick="state.selectedDistrictFilter='${esc(d.id)}';render();">${esc(d.name)}</button>`).join('')}
+                        </div>
+                    ` : ''}
                     ${tier.hasTable ? `
                         <div class="vz-section-label is-muted">${esc(t('standings'))}</div>
                         <div style="padding:4px 14px 10px;background:var(--vz-card-alt);border-bottom:1px solid var(--vz-border);">
@@ -1007,7 +1089,7 @@
                                         ${rows.map((r, i) => `<tr><td>${i + 1}</td><td><strong>${esc(r.name)}</strong>${r.area ? `<div style="font-size:10px;color:var(--vz-muted);">${esc(r.area)}</div>` : ''}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td style="font-weight:800;">${r.pts}</td></tr>`).join('')}
                                     </tbody>
                                 </table>
-                            ` : `<div style="color:var(--vz-muted);font-size:12.5px;padding:10px 0;">${esc(t('empty'))}</div>`}
+                            ` : `<div style="color:var(--vz-muted);font-size:12.5px;padding:10px 0;">${esc(t('noTeams'))}</div>`}
                         </div>
                     ` : ''}
                     <div class="vz-section-label is-muted">${esc(t('navAll'))} (${list.length})</div>
@@ -1015,29 +1097,29 @@
                 `;
             }
 
-            const regions = TIERS.filter(x => x.hasTable);
             const friendly = getTier('friendly');
-
             return `
                 <div class="vz-section-label">${esc(t('regions'))}</div>
-                ${regions.map(tier => `
-                    <div class="vz-comp-row" onclick="openTier('${tier.id}')">
-                        <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-                            <span class="vz-comp-badge" style="background:${tier.color};">${esc(tier.badge)}</span>
-                            <div style="min-width:0;">
-                                <div style="font-size:14.5px;font-weight:700;">${esc(getTierName(tier.id))}</div>
+                ${REGION_TIERS.map(tier => {
+                    const dCount = state.districts.filter(d => d.regionId === tier.id).length;
+                    return `
+                        <div class="vz-comp-row" onclick="openTier('${tier.id}')">
+                            <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                                <span class="vz-comp-badge" style="background:${tier.color};">${esc(tier.badge)}</span>
+                                <div style="min-width:0;"><div style="font-size:14.5px;font-weight:700;">${esc(getTierName(tier.id))}</div></div>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:8px;">
+                                ${dCount > 0 ? `<span class="vz-total-count">${dCount}</span>` : ''}
+                                <span style="font-size:18px;color:var(--vz-muted);">›</span>
                             </div>
                         </div>
-                        <span style="font-size:18px;color:var(--vz-muted);">›</span>
-                    </div>
-                `).join('')}
+                    `;
+                }).join('')}
                 <div class="vz-section-label is-muted">${esc(t('competitions'))}</div>
                 <div class="vz-comp-row" onclick="openTier('friendly')">
                     <div style="display:flex;align-items:center;gap:12px;min-width:0;">
                         <span class="vz-comp-badge" style="background:${friendly.color};">${esc(friendly.badge)}</span>
-                        <div style="min-width:0;">
-                            <div style="font-size:14.5px;font-weight:700;">${esc(getTierName('friendly'))}</div>
-                        </div>
+                        <div style="min-width:0;"><div style="font-size:14.5px;font-weight:700;">${esc(getTierName('friendly'))}</div></div>
                     </div>
                     <span style="font-size:18px;color:var(--vz-muted);">›</span>
                 </div>
@@ -1065,7 +1147,9 @@
             } catch (err) {
                 console.error('Render error:', err);
                 const main = document.getElementById('vz-main');
-                if (main) main.innerHTML = `<div style="padding:24px;text-align:center;color:var(--vz-muted);">Varzid: ошибка отображения. <button class="vz-btn-dark" onclick="resetAllData()">Сброс</button></div>`;
+                if (main) {
+                    main.innerHTML = `<div style="padding:24px;text-align:center;color:var(--vz-muted);"><div style="margin-bottom:10px;font-size:13px;">Varzid: ${esc(err && err.message ? err.message : 'ошибка')}</div><button type="button" class="vz-btn-dark" onclick="resetAllData()">${esc(t('resetBtn'))}</button></div>`;
+                }
             }
         }
 
