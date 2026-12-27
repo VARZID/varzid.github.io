@@ -1,9 +1,9 @@
-const CACHE_NAME = "varzid-v3";
+const CACHE_NAME = "varzid-v4";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./Icon.png"
+  "./Icon.png?v=4"
 ];
 
 self.addEventListener("install", (event) => {
